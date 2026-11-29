@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Data Algo Midterm cheat sheet</title>
+<style>
+@page { size: A4; margin: 5mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Sarabun", sans-serif; font-size: 7.6pt; line-height: 1.2; color: #000; }
+.page { width: 200mm; height: 287mm; column-count: 2; column-gap: 3mm; column-fill: auto; column-rule: 0.2mm solid #bbb; overflow: hidden; }
+.page + .page { break-before: page; }
+h1 { font-size: 8.4pt; margin: 0 0 0.6mm; padding: 0.3mm 1mm; background: #000; color: #fff; break-after: avoid; }
+h2 { font-size: 7.6pt; margin: 1mm 0 0.3mm; border-bottom: 0.25mm solid #000; break-after: avoid; }
+section { break-inside: avoid; margin-bottom: 1mm; }
+pre { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 6.6pt; line-height: 1.14; margin: 0.3mm 0; padding: 0.5mm 0.8mm; background: #f1f1f1; border-left: 0.5mm solid #555; white-space: pre-wrap; word-break: break-word; }
+code { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 6.2pt; background: #eee; padding: 0 0.4mm; }
+.c { color: #555; }
+b.k { background: #000; color: #fff; padding: 0 0.6mm; }
+ul { margin: 0.2mm 0; padding-left: 3mm; }
+li { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 6.8pt; }
+td, th { border: 0.2mm solid #888; padding: 0.2mm 0.6mm; vertical-align: top; text-align: left; }
+th { background: #ddd; }
+.box { border: 0.45mm solid #000; padding: 0.6mm 0.8mm; }
+.tight table, .tight p { font-size: 6.35pt; line-height: 1.12; }
+.nw { white-space: nowrap; }
+.tight td { padding: 0.1mm 0.5mm; }
+.warn { border: 0.35mm dashed #000; padding: 0.5mm 0.8mm; }
+</style>
+</head>
+<body>
+
+<!-- ===================================== PAGE 1 ===================================== -->
+<div class="page">
+
+<section>
+<h1>1 · ประกาศฟังก์ชันใน student.h</h1>
+<pre>template &lt;typename T&gt;                 <span class="c">// vector stack queue list</span>
+void CP::queue&lt;T&gt;::f(size_t p, const T &amp;x) { }
+
+template &lt;typename T, typename Comp&gt;    <span class="c">// priority_queue</span>
+T CP::priority_queue&lt;T, Comp&gt;::f(size_t k) const { }
+
+template &lt;typename KeyT, typename MappedT, typename CompareT&gt;
+typename CP::map_bst&lt;KeyT,MappedT,CompareT&gt;::iterator
+CP::map_bst&lt;KeyT,MappedT,CompareT&gt;::f(iterator p) { }
+
+template &lt;typename T&gt;                   <span class="c">// return type เป็น nested type</span>
+typename CP::list&lt;T&gt;::iterator CP::list&lt;T&gt;::find(const T &amp;v) const { }</pre>
+<ul>
+<li>signature ต้อง<b>ตรงกับใน .h ทุกตัวอักษร</b>: <code>const</code> ท้าย, <code>const T&amp;</code>, ชนิด return</li>
+<li><b>ต้องมี</b> <code>typename</code> หน้า <code>CP::x&lt;T&gt;::iterator</code>/<code>::node*</code> ใน return type (ส่วน param ไม่ต้อง)</li>
+<li>ใน body ใช้ <code>mData</code>, <code>node</code>, <code>iterator</code>, <code>begin()</code> ได้เลยไม่ต้อง prefix</li>
+<li>ไม่ได้ประกาศ helper ใน .h → ใช้ <b>lambda</b> ข้างในแทน (หัวข้อ 10)</li>
+</ul>
+</section>
+
+<section>
+<h2>2 · สมาชิกของแต่ละคลาส</h2>
+<table>
+<tr><th>คลาส</th><th>protected</th><th>จำ</th></tr>
+<tr><td>vector</td><td><code>T *mData; mCap, mSize</code></td><td>iterator = <code>T*</code> → <code>it - begin()</code> = index</td></tr>
+<tr><td>stack</td><td><code>T *mData; mCap, mSize</code></td><td>top = <code>mData[mSize-1]</code>; ลึก k = <code>mData[mSize-1-k]</code></td></tr>
+<tr><td>queue</td><td><code>T *mData; mCap, mSize, mFront</code></td><td>ตัว i = <code>mData[(mFront+i)%mCap]</code></td></tr>
+<tr><td>prio_q</td><td><code>T *mData; mCap, mSize; Comp mLess</code></td><td>top = <code>mData[0]</code></td></tr>
+<tr><td>list</td><td><code>node *mHeader; mSize</code><br>node: <code>data prev next</code><br>iterator: <code>ptr</code></td><td>วงกลม + header ว่าง<br>first <code>mHeader-&gt;next</code><br>last <code>mHeader-&gt;prev</code><br>end() = <code>iterator(mHeader)</code></td></tr>
+<tr><td>map_bst</td><td><code>node *mRoot; mSize; CompareT mLess</code><br>node: <code>data(.first .second) left right parent</code><br>iterator: <code>ptr</code></td><td>end() = <code>iterator(NULL)</code><br>it-&gt;first / it-&gt;second<br>ห้าม <code>--end()</code></td></tr>
+</table>
+<p style="margin:0.3mm 0">ทุกคลาส array ใช้ <code>ensureCapacity(n)</code> → <code>expand(max(n, 2*mCap))</code> และ queue::expand จะเรียงใหม่ให้ <code>mFront = 0</code></p>
+</section>
+
+<section class="warn">
+<h2 style="margin-top:0">3 · กับดักที่ทำ WA/RE บ่อย</h2>
+<ul>
+<li><b>size_t ติดลบไม่ได้</b>: วนถอยหลังใช้ <code>for (size_t i = n; i &gt; p; i--) a[i-1]</code> ห้ามใช้ <code>i &gt;= 0</code> และ <code>mSize-1</code> ตอน mSize==0 จะได้เลขยักษ์</li>
+<li>ถอย index แบบวงกลม: <code>(mFront + mCap - k) % mCap</code> ต้อง +mCap ก่อนลบ</li>
+<li>แก้ข้อมูลแล้ว<b>อัปเดต mSize</b> (mCap, mFront ด้วย)</li>
+<li>เรียก <code>ensureCapacity</code> ก่อนเขียนเกิน mSize; ใน queue เรียกก่อนคำนวณ index เพราะ mFront อาจเปลี่ยน</li>
+<li>BST: เปรียบ key ด้วย <code>mLess(a,b)</code> ไม่ใช่ <code>&lt;</code>; สร้างหรือย้าย node ต้องแก้ <b>parent</b>; เท่ากันคือ <code>!mLess(a,b)&amp;&amp;!mLess(b,a)</code></li>
+<li>list: แก้ทั้ง <code>next</code> และ <code>prev</code> และระวังกรณีลิสต์ว่าง, node แรก/สุดท้าย, node ติดกัน</li>
+<li><code>CP::list</code>::iterator ใช้กับ STL ไม่ได้ (<code>vector v(l.begin(),l.end())</code>, <code>std::sort</code> = CE) ให้วน loop เอง</li>
+<li><code>delete</code> ทุก node ที่ถอดออกถ้าโจทย์ลบ; ถ้าแค่ย้ายห้าม new/delete</li>
+<li>เคสขอบ: ว่าง, n=1, k=0, p=mSize, a==b, ช่วงซ้อนกัน</li>
+</ul>
+</section>
+
+<section>
+<h1>4 · vector / stack</h1>
+<pre><span class="c">// insert ที่ pos: เลื่อนท้ายไปขวา (ถอยหลัง!)</span>
+ensureCapacity(mSize + m);
+for (size_t i = mSize; i &gt; pos; i--) mData[i+m-1] = mData[i-1];
+for (size_t i = 0; i &lt; m; i++) mData[pos+i] = x;
+mSize += m;
+<span class="c">// ลบหลายตำแหน่ง O(n): อัดซ้าย (2 pointer)</span>
+std::sort(pos.begin(), pos.end());
+size_t j = 0, k = 0;
+for (size_t i = 0; i &lt; mSize; i++) {
+  if (k &lt; pos.size() &amp;&amp; pos[k] == i) { k++; continue; }
+  mData[j++] = mData[i];
+}
+mSize = j;
+<span class="c">// expand / compress: array ใหม่ขนาด c</span>
+T *arr = new T[c]();
+for (size_t i = 0; i &lt; mSize; i++) arr[i] = mData[i];
+delete[] mData;  mData = arr;  mCap = c;
+<span class="c">// vector iterator = pointer</span>
+size_t idx = it - begin();   T &amp;x = *(a + i);   a + m &lt;= end()</pre>
+</section>
+
+
+<section>
+<h1>5 · priority_queue (heap)</h1>
+<pre>parent = (i-1)/2     left = 2*i+1     right = 2*i+2
+<span class="c">// mLess(a,b)==true ⇒ a priority ต่ำกว่า ⇒ b อยู่บนกว่า</span>
+void fixUp(size_t idx) {
+  T tmp = mData[idx];
+  while (idx &gt; 0) {
+    size_t p = (idx - 1) / 2;
+    if (mLess(tmp, mData[p])) break;
+    mData[idx] = mData[p];  idx = p;
+  }
+  mData[idx] = tmp;
+}
+void fixDown(size_t idx) {
+  T tmp = mData[idx];  size_t c;
+  while ((c = 2*idx + 1) &lt; mSize) {
+    if (c+1 &lt; mSize &amp;&amp; mLess(mData[c], mData[c+1])) c++;
+    if (mLess(mData[c], tmp)) break;
+    mData[idx] = mData[c];  idx = c;
+  }
+  mData[idx] = tmp;
+}
+push: ensureCapacity(mSize+1); mData[mSize++]=x; fixUp(mSize-1);
+pop : mData[0] = mData[mSize-1]; mSize--; fixDown(0);
+<span class="c">// ลบตำแหน่ง i ใดๆ</span>
+mData[i] = mData[mSize-1]; mSize--;
+if (i &lt; mSize) { fixUp(i); fixDown(i); }
+<span class="c">// เช็ก heap</span>
+for (size_t i = 1; i &lt; mSize; i++)
+  if (mLess(mData[(i-1)/2], mData[i])) return false;
+<span class="c">// k-th ที่ดีที่สุด: อยู่ใน 2^k - 1 ช่องแรกเสมอ</span>
+std::vector&lt;T&gt; v(mData, mData + std::min(mSize, (size_t(1)&lt;&lt;k) - 1));
+std::sort(v.begin(), v.end(),
+  [&amp;](const T &amp;a, const T &amp;b) { return mLess(b, a); });
+return v[k-1];</pre>
+<ul>
+<li>ไล่ subtree ด้วย BFS บน index: <code>queue&lt;size_t&gt;</code> ใส่ <code>2i+1, 2i+2</code> ถ้า <code>&lt; mSize</code> (heap_before_node); สลับลูกซ้าย/ขวาทั้ง subtree ใช้ 2 คิวคู่กัน (child_swap)</li>
+<li>rank ของ pos = จำนวน i ที่ <code>mLess(mData[pos], mData[i])</code></li>
+</ul>
+</section>
+
+<section class="box">
+<h1>6 · COMPARATOR (PQ / set / sort)</h1>
+<p style="margin:0.2mm 0"><b class="k">กฎ PQ</b> <code>comp(x, y) == true</code> แปลว่า <b>x priority ต่ำกว่า</b> ทำให้ y ออกก่อน ค่าตั้งต้น <code>std::less</code> จึงได้ <b>ตัวมากสุดอยู่บน</b></p>
+<ul>
+<li>ต้องการ pop จาก<b>น้อย→มาก</b> ใน field นั้น ให้ใช้ <code>&gt;</code></li>
+<li>ต้องการ pop จาก<b>มาก→น้อย</b> ให้ใช้ <code>&lt;</code></li>
+</ul>
+<pre><span class="c">// (A) แก้คลาสได้: overload operator&lt; → CP::priority_queue&lt;P&gt; ใช้ได้เลย</span>
+struct P { int a, b;
+  bool operator&lt;(const P &amp;o) const {   <span class="c">// "น้อยกว่า" = ออกทีหลัง</span>
+    if (a != o.a) return a &lt; o.a;       <span class="c">// a มากออกก่อน</span>
+    return b &gt; o.b;                     <span class="c">// เสมอ: b น้อยออกก่อน</span>
+  }
+};
+<span class="c">// (B) แก้คลาสไม่ได้: เขียนคลาส comparator แล้วส่งเป็น Comp</span>
+<span class="c">// pop: artist A→Z, title A→Z, count น้อย→มาก</span>
+class CPQ1 { public:
+  bool operator()(const Song &amp;x, const Song &amp;y) const {
+    if (x.artist != y.artist) return x.artist &gt; y.artist;
+    if (x.title  != y.title)  return x.title  &gt; y.title;
+    return x.count &gt; y.count;
+  }
+};
+<span class="c">// pop: count มาก→น้อย, artist A→Z, title A→Z</span>
+class CPQ2 { public:
+  bool operator()(const Song &amp;x, const Song &amp;y) const {
+    if (x.count  != y.count)  return x.count  &lt; y.count;
+    if (x.artist != y.artist) return x.artist &gt; y.artist;
+    return x.title &gt; y.title;
+  }
+};
+CP::priority_queue&lt;Song, CPQ1&gt; pq1;     <span class="c">// แก้แค่ประกาศ</span>
+<span class="c">// (C) comparator มี state → ส่ง object เข้า ctor</span>
+struct Near { int c; Near(int c = 0) : c(c) {}
+  bool operator()(int x, int y) const { return abs(x-c) &gt; abs(y-c); } };
+CP::priority_queue&lt;int, Near&gt; pn(Near(10));   <span class="c">// ใกล้ 10 สุดอยู่บน</span>
+<span class="c">// (D) กลับลำดับของ Comp/mLess ที่มีอยู่ (ใช้ใน member ของ PQ)</span>
+template &lt;typename T, typename Comp&gt; struct Rev { Comp c; Rev(Comp c) : c(c) {}
+  bool operator()(const T &amp;a, const T &amp;b) const { return c(b, a); } };
+std::sort(v.begin(), v.end(), Rev&lt;T, Comp&gt;(mLess));   <span class="c">// ดีสุดก่อน</span>
+<span class="c">// std::priority_queue</span>
+priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; mn;      <span class="c">// min-heap</span>
+auto cmp = [](int x, int y) { return x % 10 &gt; y % 10; };
+priority_queue&lt;int, vector&lt;int&gt;, decltype(cmp)&gt; q(cmp);</pre>
+<ul>
+<li><b>กับดัก:</b> comparator เดียวกันเมื่อใช้กับ <code>sort</code>/<code>set</code>/<code>map</code> จะได้ลำดับ<b>กลับด้านกับ PQ</b> เพราะ sort ให้ตัว "น้อย" มาก่อน แต่ PQ ให้ตัว "มาก" ออกก่อน</li>
+<li><code>operator()</code> ต้องเป็น <code>public</code>, <code>const</code> และรับ <code>const T&amp;</code>; ห้ามคืน true ตอนเท่ากัน (strict weak order)</li>
+</ul>
+</section>
+
+</div>
+
+<!-- ===================================== PAGE 2 ===================================== -->
+<div class="page">
+
+<section>
+<h1>7 · list (circular + header)</h1>
+<pre><span class="c">// node(const T&amp; data, node* prev, node* next)</span>
+<span class="c">// insert ก่อน it (จาก list.h)</span>
+node *n = new node(x, it.ptr-&gt;prev, it.ptr);
+it.ptr-&gt;prev-&gt;next = n;  it.ptr-&gt;prev = n;  mSize++;
+<span class="c">// erase(it) คืน iterator ตัวถัดไป</span>
+iterator tmp(it.ptr-&gt;next);
+it.ptr-&gt;prev-&gt;next = it.ptr-&gt;next;
+it.ptr-&gt;next-&gt;prev = it.ptr-&gt;prev;
+delete it.ptr;  mSize--;  return tmp;
+<span class="c">// ย้าย node มาหน้าสุด O(1) (ไม่ new/delete)</span>
+node *n = it.ptr;
+if (n == mHeader-&gt;next) return;
+n-&gt;prev-&gt;next = n-&gt;next;  n-&gt;next-&gt;prev = n-&gt;prev;   <span class="c">// ถอด</span>
+node *f = mHeader-&gt;next;                              <span class="c">// เก็บก่อนทับ</span>
+n-&gt;prev = mHeader; n-&gt;next = f; f-&gt;prev = n; mHeader-&gt;next = n;
+<span class="c">// ต่อทั้งลิสต์ L ท้าย this O(1) (merge / split)</span>
+if (L.mSize == 0) return;
+node *f = L.mHeader-&gt;next, *l = L.mHeader-&gt;prev, *t = mHeader-&gt;prev;
+t-&gt;next = f; f-&gt;prev = t; l-&gt;next = mHeader; mHeader-&gt;prev = l;
+mSize += L.mSize;
+L.mHeader-&gt;next = L.mHeader-&gt;prev = L.mHeader; L.mSize = 0;
+<span class="c">// reverse: สลับ prev/next ทุก node รวม header</span>
+node *p = mHeader;
+do { std::swap(p-&gt;prev, p-&gt;next); p = p-&gt;prev; } while (p != mHeader);
+<span class="c">// ลบตามเงื่อนไขระหว่างวน</span>
+for (auto it = begin(); it != end();)
+  if (*it == v) it = erase(it); else ++it;
+<span class="c">// เดินด้วย pointer / ซ่อม prev ผิด (ปี 68)</span>
+for (node *p = mHeader; p-&gt;next != mHeader; p = p-&gt;next)
+  if (p-&gt;next-&gt;prev != p) { p-&gt;next-&gt;prev = p; cnt++; }</pre>
+<ul><li>ลิสต์ว่าง: <code>mHeader-&gt;next == mHeader-&gt;prev == mHeader</code></li>
+<li>มีโหนด n ตัว ทำให้มีลูกศร 2(n+1) เส้น; วาดรูปลูกศรก่อนเขียนทุกครั้ง</li></ul>
+</section>
+
+<section class="box tight">
+<h1>8 · STL USAGE: container / algorithm (Big-O = worst case)</h1>
+<table>
+<tr><th>container</th><th>[i]</th><th>insert</th><th>erase</th><th>find</th><th>ทำอะไร / คุณสมบัติพิเศษ</th></tr>
+<tr><td><code>vector</code></td><td><span class="nw">O(1)</span></td><td>ท้าย <span class="nw">O(n)†</span><br>กลาง <span class="nw">O(n)</span></td><td>ท้าย <span class="nw">O(1)</span><br>กลาง <span class="nw">O(n)</span></td><td><span class="nw">O(n)</span></td><td>array ยืดได้; เมื่อ sort แล้วหาได้ <span class="nw">O(log n)</span> ด้วย lower_bound; insert/erase ทำให้ iterator เดิมใช้ไม่ได้</td></tr>
+<tr><td><code>deque</code></td><td><span class="nw">O(1)</span></td><td>หัว/ท้าย <span class="nw">O(1)</span><br>กลาง <span class="nw">O(n)</span></td><td>หัว/ท้าย <span class="nw">O(1)</span><br>กลาง <span class="nw">O(n)</span></td><td><span class="nw">O(n)</span></td><td>เหมือน vector แต่ push/pop ได้ทั้งหัวและท้าย</td></tr>
+<tr><td><code>list</code></td><td><span class="nw">O(n)</span></td><td>ที่ it <span class="nw">O(1)</span></td><td>ที่ it <span class="nw">O(1)</span></td><td><span class="nw">O(n)</span></td><td>doubly linked; <code>splice</code> <span class="nw">O(1)</span>; iterator ไม่เสียเมื่อแทรกหรือลบตัวอื่น</td></tr>
+<tr><td><code>stack</code>/<code>queue</code></td><td>—</td><td>push <span class="nw">O(1)</span></td><td>pop <span class="nw">O(1)</span></td><td>—</td><td>ดูได้แค่ <code>top</code> (stack) หรือ <code>front</code>/<code>back</code> (queue); วน loop ไม่ได้; <code>pop()</code> ไม่คืนค่า</td></tr>
+<tr><td><code>priority_queue</code></td><td>top <span class="nw">O(1)</span></td><td><span class="nw">O(log n)</span></td><td>pop <span class="nw">O(log n)</span></td><td>—</td><td>ค่าตั้งต้นคือมากสุดอยู่บน (ถ้าใช้ <code>greater</code> จะน้อยสุดอยู่บน); ลบตัวกลางไม่ได้; วน loop ไม่ได้</td></tr>
+<tr><td><code>set</code></td><td>—</td><td><span class="nw">O(log n)</span></td><td><span class="nw">O(log n)</span></td><td><span class="nw">O(log n)</span></td><td>เก็บค่า<b>ไม่ซ้ำ เรียงจากน้อยไปมาก</b>; วน loop ได้ลำดับเรียง; มี lower/upper_bound; แก้ค่าใน set ตรงๆ ไม่ได้</td></tr>
+<tr><td><code>multiset</code></td><td>—</td><td><span class="nw">O(log n)</span></td><td><span class="nw">O(log n+k)</span></td><td><span class="nw">O(log n)</span></td><td>เหมือน set แต่<b>เก็บค่าซ้ำได้</b>; <code>erase(x)</code> ลบ<b>ทุกตัว</b>ที่เท่ากับ x; <code>count</code> <span class="nw">O(log n + k)</span>; ใช้แทน PQ ที่ลบตัวกลางได้</td></tr>
+<tr><td><code>map</code></td><td>m[k] <span class="nw">O(log n)</span></td><td><span class="nw">O(log n)</span></td><td><span class="nw">O(log n)</span></td><td><span class="nw">O(log n)</span></td><td>key→value, <b>key ไม่ซ้ำ เรียงตาม key</b>; <code>m[k]</code> สร้าง key ทันทีถ้าไม่มี (ค่า 0/""); <code>insert</code> ไม่ทับค่าเดิม; <code>at(k)</code> throw ถ้าไม่มี</td></tr>
+<tr><td><code>multimap</code></td><td>—</td><td><span class="nw">O(log n)</span></td><td><span class="nw">O(log n+k)</span></td><td><span class="nw">O(log n)</span></td><td><b>key ซ้ำได้</b>; ไม่มี <code>[]</code>; ดึงทุกตัวของ key ด้วย <code>equal_range(k)</code></td></tr>
+<tr><td><code>unordered_set</code><br><code>unordered_map</code></td><td><span class="nw">O(n)</span></td><td><span class="nw">O(n)</span></td><td><span class="nw">O(n)</span></td><td><span class="nw">O(n)</span></td><td>hash table: ปกติ (average) <span class="nw">O(1)</span> แต่แย่สุด <span class="nw">O(n)</span> เมื่อชนกันมาก; <b>ไม่มีลำดับ</b>, ไม่มี lower_bound; ใช้ <code>pair</code> เป็น key ไม่ได้ (ไม่มี hash)</td></tr>
+</table>
+<p style="margin:0.3mm 0">† push_back ปกติ <span class="nw">O(1)</span> แต่ครั้งที่ต้องขยายจะเป็น <span class="nw">O(n)</span> · <b>เลือกใช้:</b> ต้องการ index ใช้ vector · ต้องเรียงและหาตัวใกล้สุดใช้ set/map · มีค่าซ้ำใช้ multi* · ต้องดึงมากสุดซ้ำๆ ใช้ PQ · ต้องอัปเดตหรือลบตัวกลางใช้ set&lt;pair&gt;/multiset · นับความถี่ใช้ map</p>
+<table>
+<tr><th>call</th><th>เวลา</th><th>คืนอะไร</th><th>ไม่เจอ / ว่าง</th></tr>
+<tr><td><code>lower_bound(b,e,x)</code><br><code>s.lower_bound(x)</code></td><td><span class="nw">O(log n)</span></td><td>it ตัวแรกที่ <b>≥ x</b></td><td><code>end()</code></td></tr>
+<tr><td><code>upper_bound(b,e,x)</code><br><code>s.upper_bound(x)</code></td><td><span class="nw">O(log n)</span></td><td>it ตัวแรกที่ <b>&gt; x</b> (ถัดจากตัวสุดท้ายที่ = x)</td><td><code>end()</code></td></tr>
+<tr><td><code>equal_range(x)</code></td><td><span class="nw">O(log n)</span></td><td>pair (lower, upper) = ช่วงของตัวที่ == x</td><td>first == second</td></tr>
+<tr><td><code>binary_search(b,e,x)</code></td><td><span class="nw">O(log n)</span></td><td><code>bool</code></td><td><code>false</code></td></tr>
+<tr><td><code>find(b,e,x)</code> (std)</td><td><span class="nw">O(n)</span></td><td>it ตัวแรกที่ == x</td><td><code>e</code></td></tr>
+<tr><td><code>s.find(x)</code> / <code>m.find(k)</code></td><td><span class="nw">O(log n)</span></td><td>it (ของ map เป็น pair: <code>it-&gt;second</code>)</td><td><code>s.end()</code></td></tr>
+<tr><td><code>s.count(x)</code></td><td><span class="nw">O(log n)</span></td><td>0/1 (multi: จำนวน)</td><td><code>0</code></td></tr>
+<tr><td><code>s.insert(x)</code></td><td><span class="nw">O(log n)</span></td><td><code>pair&lt;it,bool&gt;</code> ถ้ามีอยู่แล้ว bool เป็น false และ it ชี้ตัวเดิม; multiset คืนแค่ it</td><td>—</td></tr>
+<tr><td><code>s.erase(x)</code><br><code>s.erase(it)</code></td><td><span class="nw">O(log n)</span></td><td>จำนวนที่ลบ (<code>size_t</code>)<br>it ตัวถัดไป</td><td><code>0</code></td></tr>
+<tr><td><code>m.at(k)</code></td><td><span class="nw">O(log n)</span></td><td>ค่า</td><td><b>throw</b> out_of_range</td></tr>
+<tr><td><code>str.find(t)</code></td><td><span class="nw">O(n·m)</span></td><td>index เริ่มต้น</td><td><code>string::npos</code></td></tr>
+<tr><td><code>max/min_element</code></td><td><span class="nw">O(n)</span></td><td>it ตัวแรกที่มากสุด/น้อยสุด</td><td><code>e</code> (ช่วงว่าง)</td></tr>
+<tr><td><code>unique(b,e)</code></td><td><span class="nw">O(n)</span></td><td>it จุดจบใหม่ (sort ก่อน แล้ว erase ส่วนท้าย)</td><td>—</td></tr>
+<tr><td><code>sort</code> / <code>stable_sort</code></td><td><span class="nw">O(n log n)</span></td><td>— (stable รักษาลำดับเดิมของตัวที่เท่ากัน)</td><td>—</td></tr>
+<tr><td><code>nth_element</code></td><td><span class="nw">O(n) avg</span></td><td>ตัวที่ k อยู่ถูกตำแหน่ง ซ้าย ≤ ขวา ≥</td><td>—</td></tr>
+<tr><td><code>next_permutation</code></td><td><span class="nw">O(n)</span></td><td><code>bool</code> (sort ก่อน; วนได้ครบ n! แบบ)</td><td><code>false</code> = จบ</td></tr>
+</table>
+<p style="margin:0.3mm 0">index จาก iterator = <code>it - v.begin()</code> (ถ้าไม่เจอจะได้ n) · <b>ห้าม</b> <code>*end()</code>, <code>prev(begin())</code>, <code>top()</code>/<code>front()</code> ตอนว่าง (UB) ให้เช็กก่อน · ใช้ <code>std::lower_bound</code> กับ set/map จะได้ <span class="nw">O(n)</span> ให้ใช้ <code>s.lower_bound</code></p>
+</section>
+
+<section>
+<h1>9 · map_bst ข้างใน</h1>
+<pre><span class="c">// node(const ValueT&amp; data, node* left, node* right, node* parent)</span>
+<span class="c">// ValueT = std::pair&lt;KeyT,MappedT&gt;</span>
+node* &amp;child_link(node* parent, const KeyT&amp; k);  <span class="c">// parent NULL → mRoot</span>
+node* find_node(const KeyT&amp; k, node* r, node* &amp;parent); <span class="c">// ไม่เจอ → NULL</span>
+node* find_min_node(node* r);  find_max_node(r);     <span class="c">// r != NULL</span>
+<span class="c">// แทรก</span>
+node *parent = NULL;
+node *ptr = find_node(k, mRoot, parent);
+if (ptr == NULL) {
+  ptr = new node(std::make_pair(k, v), NULL, NULL, parent);
+  child_link(parent, k) = ptr;  mSize++;
+}
+<span class="c">// erase: ลูก 2 ข้าง → เอา min ของ subtree ขวามาแทน</span>
+<span class="c">//   แล้วต่อ link ของ min ข้ามไป + แก้ parent ของลูกที่ขยับขึ้น</span>
+<span class="c">// ลูก ≤1 → link = (left==NULL)? right : left;</span>
+<span class="c">//          if (link) link-&gt;parent = ptr-&gt;parent;</span>
+<span class="c">// ++it (successor)</span>
+if (ptr-&gt;right) { ptr = ptr-&gt;right; while (ptr-&gt;left) ptr = ptr-&gt;left; }
+else { node *p = ptr-&gt;parent;
+  while (p &amp;&amp; p-&gt;right == ptr) { ptr = p; p = p-&gt;parent; }
+  ptr = p; }</pre>
+</section>
+
+<section>
+<h1>10 · BST recursion templates</h1>
+<p style="margin:0.2mm 0"><code>node</code> เป็น protected ใช้นอกคลาสไม่ได้ จึงเขียน recursion เป็น <b>lambda ใน member</b> (ต้อง <code>#include &lt;functional&gt;</code>)</p>
+<pre>std::function&lt;int(node*)&gt; h = [&amp;](node* n) -&gt; int {
+  if (n == NULL) return -1;                    <span class="c">// height</span>
+  return 1 + std::max(h(n-&gt;left), h(n-&gt;right));
+};
+return h(mRoot);
+<span class="c">// traversal: std::function&lt;void(node*)&gt; f = [&amp;](node *n) { body };</span>
+<span class="c">// pre = ตัวเองก่อน · in = key น้อย→มาก · post = ลูกก่อน (ลบ/รวมค่า)</span>
+pre : if (!n) return; visit(n); f(n-&gt;left); f(n-&gt;right);
+in  : if (!n) return; f(n-&gt;left); visit(n); f(n-&gt;right);
+post: if (!n) return; f(n-&gt;left); f(n-&gt;right); visit(n);
+<span class="c">// visit = std::cout &lt;&lt; n-&gt;data.first · void ห้าม return NULL;</span>
+<span class="c">// 5,3,8,1,4,9 → pre 5 3 1 4 8 9 · in 1 3 4 5 8 9 · post 1 4 3 9 8 5</span>
+<span class="c">// นับ leaf</span>
+if (!n) return 0;  if (!n-&gt;left &amp;&amp; !n-&gt;right) return 1;
+return f(n-&gt;left) + f(n-&gt;right);
+<span class="c">// ผลรวมความลึกของ leaf: ส่ง depth ลงไป f(n, d)</span>
+if (!n-&gt;left &amp;&amp; !n-&gt;right) return d;
+return f(n-&gt;left, d+1) + f(n-&gt;right, d+1);
+<span class="c">// รูปร่างเหมือนกัน</span>
+if (a == NULL || b == NULL) return a == b;
+return f(a-&gt;left, b-&gt;left) &amp;&amp; f(a-&gt;right, b-&gt;right);
+<span class="c">// ขนาด subtree</span>
+return x == NULL ? 0 : 1 + s(x-&gt;left) + s(x-&gt;right);
+<span class="c">// ผลรวมในช่วง [l,r] แบบตัดกิ่ง</span>
+if (mLess(k, l)) return f(n-&gt;right);
+if (mLess(r, k)) return f(n-&gt;left);
+return n-&gt;data.second + f(n-&gt;left) + f(n-&gt;right);
+<span class="c">// lower_bound: key ตัวแรกที่ &gt;= k</span>
+node *n = mRoot, *ans = NULL;
+while (n) { if (mLess(n-&gt;data.first, k)) n = n-&gt;right;
+            else { ans = n; n = n-&gt;left; } }
+return iterator(ans);
+<span class="c">// LCA (ปี 67)</span>
+while (true) { const KeyT &amp;k = n-&gt;data.first;
+  if (mLess(a, k) &amp;&amp; mLess(b, k)) n = n-&gt;left;
+  else if (mLess(k, a) &amp;&amp; mLess(k, b)) n = n-&gt;right;
+  else return iterator(n); }
+<span class="c">// k-th น้อยสุด: inorder ด้วย iterator</span>
+auto it = begin(); for (size_t i = 1; i &lt; k; i++) ++it;
+<span class="c">// นับ node ระดับ L (root = 0): BFS</span>
+std::queue&lt;std::pair&lt;node*,int&gt;&gt; q; q.push({mRoot, 0});
+while (!q.empty()) { auto [n, d] = q.front(); q.pop();
+  if (d == L) { c++; continue; }
+  if (n-&gt;left) q.push({n-&gt;left, d+1});
+  if (n-&gt;right) q.push({n-&gt;right, d+1}); }</pre>
+<ul><li>ข้อมูลจาก subtree ที่ต้องได้หลายค่าพร้อมกัน (สูง+ขนาด, min+max) ให้ return <code>std::pair</code></li>
+</ul>
+</section>
+
+<section class="box">
+<h1>11 · STL USAGE: แพทเทิร์นที่ใช้บ่อย</h1>
+<pre><span class="c">// ลบค่าซ้ำ / บีบพิกัด / นับค่าใน [l,r] (V sort แล้ว)</span>
+sort(v.begin(), v.end());
+v.erase(unique(v.begin(), v.end()), v.end());
+for (int &amp;x : a)
+  x = lower_bound(v.begin(), v.end(), x) - v.begin();
+upper_bound(V.begin(),V.end(),r)-lower_bound(V.begin(),V.end(),l)
+<span class="c">// multiset ลบตัวเดียว · ลบระหว่างวน: it = M.erase(it);</span>
+S.erase(S.find(x));
+<span class="c">// รวมช่วง [l,r] ใน map&lt;int,int&gt; start→end (line_monopoly)</span>
+auto it = M.upper_bound(l);
+if (it != M.begin() &amp;&amp; prev(it)-&gt;second &gt;= l-1) it = prev(it);
+while (it != M.end() &amp;&amp; it-&gt;first &lt;= r+1) {
+  l = min(l, it-&gt;first); r = max(r, it-&gt;second); it = M.erase(it); }
+M[l] = r;
+<span class="c">// min-heap ของ pair / set&lt;pair&gt; = PQ ที่อัปเดตได้</span>
+typedef pair&lt;int,int&gt; pii;
+priority_queue&lt;pii, vector&lt;pii&gt;, greater&lt;pii&gt;&gt; h;
+S.erase({oldKey, id}); S.insert({newKey, id});
+auto [k, id] = *S.begin();</pre>
+</section>
+
+</div>
+</body>
+</html>
