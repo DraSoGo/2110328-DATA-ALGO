@@ -1,0 +1,26 @@
+@page { size: A4; margin: 3.5mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Sarabun", sans-serif; font-size: 6.3pt; line-height: 1.12; color: #000; }
+.flow, .tables { column-count: 2; column-gap: 2.5mm; column-rule: 0.2mm solid #bbb; }
+h1 { font-size: 7.6pt; margin: 0.5mm 0 0.3mm; padding: 0.1mm 1mm; background: #000; color: #fff; break-after: avoid; }
+.u { margin-bottom: 0.3mm; }
+.u:has(pre.long) { break-inside: auto; }
+p { margin: 0.15mm 0; }
+p.cap { break-after: avoid; margin-top: 0.3mm; }
+p.note { border: 0.3mm dashed #000; padding: 0.2mm 0.8mm; margin: 0.4mm 0; break-inside: avoid; }
+pre { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 5.6pt; line-height: 1.06; margin: 0.15mm 0; padding: 0.25mm 0.6mm; background: #f1f1f1; border-left: 0.5mm solid #555; white-space: pre-wrap; word-break: break-word; orphans: 3; widows: 3; }
+pre.long { break-inside: auto; }
+code { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 5.5pt; background: #eee; padding: 0 0.3mm; }
+.c { color: #555; }
+ul, ol { margin: 0.15mm 0; padding-left: 3.4mm; }
+li { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 5.8pt; line-height: 1.09; }
+td, th { border: 0.2mm solid #888; padding: 0.05mm 0.5mm; vertical-align: top; text-align: left; }
+th { background: #ddd; }
+section { break-inside: avoid; margin-bottom: 0.7mm; }
+.box { border: 0.45mm solid #000; padding: 0.4mm 0.8mm; }
+.warn { border: 0.35mm dashed #000; padding: 0.4mm 0.8mm; }
+.nw { white-space: nowrap; }
+table.srt { table-layout: fixed; }
+table.srt td, table.srt th { white-space: normal; overflow-wrap: break-word; }

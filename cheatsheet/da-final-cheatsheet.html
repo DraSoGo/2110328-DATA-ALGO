@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Data Algo Final cheat sheet</title>
+<style>
+@page { size: A4; margin: 3.5mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Sarabun", sans-serif; font-size: 6.3pt; line-height: 1.12; color: #000; }
+.flow, .tables { column-count: 2; column-gap: 2.5mm; column-rule: 0.2mm solid #bbb; }
+h1 { font-size: 7.6pt; margin: 0.5mm 0 0.3mm; padding: 0.1mm 1mm; background: #000; color: #fff; break-after: avoid; }
+.u { margin-bottom: 0.3mm; }
+.u:has(pre.long) { break-inside: auto; }
+p { margin: 0.15mm 0; }
+p.cap { break-after: avoid; margin-top: 0.3mm; }
+p.note { border: 0.3mm dashed #000; padding: 0.2mm 0.8mm; margin: 0.4mm 0; break-inside: avoid; }
+pre { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 5.6pt; line-height: 1.06; margin: 0.15mm 0; padding: 0.25mm 0.6mm; background: #f1f1f1; border-left: 0.5mm solid #555; white-space: pre-wrap; word-break: break-word; orphans: 3; widows: 3; }
+pre.long { break-inside: auto; }
+code { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 5.5pt; background: #eee; padding: 0 0.3mm; }
+.c { color: #555; }
+ul, ol { margin: 0.15mm 0; padding-left: 3.4mm; }
+li { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 5.8pt; line-height: 1.09; }
+td, th { border: 0.2mm solid #888; padding: 0.05mm 0.5mm; vertical-align: top; text-align: left; }
+th { background: #ddd; }
+section { break-inside: avoid; margin-bottom: 0.7mm; }
+.box { border: 0.45mm solid #000; padding: 0.4mm 0.8mm; }
+.warn { border: 0.35mm dashed #000; padding: 0.4mm 0.8mm; }
+.nw { white-space: nowrap; }
+table.srt { table-layout: fixed; }
+table.srt td, table.srt th { white-space: normal; overflow-wrap: break-word; }
+
+</style>
+</head>
+<body>
+<div class="flow">
+<h1>1 · หัวไฟล์</h1>
+<pre>#pragma GCC optimize("O3,unroll-loops")
+#include &lt;bits/stdc++.h&gt;
+using namespace std; const int sz = 1e5+10; const long long MOD = 100000007;
+int n,e,u,v,w;
+int main() {
+  ios_base::sync_with_stdio(0); cin.tie(0);cout.tie(0); cin &gt;&gt; n &gt;&gt; e;
+  for (int i = 0; i &lt; e; i++) {
+    cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+    u--,v--;            <span class="c">// โจทย์นับจาก 1 }</span>
+  return 0; }</pre>
+<p class="note">MOD ของ Final ส่วนใหญ่ <b>100000007</b> (ไม่ใช่ 1e9+7) · ลบ: <code>(a-b+MOD)%MOD</code> · ผลรวมใหญ่ใช้ <code>long long</code> · ขึ้นบรรทัดใช้ <code>"\n"</code></p>
+<h1>2 · GEN ทุกแบบ (state space search)</h1>
+<div class="u"><p class="cap">ตัวกลาง: เก็บใน V แล้วพิมพ์</p><pre>vector &lt;int&gt; V; int n,k; bool vis[25];
+void show() {
+  for (auto i:V) { cout &lt;&lt; i &lt;&lt; " "; }
+  cout &lt;&lt; "\n"; }</pre></div>
+<div class="u"><p class="cap"><b>1..n ซ้ำได้</b> ยาว k (nᵏ แบบ) · <code>genA();</code></p><pre>void genA() {
+  if (V.size() == k) { show(); return; }
+  for (int i = 1; i &lt;= n; i++) { V.push_back(i); genA(); V.pop_back(); } }</pre></div>
+<div class="u"><p class="cap"><b>1..n ซ้ำไม่ได้</b> ยาว k (k = n คือ permutation)</p><pre>void genB() {
+  if (V.size() == k) { show(); return; }
+  for (int i = 1; i &lt;= n; i++) {
+    if (!vis[i]) {
+      vis[i] = 1; V.push_back(i); genB(); vis[i] = 0; V.pop_back(); } } }</pre></div>
+<div class="u"><p class="cap"><b>บังคับ a มาก่อน b</b>: ตั้ง <code>bf[b] = a</code> แล้วใส่ในลูป genB ก่อน <code>vis[i] = 1</code></p><pre>if (bf[i] != 0 &amp;&amp; !vis[bf[i]]) { continue; }</pre></div>
+<div class="u"><p class="cap"><b>เลือก k ตัว ไม่สนลำดับ</b> C(n,k) · <code>genC(1);</code> · เปลี่ยนเป็น <code>genC(i)</code> = เลือกตัวซ้ำได้</p><pre>void genC(int st) {
+  if (V.size() == k) { show(); return; }
+  for (int i = st; i &lt;= n; i++) { V.push_back(i); genC(i+1); V.pop_back(); } }</pre></div>
+<p class="note"><b>01 ยาว n + เงื่อนไข</b>: ใช้ genA กับ <code>i = 0..1</code>, k = n แล้วเช็กก่อน push (เช่น ห้าม 1 ติดกัน: <code>if (i == 1 &amp;&amp; !V.empty() &amp;&amp; V.back() == 1) continue;</code>) · นับ/ติดกัน: ส่ง state เป็นพารามิเตอร์ <code>gen(one,run)</code> · ตัดกิ่ง: <code>if (one &gt; k || one+left &lt; k) return;</code> · ถามแค่ "กี่แบบ" n ใหญ่ → ใช้ DP หัวข้อ 4</p>
+<div class="u"><p class="cap"><b>ตัวอักษร k ชนิด ยาว n</b> ชนิด c ใช้ได้ ≤ cnt[c] (ABC/ABCD Permutation)</p><pre>int cnt[26]; string S;
+void genG() {
+  if (S.size() == n) { cout &lt;&lt; S &lt;&lt; "\n"; return; }
+  for (int c = 0; c &lt; k; c++) {
+    if (cnt[c] &gt; 0) {
+      cnt[c]--; S.push_back('A'+c); genG(); cnt[c]++; S.pop_back(); } } }</pre></div>
+<div class="u"><p class="cap"><b>subset เลือก/ไม่เลือก</b> (Form Team) · <code>genS(0,0);</code></p><pre>long long A[25],total,ans;
+void genS(int i,long long sum) {
+  if (i == n) { ans = min(ans,llabs(total-2*sum)); return; }
+  genS(i+1,sum+A[i]); genS(i+1,sum); }</pre></div>
+
+<div class="u"><p class="cap"><b>ทุกเส้นทางใน grid</b> ห้ามซ้ำช่อง (Map Walk) · <code>vis[0][0] = 1; walk(0,0);</code></p><pre>int R,C,T[12][12]; bool vis[12][12];
+int di[3] = {0,1,-1};
+int dj[3] = {1,0,0};
+char mv[3] = {'A','B','C'};
+string P;
+void walk(int i,int j) {
+  if (i == R-1 &amp;&amp; j == C-1) { cout &lt;&lt; P &lt;&lt; "\n"; return; }
+  for (int d = 0; d &lt; 3; d++) {
+    int ni = i+di[d],nj = j+dj[d];
+    if (ni &lt; 0 || nj &lt; 0) { continue; }
+    if (ni &gt;= R || nj &gt;= C || T[ni][nj] == 1) { continue; }
+    if (vis[ni][nj]) { continue; }
+    vis[ni][nj] = 1; P.push_back(mv[d]); walk(ni,nj); vis[ni][nj] = 0;
+    P.pop_back(); } }</pre></div>
+<p class="note">ลูป i จากน้อยไปมาก = ได้ลำดับพจนานุกรมเอง · ต้องพิมพ์จำนวนก่อน: เก็บ <code>vector &lt;vector&lt;int&gt;&gt; ANS; ANS.push_back(V);</code> แล้วพิมพ์ <code>ANS.size()</code> · เงื่อนไขอื่น: เช็กก่อน push (ตัดกิ่ง) หรือเช็กตอน <code>V.size() == n</code> · <code>sort</code> แล้ว <code>do { } while (next_permutation(V.begin(),V.end()));</code> = permutation ที่ข้ามตัวซ้ำ</p>
+<h1>3 · Divide & Conquer</h1>
+<div class="u"><p class="cap"><b>binary search</b>: ตัวสุดท้ายที่ ≤ x (A เรียงแล้ว) · กลับเป็น <code>A[m] &gt;= x</code> แล้วขยับ r = ตัวแรกที่ ≥ x</p><pre>const int sz = 1e5+10; int n,x,A[sz];
+int bs() {
+  int l = 0,r = n-1,ans = -1;
+  while (l &lt;= r) {
+    int m = (l+r)/2;
+    if (A[m] &lt;= x) { ans = m; l = m+1; } else { r = m-1; } }
+  return ans; }</pre></div>
+<div class="u"><p class="cap"><b>merge sort + นับ inversion</b> (co = จำนวน shift ของ insertion sort) · <code>msort(V,0,n-1,tmp);</code></p><pre>long long co;
+void merge(vector &lt;int&gt; &amp;V,int start,int mid,int stop,vector &lt;int&gt; &amp;tmp) {
+  int bi = start; int ci = mid+1;
+  for (int i = start; i &lt;= stop; i++) {
+    if (bi &gt; mid) { tmp[i] = V[ci++]; continue; }
+    if (ci &gt; stop) { tmp[i] = V[bi++]; continue; }
+    if (V[bi] &lt;= V[ci]) { tmp[i] = V[bi++]; }
+    else { tmp[i] = V[ci++]; co += mid-bi+1; } }
+  for (int i = start; i &lt;= stop; i++) { V[i] = tmp[i]; } }
+void msort(vector &lt;int&gt; &amp;V,int start,int stop,vector &lt;int&gt; &amp;tmp) {
+  if (start &lt; stop) {
+    int mid = (start+stop)/2; msort(V,start,mid,tmp); msort(V,mid+1,stop,tmp);
+    merge(V,start,mid,stop,tmp); } }</pre></div>
+<div class="u"><p class="cap"><b>a^b mod m</b> O(log b)</p><pre>long long pw(long long a,long long b,long long m) {
+  if (b == 0) { return 1%m; }
+  long long h = pw(a,b/2,m); h = h*h%m;
+  if (b%2 == 1) { h = h*(a%m)%m; }
+  return h; }</pre></div>
+
+<h1>4 · DP (bottom-up)</h1>
+<p class="note"><b>ออกแบบ</b>: DP[i][...] หมายถึงอะไร → มาจากช่องไหน → base → ลำดับลูป → คำตอบอยู่ช่องไหน · เงื่อนไข "ห้ามติดกัน/ห้ามซ้ำครั้งก่อน" = <b>เพิ่มมิติเป็นตัวสุดท้าย</b> · นับจำนวนแบบ: += แล้ว %MOD ทุกครั้ง</p>
+<div class="u"><p class="cap"><b>นับวิธีกิน/แบ่ง เรียงลำดับนับต่างกัน</b> (Chocolate, บันได) DP[i] = Σ DP[i−s] ทุก s ใน S</p><pre>const int sz = 1e5+10; long long DP[sz],md; int n; vector &lt;int&gt; S;
+long long solve() {
+  DP[0] = 1;
+  for (int i = 1; i &lt;= n; i++) {
+    for (auto s:S) { if (i &gt;= s) { DP[i] = (DP[i]+DP[i-s])%md; } } }
+  return DP[n]; }</pre></div>
+<div class="u"><p class="cap"><b>coin change</b> จำนวนเหรียญน้อยสุด (INT_MAX = ทำไม่ได้)</p><pre>const int sz = 1e5+10; int X,DP[sz]; vector &lt;int&gt; S;
+int solve() {
+  fill(DP,DP+X+1,INT_MAX); DP[0] = 0;
+  for (int i = 1; i &lt;= X; i++) {
+    for (auto s:S) {
+      if (i &gt;= s &amp;&amp; DP[i-s] != INT_MAX) { DP[i] = min(DP[i],DP[i-s]+1); } } }
+  return DP[X]; }</pre><p class="cap">นับวิธีแบบ<b>ไม่สนลำดับ</b>: สลับลูป เอาเหรียญไว้นอก</p><pre>const int sz = 1e5+10; long long DP[sz]; int X; vector &lt;int&gt; S;
+long long solve() {
+  DP[0] = 1;
+  for (auto s:S) { for (int i = s; i &lt;= X; i++) { DP[i] += DP[i-s]; } }
+  return DP[X]; }</pre></div>
+<div class="u"><p class="cap"><b>ตาราง 2×n ห้าม 1 ติดกัน</b> (Table no 11): state = ลายของคอลัมน์ 0:ไม่มี 1 · 1:1 แถวบน · 2:1 แถวล่าง · n ถึง 10⁷ ใช้ int ประหยัด mem</p><pre>const int sz = 1e7+10; const int MOD = 100000007; int n,DP[sz][3];
+int solve() {
+  DP[1][0] = DP[1][1] = DP[1][2] = 1;
+  for (int i = 2; i &lt;= n; i++) {
+    DP[i][0] = ((long long)DP[i-1][0]+DP[i-1][1]+DP[i-1][2])%MOD;
+    DP[i][1] = (DP[i-1][0]+DP[i-1][2])%MOD;
+    DP[i][2] = (DP[i-1][0]+DP[i-1][1])%MOD; }
+  return ((long long)DP[n][0]+DP[n][1]+DP[n][2])%MOD; }</pre></div>
+<div class="u"><p class="cap"><b>สามเหลี่ยมตัวเลข</b> ผลรวมทางเดินมากสุด (ลงล่าง/ล่างขวา) ไล่จากล่างขึ้นบน</p><pre>int n; long long T[1005][1005],DP[1005][1005];
+long long solve() {
+  for (int j = 0; j &lt; n; j++) { DP[n-1][j] = T[n-1][j]; }
+  for (int i = n-2; i &gt;= 0; i--) {
+    for (int j = 0; j &lt;= i; j++) {
+      DP[i][j] = T[i][j]+max(DP[i+1][j],DP[i+1][j+1]); } }
+  return DP[0][0]; }</pre></div>
+<div class="u"><p class="cap"><b>C(n,k)</b> สามเหลี่ยมปาสคาล (ถ้ามี mod ใส่ %MOD)</p><pre>int n,k; long long DP[1005][1005];
+long long solve() {
+  for (int i = 0; i &lt;= n; i++) {
+    DP[i][0] = DP[i][i] = 1;
+    for (int j = 1; j &lt; i; j++) { DP[i][j] = DP[i-1][j-1]+DP[i-1][j]; } }
+  return DP[n][k]; }</pre></div>
+<div class="u"><p class="cap"><b>max subarray</b> (Kadane) · ผลรวมแนวทะแยงมากสุด: ทำทีละเส้นทะแยง</p><pre>const int sz = 1e5+10; int n; long long A[sz];
+long long solve() {
+  long long sum = 0,ans = LLONG_MIN;
+  for (int i = 0; i &lt; n; i++) { sum = max(A[i],sum+A[i]); ans = max(ans,sum); }
+  return ans; }</pre></div>
+<div class="u"><p class="cap"><b>recurrence เชิงเส้น</b> R(i) = Σ c[j]·R(i−j) · รับ c[1..k] และใส่ค่าเริ่ม a ลง DP[0..k−1] ก่อนเรียก (n &lt; k ตอบ DP[n] เลย)</p><pre>const int sz = 1e5+10; long long DP[sz],c[1005],md; int k,n;
+long long solve() {
+  for (int i = k; i &lt;= n; i++) {
+    DP[i] = 0;
+    for (int j = 1; j &lt;= k; j++) { DP[i] += c[j]*DP[i-j]; DP[i] %= md; } }
+  return DP[n]; }</pre></div>
+<div class="u"><p class="cap"><b>มิติ = ตัวสุดท้าย</b> (VVW): DP[i][0] จบด้วย V, DP[i][1] จบด้วย W (กิน 2 ช่อง, ห้าม W ติด W)</p><pre>const int sz = 1e6+10; const long long MOD = 100000007; long long DP[sz][2];
+bool noV[sz]; int n;
+long long solve() {
+  DP[0][0] = 1;
+  for (int i = 1; i &lt;= n; i++) {
+    if (!noV[i]) { DP[i][0] = (DP[i-1][0]+DP[i-1][1])%MOD; }
+    if (i &gt;= 2) { DP[i][1] = DP[i-2][0]; } }
+  return (DP[n][0]+DP[n][1])%MOD; }</pre></div>
+<div class="u"><p class="cap"><b>มิติ = 2 ตัวสุดท้าย</b> (One Two Apart: 1 กับ 2 ต้องห่างกัน ≥ 3 ช่อง): DP[i][a][b] = ยาว i สองช่องท้ายเป็น a,b · คำตอบ = ผลรวม DP[n][a][b]</p><pre>const int sz = 1e6+10; const long long MOD = 100000007; long long DP[sz][3][3];
+int n;
+bool ok(int a,int b) { return a*b != 2; }</pre><p class="note"><b>ok(a,b)</b> = เลข a กับ b อยู่ใกล้กัน (ห่าง 1–2 ช่อง) ได้ไหม · ค่า 0..2 คูณกันได้ 2 <b>เฉพาะคู่ 1-2</b> → <code>a*b != 2</code> = ไม่ใช่คู่ 1-2 · เติม c ต่อท้าย ...a b: <code>ok(b,c)</code> เช็กห่าง 1, <code>ok(a,c)</code> เช็กห่าง 2 (ช่องที่ไกลกว่านั้นห่าง ≥ 3 อยู่แล้ว)</p><pre>long long solve() {
+  for (int a = 0; a &lt; 3; a++) {
+    for (int b = 0; b &lt; 3; b++) { DP[2][a][b] = ok(a,b); } }
+  for (int i = 3; i &lt;= n; i++) {
+    for (int a = 0; a &lt; 3; a++) {
+      for (int b = 0; b &lt; 3; b++) {
+        for (int c = 0; c &lt; 3; c++) {
+          if (ok(b,c) &amp;&amp; ok(a,c)) {
+            DP[i][b][c] += DP[i-1][a][b]; DP[i][b][c] %= MOD; } } } } }
+  long long ans = 0;
+  for (int a = 0; a &lt; 3; a++) {
+    for (int b = 0; b &lt; 3; b++) { ans = (ans+DP[n][a][b])%MOD; } }
+  return ans; }</pre></div>
+<div class="u"><p class="cap"><b>grid + มิติทางที่มาล่าสุด</b> (New Game Plus): DP[i][j][d], d = 3 คือจุดเริ่ม · คำตอบ = ผลรวมคอลัมน์สุดท้าย</p><pre class="long">const long long MOD = 100000007; int R,C,T[505][505]; long long DP[505][505][4];
+long long solve() {
+  int di[3] = {-1,0,1};
+  for (int i = 0; i &lt; R; i++) { if (T[i][0] == 0) { DP[i][0][3] = 1; } }
+  for (int j = 0; j+1 &lt; C; j++) {
+    for (int i = 0; i &lt; R; i++) {
+      for (int last = 0; last &lt; 4; last++) {
+        for (int d = 0; d &lt; 3; d++) {
+          int ni = i+di[d];
+          if (d == last || ni &lt; 0 || ni &gt;= R) { continue; }
+          if (T[ni][j+1] == 1) { continue; }
+          DP[ni][j+1][d] += DP[i][j][last]; DP[ni][j+1][d] %= MOD; } } } }
+  long long ans = 0;
+  for (int i = 0; i &lt; R; i++) {
+    for (int d = 0; d &lt; 4; d++) { ans = (ans+DP[i][C-1][d])%MOD; } }
+  return ans; }</pre></div>
+<div class="u"><p class="cap"><b>knapsack 0/1</b> + ย้อนว่าเลือกชิ้นไหน (pick) · น้ำหนัก W ค่า P</p><pre>const int N = 105,M = 1e4+10; int n,cap,W[N],P[N]; long long DP[N][M];
+vector &lt;int&gt; pick;
+long long solve() {
+  for (int i = 1; i &lt;= n; i++) {
+    for (int j = 0; j &lt;= cap; j++) {
+      DP[i][j] = DP[i-1][j];
+      if (j &gt;= W[i-1]) {
+        long long t = DP[i-1][j-W[i-1]]+P[i-1]; DP[i][j] = max(DP[i][j],t); } }
+  }
+  int j = cap;
+  for (int i = n; i &gt;= 1; i--) {
+    if (DP[i][j] != DP[i-1][j]) { pick.push_back(i-1); j -= W[i-1]; } }
+  return DP[n][cap]; }</pre></div>
+<div class="u"><p class="cap"><b>LCS</b> + ย้อนเอาสตริง (ans) · <b>LPS</b> (Hidden Palindrome): <code>s1 = s; s2 = s; reverse(s2.begin(),s2.end()); cout &lt;&lt; solve();</code> (ไม่ต้องใช้ ans ก็ลบส่วน while ทิ้งได้)</p><pre>string s1,s2,ans; int DP[3005][3005];
+int solve() {
+  int n1 = s1.length(),n2 = s2.length();
+  for (int i = 1; i &lt;= n1; i++) {
+    for (int j = 1; j &lt;= n2; j++) {
+      if (s1[i-1] == s2[j-1]) { DP[i][j] = 1+DP[i-1][j-1]; }
+      else { DP[i][j] = max(DP[i][j-1],DP[i-1][j]); } } }
+  int i = n1,j = n2;
+  while (i &gt; 0 &amp;&amp; j &gt; 0) {
+    if (s1[i-1] == s2[j-1]) { ans.push_back(s1[i-1]); i--,j--; }
+    else if (DP[i-1][j] &gt;= DP[i][j-1]) { i--; } else { j--; } }
+  reverse(ans.begin(),ans.end()); return DP[n1][n2]; }</pre></div>
+<div class="u"><p class="cap"><b>LIS</b> O(n log n) + ย้อนเอาลำดับ (ans) · id = index ของตัวท้ายแต่ละความยาว</p><pre>const int sz = 1e5+10; int n,A[sz],par[sz]; vector &lt;int&gt; V,id,ans;
+int solve() {
+  for (int i = 0; i &lt; n; i++) {
+    int x = A[i]; auto it = lower_bound(V.begin(),V.end(),x);
+    int idx = it-V.begin();
+    if (idx &gt;= V.size()) { V.push_back(A[i]); id.push_back(i); }
+    else { V[idx] = A[i]; id[idx] = i; }
+    par[i] = (idx == 0?-1:id[idx-1]); }
+  int now = (id.empty()?-1:id.back());
+  while (now != -1) { ans.push_back(A[now]); now = par[now]; }
+  reverse(ans.begin(),ans.end()); return V.size(); }</pre></div>
+<p class="note">DP ช่วง (ตัด/รวมช่วง): <code>DP[l][r] = min(DP[l][i]+DP[i+1][r]+cost)</code> ทุก i ใน [l,r) วนความยาวช่วงจากสั้นไปยาว O(n³)</p>
+<div class="u"><p class="cap"><b>bitmask TSP</b> (k ≤ 16): DP[mask][u] = ไปครบ mask จบที่ u · D = ระยะสั้นสุดระหว่างจุด (Floyd/DJ) · pr ไว้ย้อนลำดับ · k ≤ 8 ใช้ next_permutation ลองทุกลำดับก็ได้</p><pre class="long">const long long inf = 1e18; int k,pr[1&lt;&lt;16][16];
+long long D[16][16],DP[1&lt;&lt;16][16];
+long long solve() {
+  for (int mask = 0; mask &lt; (1&lt;&lt;k); mask++) {
+    for (int u = 0; u &lt; k; u++) { DP[mask][u] = inf; pr[mask][u] = -1; } }
+  for (int i = 0; i &lt; k; i++) { DP[1&lt;&lt;i][i] = 0; }
+  for (int mask = 1; mask &lt; (1&lt;&lt;k); mask++) {
+    for (int u = 0; u &lt; k; u++) {
+      if (!(mask&gt;&gt;u&amp;1) || DP[mask][u] == inf) { continue; }
+      for (int v = 0; v &lt; k; v++) {
+        int nm = mask|(1&lt;&lt;v);
+        if (mask&gt;&gt;v&amp;1) { continue; }
+        if (DP[nm][v] &gt; DP[mask][u]+D[u][v]) {
+          DP[nm][v] = DP[mask][u]+D[u][v]; pr[nm][v] = u; } } } }
+  long long best = inf;
+  for (int u = 0; u &lt; k; u++) { best = min(best,DP[(1&lt;&lt;k)-1][u]); }
+  return best; }</pre></div>
+<h1>5 · BFS / DFS / cycle / topo</h1>
+<div class="u"><p class="cap"><b>BFS</b> ระยะ + par ไว้ย้อนทาง · หลายจุดเริ่ม: ตั้ง dis = 0 แล้ว push ทุกจุด</p><pre>const int sz = 1e5+10; int n,e,u,v; vector &lt;int&gt; G[sz]; queue &lt;int&gt; Q;
+int dis[sz],par[sz];
+void BFS(int st) {
+  fill(dis,dis+n,-1); fill(par,par+n,-1); dis[st] = 0; Q.push(st);
+  while (!Q.empty()) {
+    int node = Q.front(); Q.pop();
+    for (auto nxt:G[node]) {
+      if (dis[nxt] == -1) {
+        dis[nxt] = dis[node]+1; par[nxt] = node; Q.push(nxt); } } } }</pre></div>
+<div class="u"><p class="cap">ย้อน path จาก ed (ใช้ได้กับ par ของ DJ / BMF ด้วย)</p><pre>vector &lt;int&gt; P;
+for (int x = ed; x != -1; x = par[x]) { P.push_back(x); }
+reverse(P.begin(),P.end());</pre></div>
+<div class="u"><p class="cap"><b>DFS</b></p><pre>bool vis[sz];
+void dfs(int node) {
+  vis[node] = 1;
+  for (auto nxt:G[node]) { if (!vis[nxt]) { dfs(nxt); } } }</pre><p class="cap">นับ component · K โหนดแรกที่เจอ = เซตที่เชื่อมกัน</p><pre>for (int i = 0; i &lt; n; i++) { if (!vis[i]) { co++; dfs(i); } }</pre></div>
+<div class="u"><p class="cap"><b>cycle กราฟไม่มีทิศ</b> · <code>cyc(i,-1)</code></p><pre>bool cyc(int node,int pa) {
+  vis[node] = 1;
+  for (auto nxt:G[node]) {
+    if (!vis[nxt]) { if (cyc(nxt,node)) { return 1; } }
+    else if (nxt != pa) { return 1; } }
+  return 0; }</pre></div>
+<div class="u"><p class="cap"><b>cycle กราฟมีทิศ</b>: col 0 ยังไม่ไป, 1 กำลังอยู่ในทาง, 2 เสร็จ</p><pre>int col[sz];
+bool dcyc(int node) {
+  col[node] = 1;
+  for (auto nxt:G[node]) {
+    if (col[nxt] == 1) { return 1; }
+    if (col[nxt] == 0 &amp;&amp; dcyc(nxt)) { return 1; } }
+  col[node] = 2; return 0; }</pre></div>
+<div class="u"><p class="cap"><b>Topo sort</b> (นับ in[v]++ ตอนรับ edge) · TP.size() &lt; n = มี cycle</p><pre>int in[sz]; vector &lt;int&gt; TP;
+void Topo() {
+  for (int i = 0; i &lt; n; i++) { if (in[i] == 0) { Q.push(i); } }
+  while (!Q.empty()) {
+    int node = Q.front(); Q.pop(); TP.push_back(node);
+    for (auto nxt:G[node]) {
+      in[nxt]--;
+      if (in[nxt] == 0) { Q.push(nxt); } } } }</pre></div>
+<div class="u"><p class="cap"><b>BFS บน grid</b> หลายจุดเริ่ม (Sea Bridge, Border Extend) · 3 = ช่องห้ามผ่าน</p><pre class="long">struct pos { int i,j; };
+const int sz = 1005; int n,m; int T[sz][sz],dis[sz][sz];
+int di[4] = {0,0,1,-1};
+int dj[4] = {1,-1,0,0};
+queue &lt;pos&gt; Q;
+bool check(int i,int j) {
+  if (i &lt; 0 || j &lt; 0 || i &gt;= n || j &gt;= m) { return 0; }
+  return T[i][j] != 3 &amp;&amp; dis[i][j] == -1; }
+void BFS() {
+  while (!Q.empty()) {
+    auto [ii,jj] = Q.front(); Q.pop();
+    for (int d = 0; d &lt; 4; d++) {
+      int ni = ii+di[d]; int nj = jj+dj[d];
+      if (check(ni,nj)) {
+        dis[ni][nj] = dis[ii][jj]+1;
+        Q.push({ni,nj}); } } } }</pre><p class="cap">ใน main: ใส่ทุกช่องต้นทางก่อน</p><pre>memset(dis,-1,sizeof(dis));
+for (int i = 0; i &lt; n; i++) {
+  for (int j = 0; j &lt; m; j++) {
+    if (T[i][j] == 1) {
+      dis[i][j] = 0;
+      Q.push({i,j}); } } }
+BFS();</pre></div>
+<h1>6 · Shortest path</h1>
+<div class="u"><p class="cap"><b>Dijkstra</b> (w ≥ 0) O((V+E) log V) · ค่าผ่านโหนด (Buffet Flight): ใส่ edge a→b หนัก co[a]+ci[b]</p><pre class="long">struct GP {
+  int v,w;
+  bool operator &lt; (const GP&amp;a)const { return a.w &lt; w; }
+};
+const int sz = 1e5+10; int n,e,u,v,w; vector &lt;GP&gt; G[sz]; priority_queue &lt;GP&gt; PQ;
+bool vis[sz]; int dis[sz],par[sz];
+void DJ(int st) {
+  fill(dis,dis+sz,INT_MAX); fill(par,par+sz,-1); dis[st] = 0;
+  PQ.push({st,0});
+  while (!PQ.empty()) {
+    auto [node,w] = PQ.top(); PQ.pop();
+    if (vis[node]) { continue; }
+    vis[node] = 1;
+    for (auto [nxt,nw]:G[node]) {
+      if (dis[nxt] &gt; dis[node]+nw) {
+        dis[nxt] = dis[node]+nw; par[nxt] = node;
+        PQ.push({nxt,dis[nxt]}); } } } }</pre></div>
+<div class="u"><p class="cap"><b>Bellman-Ford</b> (w ติดลบได้) O(VE) · คืน 1 = มี negative cycle</p><pre>struct GP { int u,v,w; };
+const int sz = 1e5+10; int n,e,u,v,w; vector &lt;GP&gt; G; int dis[sz],par[sz];
+bool BMF(int st) {
+  fill(dis,dis+sz,INT_MAX); fill(par,par+sz,-1); dis[st] = 0; bool ch = 0;
+  for (int i = 0; i &lt; n; i++) {
+    for (auto [u,v,w]:G) {
+      if (dis[u] == INT_MAX) { continue; }
+      if (dis[v] &gt; dis[u]+w) {
+        dis[v] = dis[u]+w; par[v] = u;
+        if (i == n-1) { ch = 1; } } } }
+  return ch; }</pre></div>
+<div class="u"><p class="cap"><b>Floyd-Warshall</b> ทุกคู่ O(V³) · nxt ไว้ย้อนทาง</p><pre>const int sz = 505; int n; long long G[sz][sz]; int nxt[sz][sz];
+void FW() {
+  for (int k = 0; k &lt; n; k++) {
+    for (int i = 0; i &lt; n; i++) {
+      for (int j = 0; j &lt; n; j++) {
+        if (G[i][j] &gt; G[i][k]+G[k][j]) {
+          G[i][j] = G[i][k]+G[k][j]; nxt[i][j] = nxt[i][k]; } } } } }</pre><p class="cap">ใน main ก่อนรับ edge (แล้ว <code>G[u][v] = min(G[u][v],w)</code>) จากนั้นเรียก <code>FW();</code></p><pre>for (int i = 0; i &lt; n; i++) {
+  for (int j = 0; j &lt; n; j++) { G[i][j] = (i == j?0:INT_MAX); nxt[i][j] = j; } }</pre><p class="cap">path จาก i ไป j</p><pre>P.push_back(i);
+while (i != j) { i = nxt[i][j]; P.push_back(i); }</pre></div>
+<h1>7 · MST</h1>
+<div class="u"><p class="cap"><b>Kruskal</b> O(E log E) · MST เก็บ edge ที่เลือก (เรียงน้อย→มาก)</p><pre class="long">struct GP {
+  int u,v,w;
+  bool operator &lt; (const GP&amp;a)const { return w &lt; a.w; }
+};
+const int sz = 1e5+10; int n,e,u,v,w,ans; int par[sz],mem[sz];
+vector &lt;GP&gt; G,MST;
+int fp(int x) {
+  if (x == par[x]) { return x; }
+  return par[x] = fp(par[x]); }
+void KK() {
+  for (int i = 0; i &lt; n; i++) { par[i] = i; mem[i] = 1; }
+  sort(G.begin(),G.end());
+  for (auto [u,v,w]:G) {
+    int pu = fp(u),pv = fp(v);
+    if (pv != pu) {
+      ans += w;
+      MST.push_back({u,v,w});
+      if (mem[pu] &gt;= mem[pv]) { mem[pu] += mem[pv]; par[pv] = pu; }
+      else { mem[pv] += mem[pu]; par[pu] = pv; } } } }</pre></div>
+<p class="note">max spanning tree: กลับ operator เป็น <code>w &gt; a.w</code> · มีของฟรีเชื่อม K กลุ่ม (Internet Provider): ลบ K−1 edge ท้ายของ MST ออก · บังคับใช้ edge: รวม par ก่อนเริ่ม · cycle กราฟไม่มีทิศ: <code>fp(u) == fp(v)</code></p>
+<div class="u"><p class="cap"><b>Prim</b> O(E log V) · โครงเดียวกับ DJ</p><pre class="long">struct GP {
+  int v,w;
+  bool operator &lt; (const GP&amp;a)const { return a.w &lt; w; }
+};
+const int sz = 1e5+10; int n,e,u,v,w,ans; vector &lt;GP&gt; G[sz]; bool vis[sz];
+priority_queue &lt;GP&gt; PQ; int dis[sz];
+void prim(int st) {
+  fill(dis,dis+sz,INT_MAX);
+  PQ.push({st,0});
+  dis[st] = 0;
+  while (!PQ.empty()) {
+    auto [node,w] = PQ.top(); PQ.pop();
+    if (vis[node]) { continue; }
+    vis[node] = 1; ans += w;
+    for (auto [nxt,nw]:G[node]) {
+      if (!vis[nxt] &amp;&amp; dis[nxt] &gt; nw) {
+        dis[nxt] = nw;
+        PQ.push({nxt,nw}); } } } }</pre></div>
+<section class="box">
+<h1>8 · เลือกวิธีจากขนาด n (~10⁸ op/วินาที)</h1>
+<p><b>n ≤ 10–12</b>: n!, kⁿ (gen ทุกแบบ) · <b>≤ 20–25</b>: 2ⁿ (subset, bitmask) · <b>≤ 500</b>: n³ (Floyd, DP 3 มิติ) · <b>≤ 5,000</b>: n² (LCS, knapsack) · <b>≤ 10⁶</b>: n log n / n (sort, BFS, DJ, DP 1 มิติ) · <b>≤ 10¹⁸</b>: log n (binary search, pw)</p>
+<p><b>Final เก่า</b> แต่ละชุด: gen/backtracking 1 ข้อ + DP แบบ mod 1–2 ข้อ + กราฟ/grid 1–2 ข้อ (BFS, DJ, MST)</p>
+</section>
+
+<section class="box">
+<h1>9 · SORTING (ตอบคำถามปากเปล่า)</h1>
+<table class="srt"><colgroup><col style="width:13.5%"><col style="width:10%"><col style="width:10%"><col style="width:11%"><col style="width:8.5%"><col style="width:8%"><col style="width:39%"></colgroup>
+<tr><th>algo</th><th>best</th><th>avg</th><th>worst</th><th>mem</th><th>stab.</th><th>ทำงานยังไง / ใช้เมื่อ</th></tr>
+<tr><td>Bubble</td><td class="nw">O(n)*</td><td class="nw">O(n²)</td><td class="nw">O(n²)</td><td>O(1)</td><td>✓</td><td>สลับคู่ติดกันที่ผิดลำดับ ทุกรอบตัวมากสุดลอยไปท้าย; *มี flag หยุดเมื่อไม่มีการสลับ · จำนวน swap = inversion</td></tr>
+<tr><td>Selection</td><td class="nw">O(n²)</td><td class="nw">O(n²)</td><td class="nw">O(n²)</td><td>O(1)</td><td>✗</td><td>หาตัวน้อยสุดของส่วนที่เหลือมาวางหน้า; swap ≤ n−1 ครั้ง (ดีเมื่อการเขียนแพง)</td></tr>
+<tr><td>Insertion</td><td class="nw">O(n)</td><td class="nw">O(n²)</td><td class="nw">O(n²)</td><td>O(1)</td><td>✓</td><td>หยิบทีละตัวแทรกในส่วนที่เรียงแล้ว; shift = inversion; ดีมากกับ n เล็กหรือเกือบเรียง, online</td></tr>
+<tr><td>Shell</td><td class="nw">O(n log n)</td><td class="nw">~O(n^1.3)</td><td>O(n²) / O(n^1.5)</td><td>O(1)</td><td>✗</td><td>insertion sort ทีละ gap (n/2, n/4, ..., 1); worst ขึ้นกับลำดับ gap</td></tr>
+<tr><td>Merge</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td>O(n)</td><td>✓</td><td>แบ่งครึ่ง เรียงสองฝั่ง แล้ว merge · T(n)=2T(n/2)+n · ต้องการ stable / linked list / external / นับ inversion</td></tr>
+<tr><td>Quick</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td class="nw">O(n²)</td><td>O(log n) stack</td><td>✗</td><td>เลือก pivot แบ่ง &lt; | ≥ แล้ว recurse; worst เมื่อ pivot แย่ทุกครั้ง (เรียงแล้ว + pivot ตัวแรก, ค่าซ้ำเยอะ) → random / median-of-3 · เร็วสุดในทางปฏิบัติ</td></tr>
+<tr><td>Heap</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td>O(1)</td><td>✗</td><td>build heap O(n) แล้ว pop max ไปท้าย n ครั้ง; รับประกัน worst</td></tr>
+<tr><td>Counting</td><td colspan="3" class="nw">O(n + k)</td><td>O(n+k)</td><td>✓</td><td>นับความถี่ + prefix sum; ใช้เมื่อค่าเป็นจำนวนเต็มช่วงเล็ก k</td></tr>
+<tr><td>Radix (LSD)</td><td colspan="3" class="nw">O(d(n + b))</td><td>O(n+b)</td><td>✓</td><td>counting sort ทีละหลักจากหลักขวา (ต้อง stable); ตัวเลข/สตริงความยาวคงที่</td></tr>
+<tr><td>Bucket</td><td class="nw">O(n+k)</td><td class="nw">O(n+k)</td><td class="nw">O(n²)</td><td>O(n+k)</td><td>✓*</td><td>กระจายลงถัง แล้วเรียงในถัง; ดีเมื่อกระจายสม่ำเสมอ</td></tr>
+</table>
+<p><b>comparison sort แย่สุดต้อง Ω(n log n)</b> (decision tree มี n! ใบ) · counting/radix ไม่เปรียบเทียบจึงเร็วกว่าได้ · <b>stable</b> = ค่าที่เท่ากันคงลำดับเดิม · <b>in-place</b> = mem เพิ่ม O(1) · <code>std::sort</code> = introsort ไม่ stable, <code>stable_sort</code> = merge · quickselect หาตัวที่ k เฉลี่ย O(n)</p>
+</section>
+
+<section class="box">
+<h1>10 · Big-O + ใช้เมื่อไหร่</h1>
+<table>
+<tr><th>algorithm</th><th>เวลา</th><th>ใช้เมื่อ / หมายเหตุ</th></tr>
+<tr><td>BFS</td><td class="nw">O(V+E)</td><td>ทางสั้นสุดกราฟไม่มีน้ำหนัก, ระยะทีละชั้น, หลายต้นทาง, grid</td></tr>
+<tr><td>DFS</td><td class="nw">O(V+E)</td><td>component, cycle, topo, เส้นทางทุกแบบ (backtracking)</td></tr>
+<tr><td>Topological (Kahn/DFS)</td><td class="nw">O(V+E)</td><td>DAG: ลำดับงาน, DP บน DAG, ตรวจ cycle มีทิศ</td></tr>
+<tr><td>Dijkstra</td><td class="nw">O((V+E) log V)</td><td>ต้นทางเดียว น้ำหนัก ≥ 0 · แบบ array O(V²) ดีกับกราฟหนาแน่น · <b>ใช้กับ edge ติดลบไม่ได้</b></td></tr>
+<tr><td>Bellman-Ford</td><td class="nw">O(VE)</td><td>edge ติดลบ, ตรวจ negative cycle, จำกัดจำนวน edge ≤ k (วน k รอบ)</td></tr>
+<tr><td>Floyd-Warshall</td><td class="nw">O(V³)</td><td>ทุกคู่, V ≤ ~400, ติดลบได้ (F[i][i] &lt; 0 = neg cycle) · ทุกคู่แบบ sparse: Dijkstra V ครั้ง O(V(V+E)log V)</td></tr>
+<tr><td>Kruskal / Prim</td><td class="nw">O(E log E) / O(E log V)</td><td>MST: Kruskal (sort + DSU) ดีกับ sparse และดัดแปลงง่าย · Prim แบบ array O(V²) ดีกับ dense</td></tr>
+<tr><td>DSU</td><td class="nw">≈O(α(n))</td><td>รวมกลุ่ม/เช็กอยู่กลุ่มเดียวกัน, cycle ไม่มีทิศ</td></tr>
+<tr><td>Bitmask DP (TSP)</td><td class="nw">O(2ᵏ·k²)</td><td>เลือกลำดับ k จุด, k ≤ 16–20</td></tr>
+</table>
+<p><b>DP</b>: LCS/edit O(nm) · LPS O(n²) · knapsack O(nW) · LIS O(n log n) · DP ช่วง O(n³) · <b>gen</b>: nᵏ, n!, 2ⁿ, C(n,k) · binary search / pw O(log n) · merge sort O(n log n)</p>
+<p><b>Master theorem</b> T(n)=aT(n/b)+f(n): binary search T(n/2)+1 → log n · merge 2T(n/2)+n → n log n · 2T(n/2)+1 → n · 3T(n/2)+n → n^1.58 · T(n−1)+n → n² · T(n−1)+T(n−2) → 2ⁿ (Fibonacci ไม่ memo)</p>
+</section>
+
+<section class="box">
+<h1>★ ถาม AI helper (ครั้งละ −10 คะแนนเต็มของข้อนั้น)</h1>
+<p><b>วิธีใช้</b>: 1) เขียน DP ที่เดาเองให้ครบ (ตาราง, base, transition, คำตอบ) 2) ใส่ comment ข้างล่างไว้บนสุด แล้ว Submit 3) ช่อง Helper ขวามือ → <b>AI help by gemini-3.7-flash</b> → Get → Confirm 4) รอ ~20 วิ → View</p>
+<pre>// Check my DP: is the state right (missing dimension?)
+// Which line (base/transition/answer) is wrong and why?</pre>
+<p>คิด state ไม่ออก: เขียน DP 1 มิติง่ายๆ แล้วถาม <code>// What extra dp dimension do I need and what does each index mean?</code></p>
+<p>มันไม่บอกสมการตรงๆ แต่บอกว่าขาดมิติอะไร/บรรทัดไหนผิด · ใช้ flash ไม่ใช่ argon · main ว่าง = ได้แค่คำใบ้กว้างๆ</p>
+</section>
+
+</div>
+
+</body>
+</html>

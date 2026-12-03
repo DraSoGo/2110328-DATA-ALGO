@@ -1,0 +1,34 @@
+@page { size: A4; margin: 4mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Sarabun", sans-serif; font-size: 7.2pt; line-height: 1.16; color: #000; }
+.flow { column-count: 3; column-gap: 2mm; column-rule: 0.2mm solid #bbb; }
+.tables { break-before: page; column-count: 2; column-gap: 3mm; column-rule: 0.2mm solid #bbb; }
+h1 { font-size: 8pt; margin: 0.6mm 0 0.5mm; padding: 0.2mm 1mm; background: #000; color: #fff; break-after: avoid; }
+.u { break-inside: avoid; margin-bottom: 0.4mm; }
+.u:has(pre.long) { break-inside: auto; }
+p { margin: 0.2mm 0; }
+p.cap { break-after: avoid; margin-top: 0.5mm; }
+p.note { border: 0.3mm dashed #000; padding: 0.3mm 0.8mm; margin: 0.5mm 0; break-inside: avoid; }
+pre { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 6.15pt; line-height: 1.09; margin: 0.2mm 0; padding: 0.3mm 0.6mm; background: #f1f1f1; border-left: 0.5mm solid #555; white-space: pre-wrap; word-break: break-word; break-inside: avoid; orphans: 4; widows: 4; }
+pre.long { break-inside: auto; }
+code { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 6pt; background: #eee; padding: 0 0.3mm; }
+.c { color: #555; }
+ul { margin: 0.2mm 0; padding-left: 3mm; }
+li { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 6.5pt; line-height: 1.12; }
+td, th { border: 0.2mm solid #888; padding: 0.1mm 0.5mm; vertical-align: top; text-align: left; }
+th { background: #ddd; }
+section { break-inside: avoid; margin-bottom: 1mm; }
+.box { border: 0.45mm solid #000; padding: 0.6mm 0.8mm; }
+.warn { border: 0.35mm dashed #000; padding: 0.5mm 0.8mm; }
+.nw { white-space: nowrap; }
+.tables { font-size: 8pt; line-height: 1.2; }
+.tables table { font-size: 7.3pt; line-height: 1.17; }
+.tables td, .tables th { padding: 0.3mm 0.6mm; }
+.tables pre { font-size: 7pt; }
+.tables code { font-size: 6.9pt; }
+.tables h1 { font-size: 8.8pt; }
+table.srt { table-layout: fixed; }
+table.srt td, table.srt th { white-space: normal; overflow-wrap: break-word; }
+ol { margin: 0.2mm 0; padding-left: 4mm; }

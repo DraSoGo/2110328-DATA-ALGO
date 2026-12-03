@@ -1,0 +1,82 @@
+<section class="box">
+<h1>8 · อ่านโจทย์ → เลือกวิธีจากขนาด input (~10⁸ op/วินาที)</h1>
+<table>
+<tr><th>n</th><th>ทำได้</th><th>วิธีที่มักใช้</th></tr>
+<tr><td>≤ 10–12</td><td>O(n!) · O(kⁿ)</td><td>backtracking ทุกแบบ / permutation</td></tr>
+<tr><td>≤ 20–25</td><td>O(2ⁿ·n)</td><td>subset bitmask, เลือก/ไม่เลือก, TSP k≤16</td></tr>
+<tr><td>≤ 500</td><td>O(n³)</td><td>Floyd, DP 3 มิติ, interval DP</td></tr>
+<tr><td>≤ 5,000</td><td>O(n²)</td><td>DP 2 มิติ (LCS, LPS, knapsack), Dijkstra แบบ array</td></tr>
+<tr><td>≤ 10⁶ (RC ≤ 25·10⁶)</td><td>O(n log n) · O(n)</td><td>sort, BFS/Dijkstra heap, DP 1 มิติ + state เล็ก</td></tr>
+<tr><td>≤ 10¹⁸</td><td>O(log n)</td><td>binary search, fast pow, matrix power</td></tr>
+</table>
+<p><b>Final เก่า (ปี 66–68) แต่ละชุด 4–5 ข้อ</b> เกือบทุกปีมี: <b>1 backtracking</b> + <b>1–2 DP (mod)</b> + <b>1–2 กราฟ/grid</b> (BFS, Dijkstra, MST) · ห้ามลืม: <code>MOD = 100000007</code> (ไม่ใช่ 1e9+7!) บางข้อ 32717 · ลบ: <code>(a-b+M)%M</code> · <code>long long</code> · input ใหญ่ใช้ sync_with_stdio · output เยอะใช้ <code>"\n"</code></p>
+</section>
+
+<section class="box">
+<h1>★ วิธีถาม AI helper ใน grader (ครั้งละ −10 คะแนนเต็มของข้อนั้น)</h1>
+<p><b>ขั้นตอน</b></p>
+<ol>
+<li>เขียน DP ที่<b>เดาเอง</b>ให้ครบ: ตาราง, base, transition, พิมพ์คำตอบ (ผิดได้ ยิ่งเขียนครบยิ่งได้คำตอบตรง)</li>
+<li>ใส่ comment ถาม (ข้างล่าง) ไว้บนสุดของโค้ด แล้วกด <b>Submit</b></li>
+<li>ช่อง Helper ขวามือ → บรรทัด <b>AI help by gemini-3.7-flash</b> → <b>Get</b> → <b>Confirm</b></li>
+<li>รอ ~20 วินาที → กด <b>View</b> อ่านคำตอบ (มีทั้งอังกฤษและไทย)</li>
+</ol>
+<p><b>Prompt 1: มี DP แล้วแต่ผิด</b> (ได้ผลดีสุด มันชี้บรรทัดที่ผิดให้)</p>
+<pre>// Check my DP: is the state right (missing dimension?)
+// Which line (base/transition/answer) is wrong and why?</pre>
+<p><b>Prompt 2: คิด state ไม่ออก</b> เขียน DP 1 มิติง่ายๆ ไปก่อน แล้วถาม</p>
+<pre>// What extra dp dimension do I need
+// and what does each index mean?</pre>
+<ul>
+<li>มัน<b>ไม่บอกสมการตรงๆ</b> ไม่ว่าจะขอยังไง แต่บอกว่าขาดมิติอะไร และบรรทัดไหนผิดเพราะอะไร</li>
+<li>เลือก <b>flash</b> ไม่ใช่ argon (argon ใบ้อ้อมกว่า) · main ว่างๆ ได้แค่คำใบ้กว้างๆ ไม่คุ้ม 10 คะแนน</li>
+<li>ถามซ้ำได้ แต่หักอีก 10 ทุกครั้ง → แก้ตามคำใบ้ให้สุดก่อนค่อยถามใหม่</li>
+</ul>
+</section>
+
+<section class="box">
+<h1>9 · SORTING (ตอบคำถามปากเปล่า)</h1>
+<table class="srt"><colgroup><col style="width:13.5%"><col style="width:10%"><col style="width:10%"><col style="width:11%"><col style="width:8.5%"><col style="width:8%"><col style="width:39%"></colgroup>
+<tr><th>algo</th><th>best</th><th>avg</th><th>worst</th><th>mem</th><th>stab.</th><th>ทำงานยังไง / ใช้เมื่อ</th></tr>
+<tr><td>Bubble</td><td class="nw">O(n)*</td><td class="nw">O(n²)</td><td class="nw">O(n²)</td><td>O(1)</td><td>✓</td><td>สลับคู่ติดกันที่ผิดลำดับ ทุกรอบตัวมากสุดลอยไปท้าย; *มี flag หยุดเมื่อไม่มีการสลับ · จำนวน swap = inversion</td></tr>
+<tr><td>Selection</td><td class="nw">O(n²)</td><td class="nw">O(n²)</td><td class="nw">O(n²)</td><td>O(1)</td><td>✗</td><td>หาตัวน้อยสุดของส่วนที่เหลือมาวางหน้า; swap ≤ n−1 ครั้ง (ดีเมื่อการเขียนแพง)</td></tr>
+<tr><td>Insertion</td><td class="nw">O(n)</td><td class="nw">O(n²)</td><td class="nw">O(n²)</td><td>O(1)</td><td>✓</td><td>หยิบทีละตัวแทรกในส่วนที่เรียงแล้ว; shift = inversion; ดีมากกับ n เล็กหรือเกือบเรียง, online</td></tr>
+<tr><td>Shell</td><td class="nw">O(n log n)</td><td class="nw">~O(n^1.3)</td><td>O(n²) / O(n^1.5)</td><td>O(1)</td><td>✗</td><td>insertion sort ทีละ gap (n/2, n/4, ..., 1); worst ขึ้นกับลำดับ gap</td></tr>
+<tr><td>Merge</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td>O(n)</td><td>✓</td><td>แบ่งครึ่ง เรียงสองฝั่ง แล้ว merge · T(n)=2T(n/2)+n · ต้องการ stable / linked list / external / นับ inversion</td></tr>
+<tr><td>Quick</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td class="nw">O(n²)</td><td>O(log n) stack</td><td>✗</td><td>เลือก pivot แบ่ง &lt; | ≥ แล้ว recurse; worst เมื่อ pivot แย่ทุกครั้ง (เรียงแล้ว + pivot ตัวแรก, ค่าซ้ำเยอะ) → random / median-of-3 · เร็วสุดในทางปฏิบัติ</td></tr>
+<tr><td>Heap</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td class="nw">O(n log n)</td><td>O(1)</td><td>✗</td><td>build heap O(n) แล้ว pop max ไปท้าย n ครั้ง; รับประกัน worst</td></tr>
+<tr><td>Counting</td><td colspan="3" class="nw">O(n + k)</td><td>O(n+k)</td><td>✓</td><td>นับความถี่ + prefix sum; ใช้เมื่อค่าเป็นจำนวนเต็มช่วงเล็ก k</td></tr>
+<tr><td>Radix (LSD)</td><td colspan="3" class="nw">O(d(n + b))</td><td>O(n+b)</td><td>✓</td><td>counting sort ทีละหลักจากหลักขวา (ต้อง stable); ตัวเลข/สตริงความยาวคงที่</td></tr>
+<tr><td>Bucket</td><td class="nw">O(n+k)</td><td class="nw">O(n+k)</td><td class="nw">O(n²)</td><td>O(n+k)</td><td>✓*</td><td>กระจายลงถัง แล้วเรียงในถัง; ดีเมื่อกระจายสม่ำเสมอ</td></tr>
+</table>
+<ul>
+<li><b>comparison sort ทุกตัวแย่สุดต้อง Ω(n log n)</b> (decision tree มี n! ใบ สูง ≥ log₂ n!) · counting/radix ไม่ได้เปรียบเทียบจึงเร็วกว่าได้</li>
+<li><b>stable</b> = ค่าที่เท่ากันคงลำดับเดิม (สำคัญเมื่อ sort หลายคีย์) · <b>in-place</b> = ใช้หน่วยความจำเพิ่ม O(1)/O(log n)</li>
+<li><code>std::sort</code> = introsort (quick → heap เมื่อลึกเกิน → insertion ช่วงเล็ก) O(n log n) ไม่ stable · <code>stable_sort</code> = merge sort</li>
+<li>quickselect หาตัวที่ k: เฉลี่ย O(n) worst O(n²) (<code>nth_element</code>) · partition: Lomuto (pivot ท้าย) / Hoare (2 pointer)</li>
+</ul>
+</section>
+
+<section class="box">
+<h1>10 · Big-O ของ algorithm อื่น + ใช้เมื่อไหร่</h1>
+<table>
+<tr><th>algorithm</th><th>เวลา</th><th>ใช้เมื่อ / หมายเหตุ</th></tr>
+<tr><td>BFS</td><td class="nw">O(V+E)</td><td>ทางสั้นสุดกราฟไม่มีน้ำหนัก, ระยะทีละชั้น, หลายต้นทาง, grid</td></tr>
+<tr><td>DFS</td><td class="nw">O(V+E)</td><td>component, cycle, topo, เส้นทางทุกแบบ (backtracking)</td></tr>
+<tr><td>0-1 BFS</td><td class="nw">O(V+E)</td><td>น้ำหนักแค่ 0/1</td></tr>
+<tr><td>Topological (Kahn/DFS)</td><td class="nw">O(V+E)</td><td>DAG: ลำดับงาน, DP บน DAG, ตรวจ cycle มีทิศ</td></tr>
+<tr><td>Dijkstra</td><td class="nw">O((V+E) log V)</td><td>ต้นทางเดียว น้ำหนัก ≥ 0 · แบบ array O(V²) ดีกับกราฟหนาแน่น · <b>ใช้กับ edge ติดลบไม่ได้</b></td></tr>
+<tr><td>Bellman-Ford</td><td class="nw">O(VE)</td><td>edge ติดลบ, ตรวจ negative cycle, จำกัดจำนวน edge ≤ k (วน k รอบ)</td></tr>
+<tr><td>Floyd-Warshall</td><td class="nw">O(V³)</td><td>ทุกคู่, V ≤ ~400, ติดลบได้ (F[i][i] &lt; 0 = neg cycle) · ทุกคู่แบบ sparse: Dijkstra V ครั้ง O(V(V+E)log V)</td></tr>
+<tr><td>Kruskal / Prim</td><td class="nw">O(E log E) / O(E log V)</td><td>MST: Kruskal (sort + DSU) ดีกับ sparse และดัดแปลงง่าย · Prim แบบ array O(V²) ดีกับ dense</td></tr>
+<tr><td>DSU</td><td class="nw">≈O(α(n))</td><td>รวมกลุ่ม/เช็กอยู่กลุ่มเดียวกัน, cycle ไม่มีทิศ</td></tr>
+<tr><td>Bitmask DP (TSP)</td><td class="nw">O(2ᵏ·k²)</td><td>เลือกลำดับ k จุด, k ≤ 16–20</td></tr>
+<tr><td>LCS / edit / LPS</td><td class="nw">O(nm) / O(n²)</td><td>เทียบสองสตริง / palindrome subsequence</td></tr>
+<tr><td>Knapsack 0/1</td><td class="nw">O(nW)</td><td>pseudo-polynomial (ขึ้นกับค่า W ไม่ใช่จำนวนหลัก)</td></tr>
+<tr><td>LIS</td><td class="nw">O(n log n)</td><td>O(n²) ถ้าต้องการเงื่อนไขซับซ้อน</td></tr>
+<tr><td>Matrix chain / interval</td><td class="nw">O(n³)</td><td>รวม/ตัดช่วง</td></tr>
+<tr><td>Binary search / fast pow / matrix pow</td><td class="nw">O(log n) / O(s³ log n)</td><td>หาค่าแรกที่ผ่าน, a^b mod, recurrence n ใหญ่มาก</td></tr>
+<tr><td>Backtracking</td><td class="nw">O(bᵈ) · n! · 2ⁿ</td><td>ทุกแบบ + ตัดกิ่ง</td></tr>
+</table>
+<p><b>Master theorem</b> T(n)=aT(n/b)+f(n): binary search T(n/2)+1 → log n · merge 2T(n/2)+n → n log n · 2T(n/2)+1 → n · 3T(n/2)+n → n^1.58 · T(n−1)+n → n² · T(n−1)+T(n−2) → 2ⁿ (Fibonacci ไม่ memo)</p>
+</section>

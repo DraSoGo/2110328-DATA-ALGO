@@ -9937,7 +9937,7 @@
     "testcases": []
   },
   {
-    "id": "12_D&C/a62_q1a_recur",
+    "id": "12_DnC/a62_q1a_recur",
     "graderId": 1495,
     "name": "a62_q1a_recur",
     "title": "Recursive Matrix",
@@ -9946,7 +9946,7 @@
     ],
     "source": null,
     "topic": "D&C",
-    "topicDir": "12_D&C",
+    "topicDir": "12_DnC",
     "topicOrder": 12,
     "schedule": [
       {
@@ -9955,19 +9955,19 @@
         "session": "บ่าย"
       }
     ],
-    "statement": "problems/12_D&C/a62_q1a_recur/statement.pdf",
+    "statement": "problems/12_DnC/a62_q1a_recur/statement.pdf",
     "solution": [],
     "solved": false,
     "testcases": [
       {
         "id": "01",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/01.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/01.in",
           "size": 5,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/01.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/01.out",
           "size": 4,
           "truncated": false
         }
@@ -9975,12 +9975,12 @@
       {
         "id": "02",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/02.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/02.in",
           "size": 4,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/02.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/02.out",
           "size": 11,
           "truncated": false
         }
@@ -9988,12 +9988,12 @@
       {
         "id": "03",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/03.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/03.in",
           "size": 5,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/03.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/03.out",
           "size": 13,
           "truncated": false
         }
@@ -10001,12 +10001,12 @@
       {
         "id": "04",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/04.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/04.in",
           "size": 5,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/04.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/04.out",
           "size": 47,
           "truncated": false
         }
@@ -10014,12 +10014,12 @@
       {
         "id": "05",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/05.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/05.in",
           "size": 4,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/05.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/05.out",
           "size": 158,
           "truncated": false
         }
@@ -10027,12 +10027,12 @@
       {
         "id": "06",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/06.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/06.in",
           "size": 5,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/06.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/06.out",
           "size": 691,
           "truncated": false
         }
@@ -10040,12 +10040,12 @@
       {
         "id": "07",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/07.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/07.in",
           "size": 5,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/07.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/07.out",
           "size": 2048,
           "truncated": true
         }
@@ -10053,12 +10053,12 @@
       {
         "id": "08",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/08.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/08.in",
           "size": 4,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/08.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/08.out",
           "size": 2048,
           "truncated": true
         }
@@ -10066,12 +10066,12 @@
       {
         "id": "09",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/09.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/09.in",
           "size": 5,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/09.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/09.out",
           "size": 2048,
           "truncated": true
         }
@@ -10079,12 +10079,12 @@
       {
         "id": "10",
         "input": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/input/10.in",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/input/10.in",
           "size": 6,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1a_recur/testcase/output/10.out",
+          "path": "problems/12_DnC/a62_q1a_recur/testcase/output/10.out",
           "size": 2048,
           "truncated": true
         }
@@ -10092,7 +10092,7 @@
     ]
   },
   {
-    "id": "12_D&C/a62_q1b_virus",
+    "id": "12_DnC/a62_q1b_virus",
     "graderId": 1493,
     "name": "a62_q1b_virus",
     "title": "ตรวจจับไวรัส",
@@ -10101,7 +10101,7 @@
     ],
     "source": null,
     "topic": "D&C",
-    "topicDir": "12_D&C",
+    "topicDir": "12_DnC",
     "topicOrder": 12,
     "schedule": [
       {
@@ -10110,19 +10110,19 @@
         "session": "บ่าย"
       }
     ],
-    "statement": "problems/12_D&C/a62_q1b_virus/statement.pdf",
+    "statement": "problems/12_DnC/a62_q1b_virus/statement.pdf",
     "solution": [],
     "solved": false,
     "testcases": [
       {
         "id": "01",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/01.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/01.in",
           "size": 45,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/01.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/01.out",
           "size": 39,
           "truncated": false
         }
@@ -10130,12 +10130,12 @@
       {
         "id": "02",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/02.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/02.in",
           "size": 85,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/02.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/02.out",
           "size": 36,
           "truncated": false
         }
@@ -10143,12 +10143,12 @@
       {
         "id": "03",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/03.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/03.in",
           "size": 165,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/03.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/03.out",
           "size": 38,
           "truncated": false
         }
@@ -10156,12 +10156,12 @@
       {
         "id": "04",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/04.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/04.in",
           "size": 325,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/04.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/04.out",
           "size": 36,
           "truncated": false
         }
@@ -10169,12 +10169,12 @@
       {
         "id": "05",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/05.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/05.in",
           "size": 645,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/05.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/05.out",
           "size": 34,
           "truncated": false
         }
@@ -10182,12 +10182,12 @@
       {
         "id": "06",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/06.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/06.in",
           "size": 1285,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/06.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/06.out",
           "size": 36,
           "truncated": false
         }
@@ -10195,12 +10195,12 @@
       {
         "id": "07",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/07.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/07.in",
           "size": 2048,
           "truncated": true
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/07.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/07.out",
           "size": 35,
           "truncated": false
         }
@@ -10208,12 +10208,12 @@
       {
         "id": "08",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/08.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/08.in",
           "size": 2048,
           "truncated": true
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/08.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/08.out",
           "size": 32,
           "truncated": false
         }
@@ -10221,12 +10221,12 @@
       {
         "id": "09",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/09.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/09.in",
           "size": 2048,
           "truncated": true
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/09.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/09.out",
           "size": 35,
           "truncated": false
         }
@@ -10234,12 +10234,12 @@
       {
         "id": "10",
         "input": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/input/10.in",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/input/10.in",
           "size": 2048,
           "truncated": true
         },
         "output": {
-          "path": "problems/12_D&C/a62_q1b_virus/testcase/output/10.out",
+          "path": "problems/12_DnC/a62_q1b_virus/testcase/output/10.out",
           "size": 35,
           "truncated": false
         }
@@ -10247,7 +10247,7 @@
     ]
   },
   {
-    "id": "12_D&C/a63_q1b_virus2",
+    "id": "12_DnC/a63_q1b_virus2",
     "graderId": 1594,
     "name": "a63_q1b_virus2",
     "title": "Virus 2",
@@ -10256,7 +10256,7 @@
     ],
     "source": null,
     "topic": "D&C",
-    "topicDir": "12_D&C",
+    "topicDir": "12_DnC",
     "topicOrder": 12,
     "schedule": [
       {
@@ -10265,13 +10265,13 @@
         "session": "การบ้าน"
       }
     ],
-    "statement": "problems/12_D&C/a63_q1b_virus2/statement.pdf",
+    "statement": "problems/12_DnC/a63_q1b_virus2/statement.pdf",
     "solution": [],
     "solved": false,
     "testcases": []
   },
   {
-    "id": "12_D&C/ex01e3",
+    "id": "12_DnC/ex01e3",
     "graderId": 1501,
     "name": "ex01e3",
     "title": "Binary Search 2",
@@ -10280,7 +10280,7 @@
     ],
     "source": null,
     "topic": "D&C",
-    "topicDir": "12_D&C",
+    "topicDir": "12_DnC",
     "topicOrder": 12,
     "schedule": [
       {
@@ -10289,19 +10289,19 @@
         "session": "บ่าย"
       }
     ],
-    "statement": "problems/12_D&C/ex01e3/statement.pdf",
+    "statement": "problems/12_DnC/ex01e3/statement.pdf",
     "solution": [],
     "solved": false,
     "testcases": [
       {
         "id": "01",
         "input": {
-          "path": "problems/12_D&C/ex01e3/testcase/input/01.in",
+          "path": "problems/12_DnC/ex01e3/testcase/input/01.in",
           "size": 89,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/ex01e3/testcase/output/01.out",
+          "path": "problems/12_DnC/ex01e3/testcase/output/01.out",
           "size": 55,
           "truncated": false
         }
@@ -10309,12 +10309,12 @@
       {
         "id": "02",
         "input": {
-          "path": "problems/12_D&C/ex01e3/testcase/input/02.in",
+          "path": "problems/12_DnC/ex01e3/testcase/input/02.in",
           "size": 1128,
           "truncated": false
         },
         "output": {
-          "path": "problems/12_D&C/ex01e3/testcase/output/02.out",
+          "path": "problems/12_DnC/ex01e3/testcase/output/02.out",
           "size": 748,
           "truncated": false
         }
@@ -10322,12 +10322,12 @@
       {
         "id": "03",
         "input": {
-          "path": "problems/12_D&C/ex01e3/testcase/input/03.in",
+          "path": "problems/12_DnC/ex01e3/testcase/input/03.in",
           "size": 2048,
           "truncated": true
         },
         "output": {
-          "path": "problems/12_D&C/ex01e3/testcase/output/03.out",
+          "path": "problems/12_DnC/ex01e3/testcase/output/03.out",
           "size": 2048,
           "truncated": true
         }
@@ -10335,12 +10335,12 @@
       {
         "id": "04",
         "input": {
-          "path": "problems/12_D&C/ex01e3/testcase/input/04.in",
+          "path": "problems/12_DnC/ex01e3/testcase/input/04.in",
           "size": 2048,
           "truncated": true
         },
         "output": {
-          "path": "problems/12_D&C/ex01e3/testcase/output/04.out",
+          "path": "problems/12_DnC/ex01e3/testcase/output/04.out",
           "size": 2048,
           "truncated": true
         }
@@ -10348,12 +10348,12 @@
       {
         "id": "05",
         "input": {
-          "path": "problems/12_D&C/ex01e3/testcase/input/05.in",
+          "path": "problems/12_DnC/ex01e3/testcase/input/05.in",
           "size": 2048,
           "truncated": true
         },
         "output": {
-          "path": "problems/12_D&C/ex01e3/testcase/output/05.out",
+          "path": "problems/12_DnC/ex01e3/testcase/output/05.out",
           "size": 2048,
           "truncated": true
         }
@@ -10361,7 +10361,7 @@
     ]
   },
   {
-    "id": "12_D&C/ex02e3_bs",
+    "id": "12_DnC/ex02e3_bs",
     "graderId": 1593,
     "name": "ex02e3_bs",
     "title": "Binary Search 3",
@@ -10370,7 +10370,7 @@
     ],
     "source": null,
     "topic": "D&C",
-    "topicDir": "12_D&C",
+    "topicDir": "12_DnC",
     "topicOrder": 12,
     "schedule": [
       {
@@ -10379,7 +10379,7 @@
         "session": "การบ้าน"
       }
     ],
-    "statement": "problems/12_D&C/ex02e3_bs/statement.pdf",
+    "statement": "problems/12_DnC/ex02e3_bs/statement.pdf",
     "solution": [],
     "solved": false,
     "testcases": []

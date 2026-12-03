@@ -8,3 +8,5 @@ scripts/grader/organize_report*.json
 .claude/
 __pycache__/
 *.pyc
+# local study visualizer (not for GitHub)
+cheatsheet/visual/
