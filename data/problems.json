@@ -7140,8 +7140,13 @@
       }
     ],
     "statement": "problems/09_Brute Force/a64_q1_permu_before/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/09_Brute Force/a64_q1_permu_before/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -7293,8 +7298,13 @@
       }
     ],
     "statement": "problems/09_Brute Force/a66_q1a_day_cover/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/09_Brute Force/a66_q1a_day_cover/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -7576,8 +7586,13 @@
       }
     ],
     "statement": "problems/09_Brute Force/da66_f1_map_walk/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/09_Brute Force/da66_f1_map_walk/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -7859,8 +7874,13 @@
       }
     ],
     "statement": "problems/09_Brute Force/ex00e4/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/09_Brute Force/ex00e4/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -8014,8 +8034,13 @@
       }
     ],
     "statement": "problems/09_Brute Force/ex00e5/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/09_Brute Force/ex00e5/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -8167,8 +8192,13 @@
       }
     ],
     "statement": "problems/10_Sort/a65_q2a_huge_array/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/10_Sort/a65_q2a_huge_array/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": []
   },
   {
@@ -8189,8 +8219,13 @@
       }
     ],
     "statement": "problems/10_Sort/a66_q2a_insertion_count/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/10_Sort/a66_q2a_insertion_count/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": []
   },
   {
@@ -9945,19 +9980,18 @@
       "D&C"
     ],
     "source": null,
-    "topic": "D&C",
+    "topic": "DnC",
     "topicDir": "12_DnC",
     "topicOrder": 12,
-    "schedule": [
+    "schedule": [],
+    "statement": "problems/12_DnC/a62_q1a_recur/statement.pdf",
+    "solution": [
       {
-        "topic": "D&C",
-        "date": "23 Nov",
-        "session": "บ่าย"
+        "name": "solution.cpp",
+        "path": "problems/12_DnC/a62_q1a_recur/solution.cpp"
       }
     ],
-    "statement": "problems/12_DnC/a62_q1a_recur/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -10100,19 +10134,18 @@
       "D&C"
     ],
     "source": null,
-    "topic": "D&C",
+    "topic": "DnC",
     "topicDir": "12_DnC",
     "topicOrder": 12,
-    "schedule": [
+    "schedule": [],
+    "statement": "problems/12_DnC/a62_q1b_virus/statement.pdf",
+    "solution": [
       {
-        "topic": "D&C",
-        "date": "23 Nov",
-        "session": "บ่าย"
+        "name": "solution.cpp",
+        "path": "problems/12_DnC/a62_q1b_virus/solution.cpp"
       }
     ],
-    "statement": "problems/12_DnC/a62_q1b_virus/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -10255,16 +10288,10 @@
       "D&C"
     ],
     "source": null,
-    "topic": "D&C",
+    "topic": "DnC",
     "topicDir": "12_DnC",
     "topicOrder": 12,
-    "schedule": [
-      {
-        "topic": "D&C",
-        "date": "23 Nov",
-        "session": "การบ้าน"
-      }
-    ],
+    "schedule": [],
     "statement": "problems/12_DnC/a63_q1b_virus2/statement.pdf",
     "solution": [],
     "solved": false,
@@ -10279,16 +10306,10 @@
       "D&C"
     ],
     "source": null,
-    "topic": "D&C",
+    "topic": "DnC",
     "topicDir": "12_DnC",
     "topicOrder": 12,
-    "schedule": [
-      {
-        "topic": "D&C",
-        "date": "23 Nov",
-        "session": "บ่าย"
-      }
-    ],
+    "schedule": [],
     "statement": "problems/12_DnC/ex01e3/statement.pdf",
     "solution": [],
     "solved": false,
@@ -10369,16 +10390,10 @@
       "D&C"
     ],
     "source": null,
-    "topic": "D&C",
+    "topic": "DnC",
     "topicDir": "12_DnC",
     "topicOrder": 12,
-    "schedule": [
-      {
-        "topic": "D&C",
-        "date": "23 Nov",
-        "session": "การบ้าน"
-      }
-    ],
+    "schedule": [],
     "statement": "problems/12_DnC/ex02e3_bs/statement.pdf",
     "solution": [],
     "solved": false,
@@ -11593,8 +11608,13 @@
       }
     ],
     "statement": "problems/14_Graph 1/a59_q3_cycle/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/14_Graph 1/a59_q3_cycle/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -11813,8 +11833,13 @@
       }
     ],
     "statement": "problems/14_Graph 1/a60a_q3_component/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/14_Graph 1/a60a_q3_component/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -11969,8 +11994,13 @@
       }
     ],
     "statement": "problems/14_Graph 1/a62_q2a_line_graph/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/14_Graph 1/a62_q2a_line_graph/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -12125,8 +12155,13 @@
       }
     ],
     "statement": "problems/14_Graph 1/a62_q2a_pandemic/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/14_Graph 1/a62_q2a_pandemic/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -12280,8 +12315,13 @@
       }
     ],
     "statement": "problems/14_Graph 1/a65_q0_degrees/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/14_Graph 1/a65_q0_degrees/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -12370,8 +12410,13 @@
       }
     ],
     "statement": "problems/14_Graph 1/ex05m1_cycle/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/14_Graph 1/ex05m1_cycle/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -12526,8 +12571,13 @@
       }
     ],
     "statement": "problems/14_Graph 1/ex05m2_connection/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/14_Graph 1/ex05m2_connection/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -12682,8 +12732,13 @@
       }
     ],
     "statement": "problems/15_MST/a60a_q3_xor_road/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/15_MST/a60a_q3_xor_road/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -12838,8 +12893,13 @@
       }
     ],
     "statement": "problems/15_MST/ex06e1_cable/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/15_MST/ex06e1_cable/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -12994,8 +13054,13 @@
       }
     ],
     "statement": "problems/16_Shortest Path/a58_q3_p3a_hacking/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/16_Shortest Path/a58_q3_p3a_hacking/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -13150,8 +13215,13 @@
       }
     ],
     "statement": "problems/16_Shortest Path/a61_q2_farthest/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/16_Shortest Path/a61_q2_farthest/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -13462,8 +13532,13 @@
       }
     ],
     "statement": "problems/16_Shortest Path/ex06e2_shortest/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/16_Shortest Path/ex06e2_shortest/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -13618,8 +13693,13 @@
       }
     ],
     "statement": "problems/16_Shortest Path/ex06e3_columbia/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/16_Shortest Path/ex06e3_columbia/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -13774,8 +13854,13 @@
       }
     ],
     "statement": "problems/16_Shortest Path/ex06m2_exchange/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/16_Shortest Path/ex06m2_exchange/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -17022,8 +17107,13 @@
     "topicOrder": 21,
     "schedule": [],
     "statement": "problems/21_Final 2023/da66_f1_buffet_flight/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/21_Final 2023/da66_f1_buffet_flight/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": [
       {
         "id": "01",
@@ -18117,6 +18207,129 @@
         }
       }
     ]
+  },
+  {
+    "id": "21_Midterm 2026/da69_m_front_check",
+    "graderId": null,
+    "name": "da69_m_front_check",
+    "title": "Front Check",
+    "tags": [
+      "Queue",
+      ".h"
+    ],
+    "source": "Midterm 2026",
+    "topic": "Midterm 2026",
+    "topicDir": "21_Midterm 2026",
+    "topicOrder": 21,
+    "schedule": [],
+    "statement": "problems/21_Midterm 2026/da69_m_front_check/statement.pdf",
+    "solution": [
+      {
+        "name": "main.cpp",
+        "path": "problems/21_Midterm 2026/da69_m_front_check/solution/main.cpp"
+      },
+      {
+        "name": "queue.h",
+        "path": "problems/21_Midterm 2026/da69_m_front_check/solution/queue.h"
+      },
+      {
+        "name": "student.h",
+        "path": "problems/21_Midterm 2026/da69_m_front_check/solution/student.h"
+      }
+    ],
+    "solved": false,
+    "testcases": []
+  },
+  {
+    "id": "21_Midterm 2026/da69_m_future_parent",
+    "graderId": null,
+    "name": "da69_m_future_parent",
+    "title": "Future Parent",
+    "tags": [
+      "bst",
+      ".h"
+    ],
+    "source": "Midterm 2026",
+    "topic": "Midterm 2026",
+    "topicDir": "21_Midterm 2026",
+    "topicOrder": 21,
+    "schedule": [],
+    "statement": "problems/21_Midterm 2026/da69_m_future_parent/statement.pdf",
+    "solution": [
+      {
+        "name": "student/main.cpp",
+        "path": "problems/21_Midterm 2026/da69_m_future_parent/solution/student/main.cpp"
+      },
+      {
+        "name": "student/map_bst.h",
+        "path": "problems/21_Midterm 2026/da69_m_future_parent/solution/student/map_bst.h"
+      },
+      {
+        "name": "student/student.h",
+        "path": "problems/21_Midterm 2026/da69_m_future_parent/solution/student/student.h"
+      }
+    ],
+    "solved": true,
+    "testcases": []
+  },
+  {
+    "id": "21_Midterm 2026/da69_m_rotate_data",
+    "graderId": null,
+    "name": "da69_m_rotate_data",
+    "title": "Rotate Data",
+    "tags": [
+      "stl"
+    ],
+    "source": "Midterm 2026",
+    "topic": "Midterm 2026",
+    "topicDir": "21_Midterm 2026",
+    "topicOrder": 21,
+    "schedule": [],
+    "statement": "problems/21_Midterm 2026/da69_m_rotate_data/statement.pdf",
+    "solution": [
+      {
+        "name": "main.cpp",
+        "path": "problems/21_Midterm 2026/da69_m_rotate_data/solution/main.cpp"
+      },
+      {
+        "name": "student.h",
+        "path": "problems/21_Midterm 2026/da69_m_rotate_data/solution/student.h"
+      }
+    ],
+    "solved": true,
+    "testcases": []
+  },
+  {
+    "id": "21_Midterm 2026/da69_m_separate_twins",
+    "graderId": null,
+    "name": "da69_m_separate_twins",
+    "title": "Separate Twins",
+    "tags": [
+      "vector",
+      ".h"
+    ],
+    "source": "Midterm 2026",
+    "topic": "Midterm 2026",
+    "topicDir": "21_Midterm 2026",
+    "topicOrder": 21,
+    "schedule": [],
+    "statement": "problems/21_Midterm 2026/da69_m_separate_twins/statement.pdf",
+    "solution": [
+      {
+        "name": "main.cpp",
+        "path": "problems/21_Midterm 2026/da69_m_separate_twins/solution/main.cpp"
+      },
+      {
+        "name": "student.h",
+        "path": "problems/21_Midterm 2026/da69_m_separate_twins/solution/student.h"
+      },
+      {
+        "name": "vector.h",
+        "path": "problems/21_Midterm 2026/da69_m_separate_twins/solution/vector.h"
+      }
+    ],
+    "solved": true,
+    "testcases": []
   },
   {
     "id": "22_Final 2023 Retake/da66_f2_grid_loop",
@@ -19273,8 +19486,13 @@
     "topicOrder": 25,
     "schedule": [],
     "statement": "problems/25_Final 2025/da68_f_abcd_permutation/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/25_Final 2025/da68_f_abcd_permutation/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": []
   },
   {
@@ -19289,8 +19507,13 @@
     "topicOrder": 25,
     "schedule": [],
     "statement": "problems/25_Final 2025/da68_f_game_of_trades/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/25_Final 2025/da68_f_game_of_trades/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": []
   },
   {
@@ -19307,8 +19530,13 @@
     "topicOrder": 25,
     "schedule": [],
     "statement": "problems/25_Final 2025/da68_f_hidden_palindrome/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/25_Final 2025/da68_f_hidden_palindrome/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": []
   },
   {
@@ -19325,8 +19553,13 @@
     "topicOrder": 25,
     "schedule": [],
     "statement": "problems/25_Final 2025/da68_f_internet_provider/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/25_Final 2025/da68_f_internet_provider/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": []
   },
   {
@@ -19345,8 +19578,106 @@
     "topicOrder": 25,
     "schedule": [],
     "statement": "problems/25_Final 2025/da68_f_k_connected_city/statement.pdf",
-    "solution": [],
-    "solved": false,
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/25_Final 2025/da68_f_k_connected_city/solution.cpp"
+      }
+    ],
+    "solved": true,
+    "testcases": []
+  },
+  {
+    "id": "26_Final 2026/da69_f_abc_all_appear",
+    "graderId": null,
+    "name": "da69_f_abc_all_appear",
+    "title": "ABC All Appear",
+    "tags": [
+      "Brute"
+    ],
+    "source": "Final 2026",
+    "topic": "Final 2026",
+    "topicDir": "26_Final 2026",
+    "topicOrder": 26,
+    "schedule": [],
+    "statement": "problems/26_Final 2026/da69_f_abc_all_appear/statement.pdf",
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/26_Final 2026/da69_f_abc_all_appear/solution.cpp"
+      }
+    ],
+    "solved": true,
+    "testcases": []
+  },
+  {
+    "id": "26_Final 2026/da69_f_chess_tournament",
+    "graderId": null,
+    "name": "da69_f_chess_tournament",
+    "title": "Chess Tournament",
+    "tags": [
+      "D&C"
+    ],
+    "source": "Final 2026",
+    "topic": "Final 2026",
+    "topicDir": "26_Final 2026",
+    "topicOrder": 26,
+    "schedule": [],
+    "statement": "problems/26_Final 2026/da69_f_chess_tournament/statement.pdf",
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/26_Final 2026/da69_f_chess_tournament/solution.cpp"
+      }
+    ],
+    "solved": true,
+    "testcases": []
+  },
+  {
+    "id": "26_Final 2026/da69_f_graph_cover",
+    "graderId": null,
+    "name": "da69_f_graph_cover",
+    "title": "Graph Cover",
+    "tags": [
+      "Graph",
+      "BFS"
+    ],
+    "source": "Final 2026",
+    "topic": "Final 2026",
+    "topicDir": "26_Final 2026",
+    "topicOrder": 26,
+    "schedule": [],
+    "statement": "problems/26_Final 2026/da69_f_graph_cover/statement.pdf",
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/26_Final 2026/da69_f_graph_cover/solution.cpp"
+      }
+    ],
+    "solved": true,
+    "testcases": []
+  },
+  {
+    "id": "26_Final 2026/da69_f_square_hop",
+    "graderId": null,
+    "name": "da69_f_square_hop",
+    "title": "Square Hop",
+    "tags": [
+      "S-Path"
+    ],
+    "source": "Final 2026",
+    "topic": "Final 2026",
+    "topicDir": "26_Final 2026",
+    "topicOrder": 26,
+    "schedule": [],
+    "statement": "problems/26_Final 2026/da69_f_square_hop/statement.pdf",
+    "solution": [
+      {
+        "name": "solution.cpp",
+        "path": "problems/26_Final 2026/da69_f_square_hop/solution.cpp"
+      }
+    ],
+    "solved": true,
     "testcases": []
   },
   {
