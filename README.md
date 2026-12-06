@@ -16,7 +16,7 @@ data/problems.json # generated manifest
 src/               # browser app
 ```
 
-Topics `18_Midterm 2023` to `25_Final 2025` hold past exam problems, one folder per exam PDF. A problem that also belongs to a course topic is copied (it may appear under two topics) and keeps its grader code and `id`. Exam problems that are not on the grader have `"id": null`; the optional `source` field (for example `"Midterm 2025 #1"`, `"Grader"`) lets lint accept a null `id`.
+Topics `18_Midterm 2023` to `27_Final 2026` hold past exam problems, one folder per exam PDF. A problem that also belongs to a course topic is copied (it may appear under two topics) and keeps its grader code and `id`. Exam problems that are not on the grader have `"id": null`; the optional `source` field (for example `"Midterm 2025 #1"`, `"Grader"`) lets lint accept a null `id`.
 
 ## Commands
 
@@ -52,5 +52,5 @@ Every module shows its Big O time and space and links the matching course slides
 ## Course slides and exams
 
 - `slides/data/` and `slides/algo/` hold the course slide decks. The Learning home page lists all of them.
-- Past exams live in the topics `18_Midterm 2023` … `25_Final 2025`. A problem that is also a grader exercise appears in both places, and its `config.json` `source` field names the exam.
+- Past exams live in the topics `18_Midterm 2023` … `27_Final 2026`. A problem that is also a grader exercise appears in both places, and its `config.json` `source` field names the exam.
 
