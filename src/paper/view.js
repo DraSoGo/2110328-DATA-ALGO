@@ -1,30 +1,51 @@
 // Paper-exam section: lessons, multiple-choice bank, Part I drills and full mock papers
 // in the format of the course's paper final (Part I written + Part II 70 MCQ, −0.5 per wrong answer).
 import { escapeHtml } from '../lib/html.js';
+import { getLang } from '../lib/i18n.js';
 import { GENERATORS, INF, fmt, graphLayout, parseCell, rng } from './gen.js';
 import { LESSONS } from './data/lessons.js';
 import { MCQ_ALGO } from './data/mcq-algo.js';
 import { MCQ_DS } from './data/mcq-ds.js';
 import { AVLQ, RECTREE, THETA } from './data/written.js';
+import { LESSONS_EN } from './data/en/lessons.js';
+import { MCQ_ALGO_EN } from './data/en/mcq-algo.js';
+import { MCQ_DS_EN } from './data/en/mcq-ds.js';
+import { AVLQ_EN, RECTREE_EN, THETA_EN } from './data/en/written.js';
+
+// Thai is the source language; English text lives in data/en/ keyed by id and is merged in when the site is in English.
+const isEn = () => getLang() === 'en';
+const L = (th, en) => (isEn() ? en : th);
+const MCQ_EN = { ...MCQ_DS_EN, ...MCQ_ALGO_EN };
+export const localMcq = (q) => (isEn() && MCQ_EN[q.id] ? { ...q, ...MCQ_EN[q.id] } : q);
+const localItem = (item, map) => (isEn() && map[item.id] ? { ...item, ...map[item.id] } : item);
+export const lessons = () => (isEn() ? LESSONS_EN : LESSONS);
 
 export const TOPICS = {
   ds: [['complexity', 'Complexity'], ['vector', 'vector'], ['setmap', 'set / map'], ['stack', 'stack'], ['queue', 'queue'], ['list', 'linked list'], ['tree', 'binary tree'], ['bst', 'BST'], ['avl', 'AVL'], ['heap', 'heap / priority queue'], ['hash', 'hash table']],
-  algo: [['analysis', 'วิเคราะห์ / recurrence'], ['brute', 'brute force'], ['sort', 'sorting'], ['dnc', 'divide & conquer'], ['dp', 'dynamic programming'], ['greedy', 'greedy'], ['graph', 'graph / BFS / DFS'], ['mst', 'MST'], ['sp', 'shortest path']],
+  algo: [['analysis', 'analysis / recurrence'], ['brute', 'brute force'], ['sort', 'sorting'], ['dnc', 'divide & conquer'], ['dp', 'dynamic programming'], ['greedy', 'greedy'], ['graph', 'graph / BFS / DFS'], ['mst', 'MST'], ['sp', 'shortest path']],
 };
 const TOPIC_NAME = Object.fromEntries([...TOPICS.ds, ...TOPICS.algo]);
 export const ALL_MCQ = [...MCQ_DS, ...MCQ_ALGO];
 
 export const DRILLS = [
-  ['theta', 'Θ ของโค้ด', 'วิเคราะห์เวลาทำงานของโค้ดในรูป Θ (ข้อ 1 ของ Part I)'],
-  ['rectree', 'Recursion tree', 'นับจำนวน call / ใบ / ความลึก แล้วดูต้นไม้ที่ถูกต้อง'],
-  ['bellman-ford', 'ตาราง Bellman-Ford', 'เติม D(a, v) = ระยะสั้นสุดที่ใช้ไม่เกิน a เส้น (สุ่มกราฟใหม่ได้ไม่จำกัด)'],
-  ['dijkstra', 'Dijkstra', 'ลำดับการหยิบปมและระยะสุดท้าย'],
-  ['avl', 'AVL insertion', 'ใส่ข้อมูลทีละตัวแล้วหา preorder ของต้นสุดท้าย พร้อมการหมุนแต่ละครั้ง'],
-  ['avlq', 'AVL / BST / heap (เขียนตอบ)', 'นับจำนวนต้น ความสูง และวาดต้นไม้'],
-  ['heap', 'Binary heap', 'array ของ heap หลัง push และ pop'],
-  ['knapsack', 'ตาราง 0/1 knapsack', 'เติมตาราง DP ทีละช่อง'],
-  ['lcs', 'ตาราง LCS', 'เติมตาราง DP ทีละช่อง'],
+  ['theta', 'Θ ของ code', 'วิเคราะห์เวลาทำงานของ code ในรูป Θ (ข้อ 1 ของ Part I)', 'Θ of code', 'Running time of code as Θ (Part I question 1)'],
+  ['rectree', 'Recursion tree', 'นับจำนวน call / ใบ / ความลึก แล้วดูต้นไม้ที่ถูกต้อง', 'Recursion tree', 'Count calls, leaves and depth, then compare with the correct tree'],
+  ['bellman-ford', 'ตาราง Bellman-Ford', 'เติม D(a, v) = ระยะสั้นสุดที่ใช้ไม่เกิน a เส้น (สุ่ม graph ใหม่ได้ไม่จำกัด)', 'Bellman-Ford table', 'Fill D(a, v) = shortest distance using at most a edges (unlimited new graphs)'],
+  ['dijkstra', 'Dijkstra', 'ลำดับการหยิบ node และระยะสุดท้าย', 'Dijkstra', 'Order in which nodes are taken, and final distances'],
+  ['avl', 'AVL insertion', 'ใส่ข้อมูลทีละตัวแล้วหา preorder ของต้นสุดท้าย พร้อมการหมุนแต่ละครั้ง', 'AVL insertion', 'Insert keys one by one, find the final preorder, see every rotation'],
+  ['avlq', 'AVL / BST / heap (เขียนตอบ)', 'นับจำนวนต้น ความสูง และวาดต้นไม้', 'AVL / BST / heap (written)', 'Count trees, heights, and draw trees'],
+  ['heap', 'Binary heap', 'array ของ heap หลัง push และ pop', 'Binary heap', 'Heap array after push and pop'],
+  ['knapsack', 'ตาราง 0/1 knapsack', 'เติมตาราง DP ทีละช่อง', '0/1 knapsack table', 'Fill the DP table cell by cell'],
+  ['lcs', 'ตาราง LCS', 'เติมตาราง DP ทีละช่อง', 'LCS table', 'Fill the DP table cell by cell'],
 ];
+// [key, title, description] in the current language.
+const rotationText = ({ type, at, sub }) => ({
+  LL: L(`LL ที่ ${at} (หมุนขวา)`, `LL at ${at} (rotate right)`),
+  RR: L(`RR ที่ ${at} (หมุนซ้าย)`, `RR at ${at} (rotate left)`),
+  LR: L(`LR ที่ ${at} (หมุนซ้ายที่ ${sub} แล้วหมุนขวา)`, `LR at ${at} (rotate left at ${sub}, then right)`),
+  RL: L(`RL ที่ ${at} (หมุนขวาที่ ${sub} แล้วหมุนซ้าย)`, `RL at ${at} (rotate right at ${sub}, then left)`),
+}[type]);
+const drillInfo = (d) => (d ? [d[0], L(d[1], d[3]), L(d[2], d[4])] : d);
 
 const COLORS = { green: 'green', red: 'red', amber: 'amber', blue: 'blue', purple: 'purple', teal: 'teal', gray: 'gray' };
 const store = {
@@ -44,7 +65,7 @@ export function rich(text) {
 const codeBlock = (code) => (code ? `<pre class="paper-code" translate="no"><code>${escapeHtml(code)}</code></pre>` : '');
 const shuffle = (r, list) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const newSeed = () => Math.floor(Math.random() * 2 ** 31) + 1;
-const LETTERS = ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ'];
+const letter = (k) => L('กขคงจฉ', 'ABCDEF')[k];
 
 function blockMarkup([type, value]) {
   if (type === 'h') return `<h3 class="pl-h">${rich(value)}</h3>`;
@@ -59,7 +80,7 @@ function blockMarkup([type, value]) {
   }
   if (type === 'cards') return `<div class="pl-cards">${value.map(([title, text, color]) => `<div class="pl-card ${COLORS[color] || 'blue'}"><strong>${rich(title)}</strong><span>${rich(text)}</span></div>`).join('')}</div>`;
   if (type === 'flow') return `<div class="pl-flow">${value.map((step, i) => `<div class="pl-flow-step"><b>${i + 1}</b>${rich(step)}</div>`).join('<span class="pl-arrow" aria-hidden="true">→</span>')}</div>`;
-  if (type === 'steps') return `<div class="pl-steps" data-steps>${`<p class="pl-steps-title">${rich(value.t)}</p>`}<div class="pl-step-tabs">${value.i.map(([title], i) => `<button type="button" data-step="${i}" aria-pressed="${i === 0}"><b>${i + 1}</b>${rich(title)}</button>`).join('')}</div>${value.i.map(([title, text], i) => `<div class="pl-step-body" data-body="${i}" ${i ? 'hidden' : ''}><strong>ขั้นที่ ${i + 1}: ${rich(title)}</strong><p>${rich(text)}</p></div>`).join('')}</div>`;
+  if (type === 'steps') return `<div class="pl-steps" data-steps>${`<p class="pl-steps-title">${rich(value.t)}</p>`}<div class="pl-step-tabs">${value.i.map(([title], i) => `<button type="button" data-step="${i}" aria-pressed="${i === 0}"><b>${i + 1}</b>${rich(title)}</button>`).join('')}</div>${value.i.map(([title, text], i) => `<div class="pl-step-body" data-body="${i}" ${i ? 'hidden' : ''}><strong>${L('ขั้นที่', 'Step')} ${i + 1}: ${rich(title)}</strong><p>${rich(text)}</p></div>`).join('')}</div>`;
   return '';
 }
 
@@ -127,55 +148,55 @@ export function graphSvg(problem) {
 
 // ---------- page frame ----------
 
-const crumbs = (items) => `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#/paper">ข้อสอบ Paper</a>${items.map(([label, href]) => `<span>/</span>${href ? `<a href="${href}">${escapeHtml(label)}</a>` : `<strong>${escapeHtml(label)}</strong>`}`).join('')}</nav>`;
+const crumbs = (items) => `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#/paper">${L('ข้อสอบ Paper', 'Paper exam')}</a>${items.map(([label, href]) => `<span>/</span>${href ? `<a href="${href}">${escapeHtml(label)}</a>` : `<strong>${escapeHtml(label)}</strong>`}`).join('')}</nav>`;
 const frame = (path, items, body) => `<div class="paper-view view-enter"><div class="terminal-label"><span>~/cedt/data_algo/paper${path}</span><span>paper.exe</span></div>${crumbs(items)}${body}</div>`;
 
 export function paperTitle(route) {
-  return { lessons: 'บทเรียน', mcq: 'คลังข้อสอบปรนัย', drill: 'ฝึก Part I', mock: 'ข้อสอบจำลอง' }[route.section] || 'ข้อสอบ Paper';
+  return { lessons: L('บทเรียน', 'Lessons'), mcq: L('คลังข้อสอบปรนัย', 'MCQ bank'), drill: L('ฝึก Part I', 'Part I drills'), mock: L('ข้อสอบจำลอง', 'Mock paper') }[route.section] || L('ข้อสอบ Paper', 'Paper exam');
 }
 
 export function paperMarkup(route) {
   const s = route.section;
-  if (s === 'lessons') return lessonMarkup(route.arg || LESSONS[0]?.key);
-  if (s === 'mcq') return frame('/mcq', [['คลังข้อสอบปรนัย']], '<div id="paper-app"></div>');
+  if (s === 'lessons') return lessonMarkup(route.arg || lessons()[0]?.key);
+  if (s === 'mcq') return frame('/mcq', [[L('คลังข้อสอบปรนัย', 'MCQ bank')]], '<div id="paper-app"></div>');
   if (s === 'drill' && route.arg) {
-    const d = DRILLS.find(([k]) => k === route.arg);
-    return frame(`/drill/${route.arg}`, [['ฝึก Part I', '#/paper/drill'], [d ? d[1] : route.arg]], '<div id="paper-app"></div>');
+    const d = drillInfo(DRILLS.find(([k]) => k === route.arg));
+    return frame(`/drill/${route.arg}`, [[L('ฝึก Part I', 'Part I drills'), '#/paper/drill'], [d ? d[1] : route.arg]], '<div id="paper-app"></div>');
   }
-  if (s === 'drill') return frame('/drill', [['ฝึก Part I']], `<h1 class="paper-title">ฝึก Part I (เขียนตอบ)</h1><p class="paper-sub">โจทย์ตาราง กราฟ และต้นไม้สุ่มใหม่ได้ไม่จำกัด พร้อมตรวจคำตอบทีละช่อง</p><div class="paper-grid">${DRILLS.map(([k, title, copy]) => `<a class="paper-tile" href="#/paper/drill/${k}"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(copy)}</span></a>`).join('')}</div>`);
-  if (s === 'mock') return frame('/mock', [['ข้อสอบจำลอง']], '<div id="paper-app"></div>');
+  if (s === 'drill') return frame('/drill', [[L('ฝึก Part I', 'Part I drills')]], `<h1 class="paper-title">${L('ฝึก Part I (เขียนตอบ)', 'Part I drills (written answers)')}</h1><p class="paper-sub">${L('โจทย์ตาราง graph และต้นไม้สุ่มใหม่ได้ไม่จำกัด พร้อมตรวจคำตอบทีละช่อง', 'Tables, graphs and trees, regenerated as often as you like, checked cell by cell')}</p><div class="paper-grid">${DRILLS.map(drillInfo).map(([k, title, copy]) => `<a class="paper-tile" href="#/paper/drill/${k}"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(copy)}</span></a>`).join('')}</div>`);
+  if (s === 'mock') return frame('/mock', [[L('ข้อสอบจำลอง', 'Mock paper')]], '<div id="paper-app"></div>');
   return homeMarkup();
 }
 
 function homeMarkup() {
   const count = (side) => ALL_MCQ.filter((q) => q.side === side).length;
   const from2023 = ALL_MCQ.filter((q) => q.source === '2023').length;
-  const lessonList = (side) => LESSONS.filter((l) => l.side === side).map((l) => `<a class="paper-chip" href="#/paper/lessons/${l.key}">${escapeHtml(l.title)}</a>`).join('');
-  return frame('', [], `<h1 class="paper-title">เตรียมสอบ Final แบบ Paper</h1>
-    <p class="paper-sub">รูปแบบตามข้อสอบ Final 2023: Part I เขียนตอบ (Θ ของโค้ด, AVL, recursion tree, ตาราง Bellman-Ford) และ Part II ปรนัย 70 ข้อ (Data Structure 35 + Algorithm 35) ตอบถูก +1 ผิด −0.5 ไม่ตอบ 0</p>
+  const lessonList = (side) => lessons().filter((l) => l.side === side).map((l) => `<a class="paper-chip" href="#/paper/lessons/${l.key}">${escapeHtml(l.title)}</a>`).join('');
+  return frame('', [], `<h1 class="paper-title">${L('เตรียมสอบ Final แบบ Paper', 'Paper Final exam prep')}</h1>
+    <p class="paper-sub">${L('รูปแบบตามข้อสอบ Final 2023: Part I เขียนตอบ (Θ ของ code, AVL, recursion tree, ตาราง Bellman-Ford) และ Part II ปรนัย 70 ข้อ (Data Structure 35 + Algorithm 35) ตอบถูก +1 ผิด −0.5 ไม่ตอบ 0', 'Same format as the 2023 Final: Part I written answers (Θ of code, AVL, recursion tree, Bellman-Ford table) and Part II with 70 multiple-choice questions (35 Data Structure + 35 Algorithm). Right +1, wrong −0.5, blank 0')}</p>
     <div class="paper-grid four">
-      <a class="paper-tile hot" href="#/paper/mock"><strong>ข้อสอบจำลองเต็มฉบับ</strong><span>Part I + 70 ข้อ คิดคะแนน −0.5 แบบจริง</span></a>
-      <a class="paper-tile" href="#/paper/mcq"><strong>คลังข้อสอบปรนัย</strong><span>${ALL_MCQ.length} ข้อ (Data ${count('ds')} · Algo ${count('algo')} · จากข้อสอบ 2023 ${from2023} ข้อ)</span></a>
-      <a class="paper-tile" href="#/paper/drill"><strong>ฝึก Part I</strong><span>${DRILLS.length} แบบฝึก ตาราง/กราฟ/ต้นไม้ สุ่มโจทย์ใหม่ได้</span></a>
-      <a class="paper-tile" href="#/paper/lessons/${LESSONS[0]?.key || ''}"><strong>บทเรียนสรุป</strong><span>${LESSONS.length} หัวข้อ เน้นสิ่งที่ข้อสอบ paper ถาม</span></a>
+      <a class="paper-tile hot" href="#/paper/mock"><strong>${L('ข้อสอบจำลองเต็มฉบับ', 'Full mock paper')}</strong><span>${L('Part I + 70 ข้อ คิดคะแนน −0.5 แบบจริง', 'Part I + 70 MCQs, real −0.5 scoring')}</span></a>
+      <a class="paper-tile" href="#/paper/mcq"><strong>${L('คลังข้อสอบปรนัย', 'MCQ bank')}</strong><span>${ALL_MCQ.length} ${L('ข้อ', 'questions')} (Data ${count('ds')} · Algo ${count('algo')} · ${L('จากข้อสอบ 2023', 'from the 2023 Final:')} ${from2023})</span></a>
+      <a class="paper-tile" href="#/paper/drill"><strong>${L('ฝึก Part I', 'Part I drills')}</strong><span>${DRILLS.length} ${L('แบบฝึก ตาราง/graph/ต้นไม้ สุ่มโจทย์ใหม่ได้', 'drills: tables, graphs and trees, regenerated on demand')}</span></a>
+      <a class="paper-tile" href="#/paper/lessons/${lessons()[0]?.key || ''}"><strong>${L('บทเรียนสรุป', 'Summaries')}</strong><span>${lessons().length} ${L('หัวข้อ เน้นสิ่งที่ข้อสอบ paper ถาม', 'topics focused on what the paper exam asks')}</span></a>
     </div>
-    <section class="paper-section"><h2>บทเรียน · Data Structure</h2><div class="paper-chips">${lessonList('ds')}</div></section>
-    <section class="paper-section"><h2>บทเรียน · Algorithm</h2><div class="paper-chips">${lessonList('algo')}</div></section>`);
+    <section class="paper-section"><h2>${L('บทเรียน', 'Lessons')} · Data Structure</h2><div class="paper-chips">${lessonList('ds')}</div></section>
+    <section class="paper-section"><h2>${L('บทเรียน', 'Lessons')} · Algorithm</h2><div class="paper-chips">${lessonList('algo')}</div></section>`);
 }
 
 function lessonMarkup(key) {
-  const lesson = LESSONS.find((l) => l.key === key);
-  if (!lesson) return frame('/lessons', [['บทเรียน']], '<p>ไม่พบบทเรียนนี้</p>');
-  const sideList = LESSONS.filter((l) => l.side === lesson.side);
+  const lesson = lessons().find((l) => l.key === key);
+  if (!lesson) return frame('/lessons', [[L('บทเรียน', 'Lessons')]], `<p>${L('ไม่พบบทเรียนนี้', 'Lesson not found')}</p>`);
+  const sideList = lessons().filter((l) => l.side === lesson.side);
   const i = sideList.indexOf(lesson);
   const count = ALL_MCQ.filter((q) => q.topic === key).length;
-  return frame(`/lessons/${key}`, [['บทเรียน'], [lesson.title]], `<div class="paper-lesson">
-    <div class="paper-chips">${LESSONS.map((l) => `<a class="paper-chip${l.key === key ? ' on' : ''}" href="#/paper/lessons/${l.key}">${escapeHtml(l.title)}</a>`).join('')}</div>
+  return frame(`/lessons/${key}`, [[L('บทเรียน', 'Lessons')], [lesson.title]], `<div class="paper-lesson">
+    <div class="paper-chips">${lessons().map((l) => `<a class="paper-chip${l.key === key ? ' on' : ''}" href="#/paper/lessons/${l.key}">${escapeHtml(l.title)}</a>`).join('')}</div>
     <h1 class="paper-title">${escapeHtml(lesson.title)}</h1><p class="paper-sub">${rich(lesson.intro)}</p>
-    ${lesson.links?.length ? `<p class="paper-links">ดูภาพเคลื่อนไหว: ${lesson.links.map(([label, href]) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join(' · ')}</p>` : ''}
+    ${lesson.links?.length ? `<p class="paper-links">${L('ดูภาพเคลื่อนไหว', 'Animated versions')}: ${lesson.links.map(([label, href]) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join(' · ')}</p>` : ''}
     ${lesson.blocks.map(blockMarkup).join('')}
-    ${lesson.tips?.length ? `<div class="pl-tips"><strong>ข้อสอบชอบถาม</strong><ul>${lesson.tips.map((tip) => `<li>${rich(tip)}</li>`).join('')}</ul></div>` : ''}
-    <div class="paper-actions"><a class="paper-btn primary" href="#/paper/mcq?topic=${key}">ฝึกข้อสอบหัวข้อนี้ (${count} ข้อ)</a>${sideList[i + 1] ? `<a class="paper-btn" href="#/paper/lessons/${sideList[i + 1].key}">บทถัดไป: ${escapeHtml(sideList[i + 1].title)} →</a>` : ''}</div>
+    ${lesson.tips?.length ? `<div class="pl-tips"><strong>${L('ข้อสอบชอบถาม', 'What the exam likes to ask')}</strong><ul>${lesson.tips.map((tip) => `<li>${rich(tip)}</li>`).join('')}</ul></div>` : ''}
+    <div class="paper-actions"><a class="paper-btn primary" href="#/paper/mcq?topic=${key}">${L('ฝึกข้อสอบหัวข้อนี้', 'Practise this topic')} (${count})</a>${sideList[i + 1] ? `<a class="paper-btn" href="#/paper/lessons/${sideList[i + 1].key}">${L('บทถัดไป', 'Next')}: ${escapeHtml(sideList[i + 1].title)} →</a>` : ''}</div>
   </div>`);
 }
 
@@ -198,16 +219,18 @@ function bindSteps(box) {
 }
 
 // One multiple-choice question; shuffled options; instant (practice) or deferred (mock) reveal.
-export function mcqMarkup(q, n, order) {
+export function mcqMarkup(source, n, order) {
+  const q = localMcq(source);
   return `<article class="pq" data-qid="${escapeHtml(q.id)}" data-n="${n}">
     <p class="pq-q"><b>${n}.</b> ${rich(q.q)} <span class="pq-tag">${escapeHtml(TOPIC_NAME[q.topic] || q.topic)}${q.source === '2023' ? ' · Final 2023' : ''}</span></p>
     ${codeBlock(q.code)}
-    <div class="pq-opts">${order.map((j, k) => `<button type="button" class="pq-opt" data-j="${j}"><span>${LETTERS[k]}.</span> ${rich(q.o[j])}</button>`).join('')}</div>
+    <div class="pq-opts">${order.map((j, k) => `<button type="button" class="pq-opt" data-j="${j}"><span>${letter(k)}.</span> ${rich(q.o[j])}</button>`).join('')}</div>
     <div class="pq-why" hidden></div>
   </article>`;
 }
 
-function revealMcq(card, q, chosen) {
+function revealMcq(card, source, chosen) {
+  const q = localMcq(source);
   card.querySelectorAll('.pq-opt').forEach((b) => {
     const j = Number(b.dataset.j);
     b.classList.toggle('ok', j === q.a);
@@ -215,8 +238,8 @@ function revealMcq(card, q, chosen) {
     b.disabled = true;
   });
   const why = card.querySelector('.pq-why');
-  const state = chosen === null || chosen === undefined ? 'ไม่ได้ตอบ (0 คะแนน)' : chosen === q.a ? 'ถูกต้อง (+1)' : 'ยังไม่ถูก (−0.5)';
-  why.innerHTML = `<p class="pq-state ${chosen === q.a ? 'ok' : 'bad'}">${state}</p>${q.recap?.length ? `<div class="pq-recap"><strong>ทวนเนื้อหาของข้อนี้</strong><ul>${q.recap.map((r) => `<li>${rich(r)}</li>`).join('')}</ul></div>` : ''}<p class="pq-reason"><strong>เหตุผล:</strong> ${rich(q.why)}</p>`;
+  const state = chosen === null || chosen === undefined ? L('ไม่ได้ตอบ (0 คะแนน)', 'Not answered (0)') : chosen === q.a ? L('ถูกต้อง (+1)', 'Correct (+1)') : L('ยังไม่ถูก (−0.5)', 'Wrong (−0.5)');
+  why.innerHTML = `<p class="pq-state ${chosen === q.a ? 'ok' : 'bad'}">${state}</p>${q.recap?.length ? `<div class="pq-recap"><strong>${L('ทวนเนื้อหาของข้อนี้', 'Review for this question')}</strong><ul>${q.recap.map((r) => `<li>${rich(r)}</li>`).join('')}</ul></div>` : ''}<p class="pq-reason"><strong>${L('เหตุผล', 'Why')}:</strong> ${rich(q.why)}</p>`;
   why.hidden = false;
 }
 
@@ -224,9 +247,9 @@ function mountMcq(host, route) {
   const params = new URLSearchParams(location.hash.split('?')[1] || '');
   const selected = new Set(params.get('topic') ? [params.get('topic')] : store.get('mcq-topics', []));
   const chips = (side, label) => `<div class="paper-chip-row"><span>${label}</span>${TOPICS[side].map(([k, name]) => `<button type="button" class="paper-chip${selected.has(k) ? ' on' : ''}" data-topic="${k}">${escapeHtml(name)} <small>${ALL_MCQ.filter((q) => q.topic === k).length}</small></button>`).join('')}</div>`;
-  host.innerHTML = `<h1 class="paper-title">คลังข้อสอบปรนัย</h1><p class="paper-sub">เลือกหัวข้อ (ไม่เลือก = ทุกหัวข้อ) แล้วกดเริ่ม ตอบแล้วเห็นเฉลยทันที คิดคะแนนแบบข้อสอบจริง (+1 / −0.5)</p>
+  host.innerHTML = `<h1 class="paper-title">${L('คลังข้อสอบปรนัย', 'MCQ bank')}</h1><p class="paper-sub">${L('เลือกหัวข้อ (ไม่เลือก = ทุกหัวข้อ) แล้วกดเริ่ม ตอบแล้วเห็นเฉลยทันที คิดคะแนนแบบข้อสอบจริง (+1 / −0.5)', 'Pick topics (none = all), then start. Each answer is explained right away, scored like the real exam (+1 / −0.5)')}</p>
     ${chips('ds', 'Data Structure')}${chips('algo', 'Algorithm')}
-    <div class="paper-actions"><label>จำนวนข้อ <select id="pq-count"><option>10</option><option selected>20</option><option>35</option></select></label><label><input type="checkbox" id="pq-2023"> เฉพาะข้อสอบ Final 2023</label><button type="button" class="paper-btn primary" id="pq-start">เริ่มชุดใหม่</button></div>
+    <div class="paper-actions"><label>${L('จำนวนข้อ', 'Questions')} <select id="pq-count"><option>10</option><option selected>20</option><option>35</option></select></label><label><input type="checkbox" id="pq-2023"> ${L('เฉพาะข้อสอบ Final 2023', 'Final 2023 questions only')}</label><button type="button" class="paper-btn primary" id="pq-start">${L('เริ่มชุดใหม่', 'Start a new set')}</button></div>
     <div id="pq-list"></div><div class="paper-score" id="pq-score"></div>`;
   host.querySelectorAll('[data-topic]').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.topic;
@@ -245,9 +268,9 @@ function mountMcq(host, route) {
     set.forEach((q) => { seen[q.id] = 1; });
     store.set('mcq-seen', seen);
     const list = host.querySelector('#pq-list');
-    list.innerHTML = set.map((q, i) => mcqMarkup(q, i + 1, shuffle(r, [0, 1, 2, 3]))).join('') || '<p>ไม่มีข้อในหัวข้อที่เลือก</p>';
+    list.innerHTML = set.map((q, i) => mcqMarkup(q, i + 1, shuffle(r, [0, 1, 2, 3]))).join('') || `<p>${L('ไม่มีข้อในหัวข้อที่เลือก', 'No questions in the selected topics')}</p>`;
     let score = 0; let answered = 0;
-    const update = () => { host.querySelector('#pq-score').textContent = `ตอบแล้ว ${answered}/${set.length} · คะแนน ${score} (ถูก +1 ผิด −0.5)`; };
+    const update = () => { host.querySelector('#pq-score').textContent = `${L('ตอบแล้ว', 'Answered')} ${answered}/${set.length} · ${L('คะแนน', 'Score')} ${score} (${L('ถูก +1 ผิด −0.5', 'right +1, wrong −0.5')})`; };
     update();
     list.querySelectorAll('.pq').forEach((card) => {
       const q = ALL_MCQ.find((x) => x.id === card.dataset.qid);
@@ -280,7 +303,7 @@ function checkTable(host, values) {
     if (right) ok += 1;
     input.classList.toggle('ok', right);
     input.classList.toggle('bad', !right);
-    input.title = right ? '' : `คำตอบ: ${fmt(want)}`;
+    input.title = right ? '' : `${L('คำตอบ', 'Answer')}: ${fmt(want)}`;
   });
   return { ok, total };
 }
@@ -294,8 +317,8 @@ function fillTable(host, values) {
 const drillHead = (title, copy) => `<h1 class="paper-title">${escapeHtml(title)}</h1><p class="paper-sub">${rich(copy)}</p>`;
 
 function mountDrill(host, kind) {
-  const meta = DRILLS.find(([k]) => k === kind);
-  if (!meta) { host.innerHTML = '<p>ไม่พบแบบฝึกนี้</p>'; return; }
+  const meta = drillInfo(DRILLS.find(([k]) => k === kind));
+  if (!meta) { host.innerHTML = `<p>${L('ไม่พบแบบฝึกนี้', 'Drill not found')}</p>`; return; }
   const render = () => {
     if (kind === 'theta') return drillTheta(host, meta);
     if (kind === 'rectree') return drillRecTree(host, meta);
@@ -307,10 +330,10 @@ function mountDrill(host, kind) {
 
 function drillTheta(host, meta) {
   const r = rng(newSeed());
-  const set = shuffle(r, THETA).slice(0, 5);
-  host.innerHTML = `${drillHead(meta[1], 'ชุดละ 5 ข้อเหมือนข้อ 1 ของข้อสอบ เลือก Θ ที่ถูกต้อง')}<div class="paper-actions"><button type="button" class="paper-btn" id="pt-new">สุ่มชุดใหม่</button></div>${set.map((item, i) => {
+  const set = shuffle(r, THETA).slice(0, 5).map((item) => localItem(item, THETA_EN));
+  host.innerHTML = `${drillHead(meta[1], L('ชุดละ 5 ข้อเหมือนข้อ 1 ของข้อสอบ เลือก Θ ที่ถูกต้อง', 'Five snippets per set, like question 1 of the exam. Pick the correct Θ'))}<div class="paper-actions"><button type="button" class="paper-btn" id="pt-new">${L('สุ่มชุดใหม่', 'New set')}</button></div>${set.map((item, i) => {
     const opts = shuffle(r, item.choices.includes(item.answer) ? item.choices : [item.answer, ...item.choices]);
-    return `<article class="pq" data-k="${i}">${codeBlock(item.code)}<p class="pq-q"><b>method${i + 1}</b> ใช้เวลาเป็น Θ( ? )${item.ask ? ` <small>${rich(item.ask)}</small>` : ''}</p><div class="pq-opts inline">${opts.map((o) => `<button type="button" class="pq-opt" data-v="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('')}</div><div class="pq-why" hidden><p class="pq-reason"><strong>เฉลย ${escapeHtml(item.answer)}:</strong> ${rich(item.why)}</p></div></article>`;
+    return `<article class="pq" data-k="${i}">${codeBlock(item.code)}<p class="pq-q"><b>method${i + 1}</b> ${L('ใช้เวลาเป็น', 'runs in')} Θ( ? )${item.ask ? ` <small>${rich(item.ask)}</small>` : ''}</p><div class="pq-opts inline">${opts.map((o) => `<button type="button" class="pq-opt" data-v="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('')}</div><div class="pq-why" hidden><p class="pq-reason"><strong>${L('เฉลย', 'Answer')} ${escapeHtml(item.answer)}:</strong> ${rich(item.why)}</p></div></article>`;
   }).join('')}`;
   host.querySelector('#pt-new').addEventListener('click', () => drillTheta(host, meta));
   host.querySelectorAll('.pq').forEach((card) => {
@@ -324,11 +347,11 @@ function drillTheta(host, meta) {
 
 function drillRecTree(host, meta, index) {
   const i = index ?? Math.floor(Math.random() * RECTREE.length);
-  const item = RECTREE[i];
-  host.innerHTML = `${drillHead(meta[1], `จากโค้ดด้านล่าง เมื่อเรียก <code>${escapeHtml(item.call)}</code> ให้วาด recursion tree ในกระดาษก่อน แล้วกรอกตัวเลขเพื่อตรวจ`)}
+  const item = localItem(RECTREE[i], RECTREE_EN);
+  host.innerHTML = `${drillHead(meta[1], L(`จาก code ด้านล่าง เมื่อเรียก <code>${escapeHtml(item.call)}</code> ให้วาด recursion tree ในกระดาษก่อน แล้วกรอกตัวเลขเพื่อตรวจ`, `For the code below, draw the recursion tree of <code>${escapeHtml(item.call)}</code> on paper first, then enter the numbers to check`))}
     ${codeBlock(item.code)}
-    <div class="pt-form"><label>จำนวน call ทั้งหมด (รวมรากด้วย) <input id="rt-calls" inputmode="numeric"></label><label>จำนวนใบ (call ที่ไม่เรียกต่อ) <input id="rt-leaves" inputmode="numeric"></label><label>ความลึกสูงสุด (ราก = 0) <input id="rt-depth" inputmode="numeric"></label></div>
-    <div class="paper-actions"><button type="button" class="paper-btn primary" id="rt-check">ตรวจ</button><button type="button" class="paper-btn" id="rt-show">ดูต้นไม้เฉลย</button><button type="button" class="paper-btn" id="rt-next">ข้อถัดไป</button></div>
+    <div class="pt-form"><label>${L('จำนวน call ทั้งหมด (รวมรากด้วย)', 'Total calls (including the root)')} <input id="rt-calls" inputmode="numeric"></label><label>${L('จำนวนใบ (call ที่ไม่เรียกต่อ)', 'Leaves (calls that make no further call)')} <input id="rt-leaves" inputmode="numeric"></label><label>${L('ความลึกสูงสุด (ราก = 0)', 'Maximum depth (root = 0)')} <input id="rt-depth" inputmode="numeric"></label></div>
+    <div class="paper-actions"><button type="button" class="paper-btn primary" id="rt-check">${L('ตรวจ', 'Check')}</button><button type="button" class="paper-btn" id="rt-show">${L('ดูต้นไม้เฉลย', 'Show the tree')}</button><button type="button" class="paper-btn" id="rt-next">${L('ข้อถัดไป', 'Next')}</button></div>
     <div id="rt-result"></div>`;
   const result = host.querySelector('#rt-result');
   const show = () => { result.innerHTML += `<div class="pt-tree">${treeSvg(item.tree)}</div><p class="pq-reason">${rich(item.why)}</p>`; host.querySelector('#rt-show').disabled = true; };
@@ -339,7 +362,7 @@ function drillRecTree(host, meta, index) {
       input.classList.toggle('ok', right); input.classList.toggle('bad', !right);
       return right;
     });
-    result.innerHTML = `<p class="pq-state ${rows.every(Boolean) ? 'ok' : 'bad'}">${rows.filter(Boolean).length}/3 ถูก · เฉลย: ${item.calls} call · ${item.leaves} ใบ · ลึก ${item.depth}</p>`;
+    result.innerHTML = `<p class="pq-state ${rows.every(Boolean) ? 'ok' : 'bad'}">${rows.filter(Boolean).length}/3 ${L('ถูก', 'correct')} · ${L('เฉลย', 'answer')}: ${item.calls} ${L('call', 'calls')} · ${item.leaves} ${L('ใบ', 'leaves')} · ${L('ลึก', 'depth')} ${item.depth}</p>`;
     show();
   });
   host.querySelector('#rt-show').addEventListener('click', show);
@@ -348,9 +371,9 @@ function drillRecTree(host, meta, index) {
 
 function drillAvlq(host, meta, index) {
   const i = index ?? 0;
-  const item = AVLQ[i];
-  host.innerHTML = `${drillHead(meta[1], `ข้อ ${i + 1} / ${AVLQ.length} คิดคำตอบในกระดาษก่อน แล้วกดดูเฉลย`)}
-    <article class="pq"><p class="pq-q">${rich(item.q)}</p><div class="paper-actions"><button type="button" class="paper-btn primary" id="aq-show">ดูเฉลย</button><button type="button" class="paper-btn" id="aq-prev" ${i ? '' : 'disabled'}>← ข้อก่อน</button><button type="button" class="paper-btn" id="aq-next">ข้อถัดไป →</button></div><div class="pq-why" hidden><p class="pq-state ok">เฉลย: ${rich(item.answer)}</p><p class="pq-reason">${rich(item.why)}</p>${item.trees?.length ? `<div class="pt-trees">${item.trees.map((t, k) => `<figure>${treeSvg(t)}<figcaption>ต้นที่ ${k + 1}</figcaption></figure>`).join('')}</div>` : ''}</div></article>`;
+  const item = localItem(AVLQ[i], AVLQ_EN);
+  host.innerHTML = `${drillHead(meta[1], L(`ข้อ ${i + 1} / ${AVLQ.length} คิดคำตอบในกระดาษก่อน แล้วกดดูเฉลย`, `Question ${i + 1} / ${AVLQ.length}. Work it out on paper, then show the answer`))}
+    <article class="pq"><p class="pq-q">${rich(item.q)}</p><div class="paper-actions"><button type="button" class="paper-btn primary" id="aq-show">${L('ดูเฉลย', 'Show answer')}</button><button type="button" class="paper-btn" id="aq-prev" ${i ? '' : 'disabled'}>← ${L('ข้อก่อน', 'Previous')}</button><button type="button" class="paper-btn" id="aq-next">${L('ข้อถัดไป', 'Next')} →</button></div><div class="pq-why" hidden><p class="pq-state ok">${L('เฉลย', 'Answer')}: ${rich(item.answer)}</p><p class="pq-reason">${rich(item.why)}</p>${item.trees?.length ? `<div class="pt-trees">${item.trees.map((t, k) => `<figure>${treeSvg(t)}<figcaption>${L('ต้นที่', 'Tree')} ${k + 1}</figcaption></figure>`).join('')}</div>` : ''}</div></article>`;
   host.querySelector('#aq-show').addEventListener('click', () => { host.querySelector('.pq-why').hidden = false; });
   host.querySelector('#aq-prev').addEventListener('click', () => drillAvlq(host, meta, Math.max(0, i - 1)));
   host.querySelector('#aq-next').addEventListener('click', () => drillAvlq(host, meta, (i + 1) % AVLQ.length));
@@ -359,29 +382,29 @@ function drillAvlq(host, meta, index) {
 // Generated problems: Bellman-Ford, Dijkstra, heap, AVL insertion, knapsack, LCS.
 export function generatedMarkup(p) {
   if (p.kind === 'bellman-ford') {
-    return `<p class="pl-p">หา shortest path จากปม S ด้วย Bellman-Ford ให้ D(a, b) คือระยะทางสั้นสุดจาก S ไป b ที่ใช้เส้นเชื่อม <b>ไม่เกิน a เส้น</b> เติมตาราง (พิมพ์ ∞ หรือ inf ได้)</p>
+    return `<p class="pl-p">${L('หา shortest path จาก node S ด้วย Bellman-Ford ให้ D(a, b) คือระยะทางสั้นสุดจาก S ไป b ที่ใช้เส้นเชื่อม <b>ไม่เกิน a เส้น</b> เติมตาราง (พิมพ์ ∞ หรือ inf ได้)', 'Find shortest paths from node S with Bellman-Ford. D(a, b) is the shortest distance from S to b using <b>at most a edges</b>. Fill in the table (type ∞ or inf)')}</p>
       <div class="pt-graph">${graphSvg(p)}</div>${tableInputs(p.names, p.rows.map((_, i) => String(i)), p.rows, { given: (i) => i === 0 })}`;
   }
   if (p.kind === 'dijkstra') {
-    return `<p class="pl-p">ใช้ Dijkstra จากปม S (น้ำหนักทุกเส้นไม่ติดลบ) ตอบลำดับที่ปมถูกหยิบออกจาก priority queue และระยะสุดท้ายของแต่ละปม</p>
+    return `<p class="pl-p">${L('ใช้ Dijkstra จาก node S (น้ำหนักทุกเส้นไม่ติดลบ) ตอบลำดับที่ node ถูกหยิบออกจาก priority queue และระยะสุดท้ายของแต่ละ node', 'Run Dijkstra from node S (all weights are non-negative). Give the order in which nodes leave the priority queue and the final distance of each node')}</p>
       <div class="pt-graph">${graphSvg(p)}</div>
-      <div class="pt-form"><label>ลำดับการหยิบปม (เช่น ${p.names.slice(0, 3).join(' ')} …) <input id="dj-order"></label></div>
-      ${tableInputs(p.names, ['ระยะสุดท้าย'], [p.steps[p.steps.length - 1].dist])}`;
+      <div class="pt-form"><label>${L('ลำดับการหยิบ node (เช่น', 'Order nodes are taken (e.g.')} ${p.names.slice(0, 3).join(' ')} …) <input id="dj-order"></label></div>
+      ${tableInputs(p.names, [L('ระยะสุดท้าย', 'final dist')], [p.steps[p.steps.length - 1].dist])}`;
   }
   if (p.kind === 'heap') {
-    return `<p class="pl-p">เริ่มจาก ${p.type}-heap ว่าง ใส่ข้อมูลตามลำดับ <code>${p.values.join(', ')}</code> (push ทีละตัวด้วย fixUp) จากนั้นเรียก pop ${p.pops} ครั้ง (fixDown) เขียนเนื้อหาของ array ทั้งสองช่วง (คั่นด้วยเว้นวรรคหรือจุลภาค)</p>
-      <div class="pt-form"><label>array หลัง push ครบ <input id="hp-a"></label><label>array หลัง pop ${p.pops} ครั้ง <input id="hp-b"></label></div>`;
+    return `<p class="pl-p">${L(`เริ่มจาก ${p.type}-heap ว่าง ใส่ข้อมูลตามลำดับ <code>${p.values.join(', ')}</code> (push ทีละตัวด้วย fixUp) จากนั้นเรียก pop ${p.pops} ครั้ง (fixDown) เขียนเนื้อหาของ array ทั้งสองช่วง (คั่นด้วยเว้นวรรคหรือจุลภาค)`, `Start from an empty ${p.type}-heap and push <code>${p.values.join(', ')}</code> in order (fixUp each time), then pop ${p.pops} times (fixDown). Write the array at both points (separate with spaces or commas)`)}</p>
+      <div class="pt-form"><label>${L('array หลัง push ครบ', 'Array after all pushes')} <input id="hp-a"></label><label>${L(`array หลัง pop ${p.pops} ครั้ง`, `Array after ${p.pops} pops`)} <input id="hp-b"></label></div>`;
   }
   if (p.kind === 'avl') {
-    return `<p class="pl-p">ใส่ข้อมูล <code>${p.values.join(', ')}</code> ลงใน AVL tree ว่างตามลำดับ ข้อใดคือ preorder ของต้นไม้สุดท้าย</p>
-      <div class="pq-opts" id="avl-opts">${p.options.map((o, k) => `<button type="button" class="pq-opt" data-k="${k}"><span>${LETTERS[k]}.</span> <code>${o}</code></button>`).join('')}</div>`;
+    return `<p class="pl-p">${L(`ใส่ข้อมูล <code>${p.values.join(', ')}</code> ลงใน AVL tree ว่างตามลำดับ ข้อใดคือ preorder ของต้นไม้สุดท้าย`, `Insert <code>${p.values.join(', ')}</code> into an empty AVL tree in order. Which is the preorder of the final tree?`)}</p>
+      <div class="pq-opts" id="avl-opts">${p.options.map((o, k) => `<button type="button" class="pq-opt" data-k="${k}"><span>${letter(k)}.</span> <code>${o}</code></button>`).join('')}</div>`;
   }
   if (p.kind === 'knapsack') {
-    return `<p class="pl-p">0/1 knapsack ความจุ W = ${p.W} ของ: ${p.items.map((it, i) => `ชิ้นที่ ${i + 1} (w=${it.w}, v=${it.v})`).join(', ')}<br>เติมตาราง dp[i][c] = มูลค่าสูงสุดเมื่อพิจารณาของ i ชิ้นแรกและความจุ c</p>
+    return `<p class="pl-p">${L('0/1 knapsack ความจุ', '0/1 knapsack with capacity')} W = ${p.W}, ${L('ของ', 'items')}: ${p.items.map((it, i) => `${L('ชิ้นที่', 'item')} ${i + 1} (w=${it.w}, v=${it.v})`).join(', ')}<br>${L('เติมตาราง dp[i][c] = มูลค่าสูงสุดเมื่อพิจารณาของ i ชิ้นแรกและความจุ c', 'Fill dp[i][c] = best value using the first i items with capacity c')}</p>
       ${tableInputs(Array.from({ length: p.W + 1 }, (_, c) => `c=${c}`), p.dp.map((_, i) => `i=${i}`), p.dp, { given: (i) => i === 0 })}`;
   }
   if (p.kind === 'lcs') {
-    return `<p class="pl-p">หาความยาว LCS ของ <code>${p.a}</code> กับ <code>${p.b}</code> เติมตาราง L[i][j] = ความยาว LCS ของ ${p.a} ตัวแรก i ตัว กับ ${p.b} ตัวแรก j ตัว</p>
+    return `<p class="pl-p">${L(`หาความยาว LCS ของ <code>${p.a}</code> กับ <code>${p.b}</code> เติมตาราง L[i][j] = ความยาว LCS ของ ${p.a} ตัวแรก i ตัว กับ ${p.b} ตัวแรก j ตัว`, `Find the LCS length of <code>${p.a}</code> and <code>${p.b}</code>. Fill L[i][j] = LCS length of the first i letters of ${p.a} and the first j letters of ${p.b}`)}</p>
       ${tableInputs(['−', ...p.b.split('')], ['−', ...p.a.split('')], p.dp, { given: (i, j) => i === 0 || j === 0 })}`;
   }
   return '';
@@ -392,7 +415,7 @@ const parseList = (text) => String(text || '').split(/[\s,]+/).filter(Boolean).m
 export function checkGenerated(host, p) {
   if (p.kind === 'bellman-ford') {
     const { ok, total } = checkTable(host, p.rows);
-    return { ok, total, html: `<p class="pq-reason">หลัก: D(a, v) = min( D(a−1, v), min<sub>u</sub> D(a−1, u) + w(u, v) ) ใช้ค่าจาก<b>แถวก่อนหน้าเท่านั้น</b> แถวสุดท้าย (a = |V|−1) คือระยะสั้นสุดจริงเมื่อไม่มีวงจรลบ</p>` };
+    return { ok, total, html: `<p class="pq-reason">${L('หลัก', 'Rule')}: D(a, v) = min( D(a−1, v), min<sub>u</sub> D(a−1, u) + w(u, v) ) ${L('ใช้ค่าจาก<b>แถวก่อนหน้าเท่านั้น</b> แถวสุดท้าย (a = |V|−1) คือระยะสั้นสุดจริงเมื่อไม่มีวงจรลบ', 'uses values from the <b>previous row only</b>. The last row (a = |V|−1) is the true shortest distance when there is no negative cycle')}</p>` };
   }
   if (p.kind === 'dijkstra') {
     const input = host.querySelector('#dj-order');
@@ -403,28 +426,28 @@ export function checkGenerated(host, p) {
     const final = p.steps[p.steps.length - 1].dist;
     const t = checkTable(host, [final]);
     const trace = p.steps.map((s, k) => `<tr><td>${k + 1}</td><td>${p.names[s.picked]}</td>${s.dist.map((d) => `<td>${fmt(d)}</td>`).join('')}</tr>`).join('');
-    return { ok: t.ok + (right ? 1 : 0), total: t.total + 1, html: `<p class="pq-reason">ลำดับที่ถูก: <b>${want}</b></p><div class="pl-table-wrap"><table class="pl-table"><thead><tr><th>รอบ</th><th>หยิบ</th>${p.names.map((n) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${trace}</tbody></table></div>` };
+    return { ok: t.ok + (right ? 1 : 0), total: t.total + 1, html: `<p class="pq-reason">${L('ลำดับที่ถูก', 'Correct order')}: <b>${want}</b></p><div class="pl-table-wrap"><table class="pl-table"><thead><tr><th>${L('รอบ', 'Round')}</th><th>${L('หยิบ', 'Take')}</th>${p.names.map((n) => `<th>${n}</th>`).join('')}</tr></thead><tbody>${trace}</tbody></table></div>` };
   }
   if (p.kind === 'heap') {
     const a = host.querySelector('#hp-a'); const b = host.querySelector('#hp-b');
     const ra = parseList(a.value).join() === p.afterInsert.join();
     const rb = parseList(b.value).join() === p.afterPop.join();
     a.classList.toggle('ok', ra); a.classList.toggle('bad', !ra); b.classList.toggle('ok', rb); b.classList.toggle('bad', !rb);
-    return { ok: (ra ? 1 : 0) + (rb ? 1 : 0), total: 2, html: `<p class="pq-reason">หลัง push: <code>${p.afterInsert.join(' ')}</code><br>หลัง pop ${p.pops} ครั้ง: <code>${p.afterPop.join(' ')}</code><br>ลูกของช่อง i อยู่ที่ 2i+1 และ 2i+2 · พ่ออยู่ที่ (i−1)/2</p>` };
+    return { ok: (ra ? 1 : 0) + (rb ? 1 : 0), total: 2, html: `<p class="pq-reason">${L('หลัง push', 'After pushes')}: <code>${p.afterInsert.join(' ')}</code><br>${L(`หลัง pop ${p.pops} ครั้ง`, `After ${p.pops} pops`)}: <code>${p.afterPop.join(' ')}</code><br>${L('ลูกของช่อง i อยู่ที่ 2i+1 และ 2i+2 · พ่ออยู่ที่ (i−1)/2', 'Children of slot i are 2i+1 and 2i+2 · parent is (i−1)/2')}</p>` };
   }
   if (p.kind === 'avl') {
     const chosen = host.querySelector('#avl-opts .pq-opt.picked');
     const k = chosen ? Number(chosen.dataset.k) : -1;
     host.querySelectorAll('#avl-opts .pq-opt').forEach((b) => { const j = Number(b.dataset.k); b.classList.toggle('ok', j === p.a); b.classList.toggle('bad', j === k && j !== p.a); });
-    const steps = p.steps.map((s) => `<li>ใส่ ${s.v}${s.rotations.length ? ` → <b>${escapeHtml(s.rotations.join(', '))}</b>` : ''}</li>`).join('');
+    const steps = p.steps.map((s) => `<li>${L('ใส่', 'Insert')} ${s.v}${s.rotations.length ? ` → <b>${escapeHtml(s.rotations.map(rotationText).join(', '))}</b>` : ''}</li>`).join('');
     return { ok: k === p.a ? 1 : 0, total: 1, html: `<ol class="pt-steps">${steps}</ol><div class="pt-tree">${treeSvg(p.tree)}</div>` };
   }
   if (p.kind === 'knapsack' || p.kind === 'lcs') {
     const values = p.dp;
     const { ok, total } = checkTable(host, values);
     const note = p.kind === 'knapsack'
-      ? 'dp[i][c] = max( dp[i−1][c], dp[i−1][c−w<sub>i</sub>] + v<sub>i</sub> ) ถ้า w<sub>i</sub> ≤ c'
-      : 'ถ้าตัวอักษรเท่ากัน L[i][j] = L[i−1][j−1] + 1 ไม่งั้น max( L[i−1][j], L[i][j−1] )';
+      ? `dp[i][c] = max( dp[i−1][c], dp[i−1][c−w<sub>i</sub>] + v<sub>i</sub> ) ${L('ถ้า', 'if')} w<sub>i</sub> ≤ c`
+      : L('ถ้าตัวอักษรเท่ากัน L[i][j] = L[i−1][j−1] + 1 ไม่งั้น max( L[i−1][j], L[i][j−1] )', 'If the letters match, L[i][j] = L[i−1][j−1] + 1, otherwise max( L[i−1][j], L[i][j−1] )');
     return { ok, total, html: `<p class="pq-reason">${note}</p>` };
   }
   return { ok: 0, total: 0, html: '' };
@@ -432,8 +455,8 @@ export function checkGenerated(host, p) {
 
 function drillGenerated(host, meta, kind, seed = newSeed()) {
   const p = GENERATORS[kind](seed);
-  host.innerHTML = `${drillHead(meta[1], meta[2])}<div class="paper-actions"><button type="button" class="paper-btn" id="pg-new">สุ่มโจทย์ใหม่</button></div>
-    <article class="pq">${generatedMarkup(p)}<div class="paper-actions"><button type="button" class="paper-btn primary" id="pg-check">ตรวจคำตอบ</button><button type="button" class="paper-btn" id="pg-fill">เฉลยทั้งหมด</button></div><div id="pg-result"></div></article>`;
+  host.innerHTML = `${drillHead(meta[1], meta[2])}<div class="paper-actions"><button type="button" class="paper-btn" id="pg-new">${L('สุ่มโจทย์ใหม่', 'New problem')}</button></div>
+    <article class="pq">${generatedMarkup(p)}<div class="paper-actions"><button type="button" class="paper-btn primary" id="pg-check">${L('ตรวจคำตอบ', 'Check')}</button><button type="button" class="paper-btn" id="pg-fill">${L('เฉลยทั้งหมด', 'Show all answers')}</button></div><div id="pg-result"></div></article>`;
   host.querySelectorAll('#avl-opts .pq-opt').forEach((b) => b.addEventListener('click', () => {
     host.querySelectorAll('#avl-opts .pq-opt').forEach((x) => x.classList.toggle('picked', x === b));
   }));
@@ -441,7 +464,7 @@ function drillGenerated(host, meta, kind, seed = newSeed()) {
   const result = host.querySelector('#pg-result');
   host.querySelector('#pg-check').addEventListener('click', () => {
     const r = checkGenerated(host, p);
-    result.innerHTML = `<p class="pq-state ${r.ok === r.total ? 'ok' : 'bad'}">ถูก ${r.ok} / ${r.total}${r.ok === r.total ? ' เยี่ยม!' : ' (ช่องสีแดงคือที่ผิด เอาเมาส์ชี้หรือกดเฉลยเพื่อดูค่าที่ถูก)'}</p>${r.html}`;
+    result.innerHTML = `<p class="pq-state ${r.ok === r.total ? 'ok' : 'bad'}">${L('ถูก', 'Correct')} ${r.ok} / ${r.total}${r.ok === r.total ? L(' เยี่ยม!', ' Great!') : L(' (ช่องสีแดงคือที่ผิด เอาเมาส์ชี้หรือกดเฉลยเพื่อดูค่าที่ถูก)', ' (red cells are wrong; hover or show answers to see the right value)')}</p>${r.html}`;
   });
   host.querySelector('#pg-fill').addEventListener('click', () => {
     if (p.kind === 'bellman-ford') fillTable(host, p.rows);
@@ -498,32 +521,32 @@ function mountMock(host) {
   };
   const renderMock = () => {
     const questions = mock.mcq.map((m) => ({ ...ALL_MCQ.find((q) => q.id === m.id), order: m.order }));
-    const thetaItems = mock.theta.map((i) => THETA[i]);
+    const thetaItems = mock.theta.map((i) => localItem(THETA[i], THETA_EN));
     const avlP = GENERATORS.avl(mock.avl);
     const bfP = GENERATORS['bellman-ford'](mock.bf);
-    const rt = RECTREE[mock.rectree];
+    const rt = localItem(RECTREE[mock.rectree], RECTREE_EN);
     const r = rng(mock.seed + 7);
-    host.innerHTML = `<h1 class="paper-title">ข้อสอบจำลอง Final (Paper)</h1>
-      <p class="paper-sub">Part I เขียนตอบ 18 คะแนน · Part II ปรนัย 70 ข้อ (Data Structure 35 + Algorithm 35) ถูก +1 ผิด −0.5 ไม่ตอบ 0 ถ้ารวม Part II ติดลบนับเป็น 0 · เวลาจริง 5 ชั่วโมง ห้ามใช้เครื่องคิดเลข</p>
-      <div class="paper-actions"><button type="button" class="paper-btn" id="mk-new">สุ่มชุดใหม่</button><span class="paper-timer" id="mk-timer"></span></div>
+    host.innerHTML = `<h1 class="paper-title">${L('ข้อสอบจำลอง Final (Paper)', 'Mock Final (paper)')}</h1>
+      <p class="paper-sub">${L('Part I เขียนตอบ 18 คะแนน · Part II ปรนัย 70 ข้อ (Data Structure 35 + Algorithm 35) ถูก +1 ผิด −0.5 ไม่ตอบ 0 ถ้ารวม Part II ติดลบนับเป็น 0 · เวลาจริง 5 ชั่วโมง ห้ามใช้เครื่องคิดเลข', 'Part I written, 18 points · Part II 70 MCQs (35 Data Structure + 35 Algorithm): right +1, wrong −0.5, blank 0, a negative Part II total counts as 0 · real exam: 5 hours, no calculator')}</p>
+      <div class="paper-actions"><button type="button" class="paper-btn" id="mk-new">${L('สุ่มชุดใหม่', 'New paper')}</button><span class="paper-timer" id="mk-timer"></span></div>
       <section class="paper-section"><h2>Part I</h2>
-        <article class="pq" id="mk-q1"><p class="pq-q"><b>1.</b> (5 คะแนน) จงวิเคราะห์เวลาการทำงานของฟังก์ชันข้างล่างนี้ (ในรูปของ Θ ของ n)</p>${thetaItems.map((item, i) => {
+        <article class="pq" id="mk-q1"><p class="pq-q"><b>1.</b> ${L('(5 คะแนน) จงวิเคราะห์เวลาการทำงานของ function ข้างล่างนี้ (ในรูปของ Θ ของ n)', '(5 points) Give the running time of each function below as Θ of n')}</p>${thetaItems.map((item, i) => {
           const opts = shuffle(r, item.choices.includes(item.answer) ? item.choices : [item.answer, ...item.choices]);
-          return `<div class="mk-theta" data-i="${i}">${codeBlock(item.code)}<p class="pq-q">method${i + 1} ใช้เวลาเป็น Θ( ? )${item.ask ? ` <small>${rich(item.ask)}</small>` : ''}</p><div class="pq-opts inline">${opts.map((o) => `<button type="button" class="pq-opt" data-v="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('')}</div><div class="pq-why" hidden><p class="pq-reason"><strong>เฉลย ${escapeHtml(item.answer)}:</strong> ${rich(item.why)}</p></div></div>`;
+          return `<div class="mk-theta" data-i="${i}">${codeBlock(item.code)}<p class="pq-q">method${i + 1} ${L('ใช้เวลาเป็น', 'runs in')} Θ( ? )${item.ask ? ` <small>${rich(item.ask)}</small>` : ''}</p><div class="pq-opts inline">${opts.map((o) => `<button type="button" class="pq-opt" data-v="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('')}</div><div class="pq-why" hidden><p class="pq-reason"><strong>${L('เฉลย', 'Answer')} ${escapeHtml(item.answer)}:</strong> ${rich(item.why)}</p></div></div>`;
         }).join('')}</article>
-        <article class="pq" id="mk-q2"><p class="pq-q"><b>2.</b> (4 คะแนน)</p>${generatedMarkup(avlP)}<div class="pq-why" hidden></div></article>
-        <article class="pq" id="mk-q3"><p class="pq-q"><b>3.</b> (4 คะแนน) จากส่วนของโปรแกรมต่อไปนี้ ให้วาด recursion tree เมื่อเรียก <code>${escapeHtml(rt.call)}</code> แล้วตอบจำนวน call ทั้งหมด (รวมราก)</p>${codeBlock(rt.code)}<div class="pt-form"><label>จำนวน call ทั้งหมด <input id="mk-rt" inputmode="numeric"></label></div><div class="pq-why" hidden></div></article>
-        <article class="pq" id="mk-q4"><p class="pq-q"><b>4.</b> (5 คะแนน)</p>${generatedMarkup(bfP)}<div class="pq-why" hidden></div></article>
+        <article class="pq" id="mk-q2"><p class="pq-q"><b>2.</b> ${L('(4 คะแนน)', '(4 points)')}</p>${generatedMarkup(avlP)}<div class="pq-why" hidden></div></article>
+        <article class="pq" id="mk-q3"><p class="pq-q"><b>3.</b> ${L(`(4 คะแนน) จากส่วนของ program ต่อไปนี้ ให้วาด recursion tree เมื่อเรียก <code>${escapeHtml(rt.call)}</code> แล้วตอบจำนวน call ทั้งหมด (รวมราก)`, `(4 points) Draw the recursion tree of <code>${escapeHtml(rt.call)}</code> for the code below and give the total number of calls (including the root)`)}</p>${codeBlock(rt.code)}<div class="pt-form"><label>${L('จำนวน call ทั้งหมด', 'Total calls')} <input id="mk-rt" inputmode="numeric"></label></div><div class="pq-why" hidden></div></article>
+        <article class="pq" id="mk-q4"><p class="pq-q"><b>4.</b> ${L('(5 คะแนน)', '(5 points)')}</p>${generatedMarkup(bfP)}<div class="pq-why" hidden></div></article>
       </section>
-      <section class="paper-section"><h2>Part II คำถามแบบตัวเลือก</h2><h3 class="pl-h">ส่วนวิชา Data Structure</h3>${questions.slice(0, 35).map((q, i) => mcqMarkup(q, `5.${i + 1}`, q.order)).join('')}<h3 class="pl-h">ส่วนวิชา Algorithm</h3>${questions.slice(35).map((q, i) => mcqMarkup(q, `5.${i + 36}`, q.order)).join('')}</section>
-      <div class="paper-actions"><button type="button" class="paper-btn primary" id="mk-submit">ส่งข้อสอบและตรวจ</button></div>
+      <section class="paper-section"><h2>Part II ${L('คำถามแบบตัวเลือก', 'multiple choice')}</h2><h3 class="pl-h">${L('ส่วนวิชา', 'Section:')} Data Structure</h3>${questions.slice(0, 35).map((q, i) => mcqMarkup(q, `5.${i + 1}`, q.order)).join('')}<h3 class="pl-h">${L('ส่วนวิชา', 'Section:')} Algorithm</h3>${questions.slice(35).map((q, i) => mcqMarkup(q, `5.${i + 36}`, q.order)).join('')}</section>
+      <div class="paper-actions"><button type="button" class="paper-btn primary" id="mk-submit">${L('ส่งข้อสอบและตรวจ', 'Submit and grade')}</button></div>
       <div id="mk-result"></div>`;
     const newButton = host.querySelector('#mk-new');
     newButton.addEventListener('click', () => {
       // Starting over throws away the current answers, so ask for a second click first.
       if (mock.submitted || newButton.dataset.armed) { begin(); return; }
       newButton.dataset.armed = '1';
-      newButton.textContent = 'กดอีกครั้งเพื่อทิ้งคำตอบและสุ่มชุดใหม่';
+      newButton.textContent = L('กดอีกครั้งเพื่อทิ้งคำตอบและสุ่มชุดใหม่', 'Click again to discard your answers and start a new paper');
     });
     const part1Inputs = () => [...host.querySelectorAll('[id^=mk-q] input')];
     const part1Opts = () => [...host.querySelectorAll('[id^=mk-q] .pq-opt')];
@@ -538,7 +561,7 @@ function mountMock(host) {
     }
     host.querySelectorAll('[id^=mk-q] input').forEach((input) => input.addEventListener('input', savePart1));
     const timer = host.querySelector('#mk-timer');
-    const tick = () => { const m = Math.floor((Date.now() - mock.started) / 60000); timer.textContent = `เวลาที่ใช้ ${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} ชม. / 5:00`; };
+    const tick = () => { const m = Math.floor((Date.now() - mock.started) / 60000); timer.textContent = `${L('เวลาที่ใช้', 'Time used')} ${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} / 5:00`; };
     tick(); clearInterval(window.__paperTimer); window.__paperTimer = setInterval(() => { if (!document.body.contains(timer)) clearInterval(window.__paperTimer); else tick(); }, 30000);
     // Part I Q1 selections
     host.querySelectorAll('.mk-theta').forEach((box) => box.querySelectorAll('.pq-opt').forEach((b) => b.addEventListener('click', () => {
@@ -583,10 +606,10 @@ function mountMock(host) {
       const rtInput = host.querySelector('#mk-rt');
       const q3ok = Number(rtInput.value) === rt.calls;
       rtInput.classList.toggle('ok', q3ok); rtInput.classList.toggle('bad', !q3ok);
-      host.querySelector('#mk-q3 .pq-why').innerHTML = `<p class="pq-state ${q3ok ? 'ok' : 'bad'}">เฉลย ${rt.calls} call</p><div class="pt-tree">${treeSvg(rt.tree)}</div><p class="pq-reason">${rich(rt.why)}</p>`;
+      host.querySelector('#mk-q3 .pq-why').innerHTML = `<p class="pq-state ${q3ok ? 'ok' : 'bad'}">${L('เฉลย', 'Answer')}: ${rt.calls} ${L('call', 'calls')}</p><div class="pt-tree">${treeSvg(rt.tree)}</div><p class="pq-reason">${rich(rt.why)}</p>`;
       host.querySelector('#mk-q3 .pq-why').hidden = false;
       const q4r = checkGenerated(host.querySelector('#mk-q4'), bfP);
-      host.querySelector('#mk-q4 .pq-why').innerHTML = `<p class="pq-state">${q4r.ok}/${q4r.total} ช่องถูก</p>${q4r.html}`; host.querySelector('#mk-q4 .pq-why').hidden = false;
+      host.querySelector('#mk-q4 .pq-why').innerHTML = `<p class="pq-state">${q4r.ok}/${q4r.total} ${L('ช่องถูก', 'cells correct')}</p>${q4r.html}`; host.querySelector('#mk-q4 .pq-why').hidden = false;
       const part1 = q1 + q2r.ok * 4 + (q3ok ? 4 : 0) + Math.round((q4r.ok / Math.max(1, q4r.total)) * 5 * 10) / 10;
       // Part II
       host.querySelectorAll('section .pq[data-qid]').forEach((card) => revealMcq(card, ALL_MCQ.find((q) => q.id === card.dataset.qid), mock.answers[card.dataset.qid]));
@@ -597,11 +620,11 @@ function mountMock(host) {
         t.n += 1; if (mock.answers[q.id] === q.a) t.ok += 1;
       }
       const result = host.querySelector('#mk-result');
-      result.innerHTML = `<section class="paper-section paper-result"><h2>ผลสอบ</h2><p class="paper-big">${(part1 + s.final).toFixed(1)} <small>คะแนน</small></p>
-        <p>Part I: ${part1.toFixed(1)} / 18 (ข้อ 1: ${q1}/5 · ข้อ 2: ${q2r.ok * 4}/4 · ข้อ 3: ${q3ok ? 4 : 0}/4 · ข้อ 4: ${(Math.round((q4r.ok / Math.max(1, q4r.total)) * 50) / 10)}/5)</p>
-        <p>Part II: คะแนนดิบ ${s.raw} → ${s.final} / 70 (ตอบ ${Object.keys(mock.answers).length} ข้อ)</p>
-        <div class="pl-table-wrap"><table class="pl-table"><thead><tr><th>หัวข้อ</th><th>ถูก</th></tr></thead><tbody>${Object.entries(byTopic).map(([k, v]) => `<tr><td>${escapeHtml(TOPIC_NAME[k] || k)}</td><td>${v.ok}/${v.n}</td></tr>`).join('')}</tbody></table></div>
-        <p class="pq-reason">กลยุทธ์ −0.5: ถ้าตัดตัวเลือกเหลือ 2 ข้อ การเดามีค่าคาดหวัง +0.25 ควรตอบ ถ้าเหลือ 4 ข้อ ค่าคาดหวัง −0.125 ควรเว้น</p></section>`;
+      result.innerHTML = `<section class="paper-section paper-result"><h2>${L('ผลสอบ', 'Result')}</h2><p class="paper-big">${(part1 + s.final).toFixed(1)} <small>${L('คะแนน', 'points')}</small></p>
+        <p>Part I: ${part1.toFixed(1)} / 18 (${L('ข้อ', 'Q')} 1: ${q1}/5 · ${L('ข้อ', 'Q')} 2: ${q2r.ok * 4}/4 · ${L('ข้อ', 'Q')} 3: ${q3ok ? 4 : 0}/4 · ${L('ข้อ', 'Q')} 4: ${(Math.round((q4r.ok / Math.max(1, q4r.total)) * 50) / 10)}/5)</p>
+        <p>Part II: ${L('คะแนนดิบ', 'raw')} ${s.raw} → ${s.final} / 70 (${L('ตอบ', 'answered')} ${Object.keys(mock.answers).length})</p>
+        <div class="pl-table-wrap"><table class="pl-table"><thead><tr><th>${L('หัวข้อ', 'Topic')}</th><th>${L('ถูก', 'Correct')}</th></tr></thead><tbody>${Object.entries(byTopic).map(([k, v]) => `<tr><td>${escapeHtml(TOPIC_NAME[k] || k)}</td><td>${v.ok}/${v.n}</td></tr>`).join('')}</tbody></table></div>
+        <p class="pq-reason">${L('กลยุทธ์ −0.5: ถ้าตัดตัวเลือกเหลือ 2 ข้อ การเดามีค่าคาดหวัง +0.25 ควรตอบ ถ้าเหลือ 4 ข้อ ค่าคาดหวัง −0.125 ควรเว้น', '−0.5 strategy: with 2 options left, a guess is worth +0.25 on average, so answer; with all 4 left it is worth −0.125, so leave it blank')}</p></section>`;
       host.querySelector('#mk-submit').disabled = true;
       if (scroll) result.scrollIntoView({ behavior: 'smooth' });
     };
@@ -610,7 +633,7 @@ function mountMock(host) {
     if (mock.submitted) submit({ scroll: false });
   };
   if (!mock) {
-    host.innerHTML = `<h1 class="paper-title">ข้อสอบจำลอง Final (Paper)</h1><p class="paper-sub">สุ่มข้อสอบเต็มฉบับในรูปแบบปี 2023: Part I (Θ 5 ข้อ, AVL, recursion tree, ตาราง Bellman-Ford) และ Part II 70 ข้อ ตรวจและคิดคะแนน −0.5 ให้อัตโนมัติเมื่อกดส่ง คำตอบถูกบันทึกในเครื่อง ปิดหน้าแล้วกลับมาทำต่อได้</p><div class="paper-actions"><button type="button" class="paper-btn primary" id="mk-begin">เริ่มทำข้อสอบ</button></div>`;
+    host.innerHTML = `<h1 class="paper-title">${L('ข้อสอบจำลอง Final (Paper)', 'Mock Final (paper)')}</h1><p class="paper-sub">${L('สุ่มข้อสอบเต็มฉบับในรูปแบบปี 2023: Part I (Θ 5 ข้อ, AVL, recursion tree, ตาราง Bellman-Ford) และ Part II 70 ข้อ ตรวจและคิดคะแนน −0.5 ให้อัตโนมัติเมื่อกดส่ง คำตอบถูกบันทึกในเครื่อง ปิดหน้าแล้วกลับมาทำต่อได้', 'A full random paper in the 2023 format: Part I (5 Θ items, AVL, recursion tree, Bellman-Ford table) and Part II with 70 MCQs, graded with −0.5 scoring when you submit. Answers are saved in this browser, so you can close the page and come back')}</p><div class="paper-actions"><button type="button" class="paper-btn primary" id="mk-begin">${L('เริ่มทำข้อสอบ', 'Start the paper')}</button></div>`;
     host.querySelector('#mk-begin').addEventListener('click', begin);
   } else renderMock();
 }

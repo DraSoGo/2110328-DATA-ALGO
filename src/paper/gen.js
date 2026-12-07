@@ -176,10 +176,10 @@ function avlInsert(t, v, log) {
   else if (v > t.v) t = node(t.v, t.l, avlInsert(t.r, v, log));
   else return t;
   const bal = height(t.l) - height(t.r);
-  if (bal > 1 && v < t.l.v) { log.push(`LL ที่ ${t.v} (หมุนขวา)`); return rotRight(t); }
-  if (bal < -1 && v > t.r.v) { log.push(`RR ที่ ${t.v} (หมุนซ้าย)`); return rotLeft(t); }
-  if (bal > 1) { log.push(`LR ที่ ${t.v} (หมุนซ้ายที่ ${t.l.v} แล้วหมุนขวา)`); return rotRight(node(t.v, rotLeft(t.l), t.r)); }
-  if (bal < -1) { log.push(`RL ที่ ${t.v} (หมุนขวาที่ ${t.r.v} แล้วหมุนซ้าย)`); return rotLeft(node(t.v, t.l, rotRight(t.r))); }
+  if (bal > 1 && v < t.l.v) { log.push({ type: 'LL', at: t.v }); return rotRight(t); }
+  if (bal < -1 && v > t.r.v) { log.push({ type: 'RR', at: t.v }); return rotLeft(t); }
+  if (bal > 1) { log.push({ type: 'LR', at: t.v, sub: t.l.v }); return rotRight(node(t.v, rotLeft(t.l), t.r)); }
+  if (bal < -1) { log.push({ type: 'RL', at: t.v, sub: t.r.v }); return rotLeft(node(t.v, t.l, rotRight(t.r))); }
   return t;
 }
 

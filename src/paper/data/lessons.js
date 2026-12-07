@@ -7,12 +7,12 @@ export const LESSONS = [
     key: 'complexity',
     side: 'ds',
     title: 'Complexity & Big-O',
-    intro: 'วัดว่าเวลาทำงานโตเร็วแค่ไหนเมื่อ n ใหญ่ขึ้น โดยไม่สนค่าคงที่ · Part I มีหา Θ ของโค้ด 5 ชิ้น และ MCQ เกือบทุกหัวข้อถามเวลาทำงาน',
+    intro: 'วัดว่าเวลาทำงานโตเร็วแค่ไหนเมื่อ n ใหญ่ขึ้น โดยไม่สนค่าคงที่ · Part I มีหา Θ ของ code 5 ชิ้น และ MCQ เกือบทุกหัวข้อถามเวลาทำงาน',
     links: [['Complexity visualizer', '#/learn/algo/complexity']],
     blocks: [
       ['h', 'ลำดับการเติบโตที่ต้องจำให้ได้'],
       ['flow', ['Θ(1)', 'Θ(log n)', 'Θ(√n)', 'Θ(n)', 'Θ(n log n)', 'Θ(n²)']],
-      ['p', 'ต่อจากนั้นคือ <b>Θ(n²) < Θ(n³) < Θ(2ⁿ) < Θ(n!) < Θ(nⁿ)</b> · log ทุกฐานโตเท่ากัน (`log₂ n = Θ(log₁₀ n)`) แต่ exponential คนละฐานคือคนละคลาส (`2ⁿ` ไม่ใช่ `Θ(3ⁿ)`)'],
+      ['p', 'ต่อจากนั้นคือ <b>Θ(n²) < Θ(n³) < Θ(2ⁿ) < Θ(n!) < Θ(nⁿ)</b> · log ทุกฐานโตเท่ากัน (`log₂ n = Θ(log₁₀ n)`) แต่ exponential คนละฐานคือคนละ class (`2ⁿ` ไม่ใช่ `Θ(3ⁿ)`)'],
       ['table', {
         head: ['สัญลักษณ์', 'ความหมาย', 'เทียบได้กับ', 'ตัวอย่างที่เป็นจริง'],
         rows: [
@@ -23,9 +23,9 @@ export const LESSONS = [
           ['ω(g)', 'โตเร็วกว่า g อย่างแท้จริง', '>', '2ⁿ ∈ ω(n¹⁰⁰)'],
         ],
       }],
-      ['h', 'รูปแบบลูปที่ออกสอบบ่อย'],
+      ['h', 'รูปแบบ loop ที่ออกสอบบ่อย'],
       ['table', {
-        head: ['โค้ด', 'จำนวนรอบ', 'Θ'],
+        head: ['code', 'จำนวนรอบ', 'Θ'],
         rows: [
           ['`for(i=0;i<n;i++)`', 'n', 'Θ(n)'],
           ['`for(i=1;i<n;i*=2)`', 'log₂ n', 'Θ(log n)'],
@@ -37,10 +37,10 @@ export const LESSONS = [
         ],
       }],
       ['steps', {
-        t: 'วิธีหา Θ ของโค้ด (Part I)',
+        t: 'วิธีหา Θ ของ code (Part I)',
         i: [
-          ['หาบรรทัดที่ทำบ่อยที่สุด', 'ปกติคือบรรทัดในลูปชั้นในสุด'],
-          ['เขียนจำนวนรอบเป็น Σ', 'ดูว่าขอบเขตลูปในขึ้นกับตัวแปรของลูปนอกหรือไม่'],
+          ['หาบรรทัดที่ทำบ่อยที่สุด', 'ปกติคือบรรทัดใน loop ชั้นในสุด'],
+          ['เขียนจำนวนรอบเป็น Σ', 'ดูว่าขอบเขต loop ในขึ้นกับตัวแปรของ loop นอกหรือไม่'],
           ['ปิดรูปผลรวม', 'ใช้สูตรในตารางถัดไป'],
           ['ตัดค่าคงที่และพจน์ที่เล็กกว่า', '`3n² + 100n + 7` → Θ(n²)'],
           ['เช็ก break / return / if', 'ถ้าจำนวนรอบขึ้นกับข้อมูล ต้องแยก best case กับ worst case'],
@@ -58,19 +58,19 @@ export const LESSONS = [
         ],
       }],
       ['cards', [
-        ['ลูปซ้อนไม่ได้แปลว่า n² เสมอ', 'ถ้าลูปในวิ่ง i รอบ และ i หารครึ่งทุกรอบ ผลรวมเป็นอนุกรมเรขาคณิต ได้ Θ(n) ไม่ใช่ Θ(n log n)', 'red'],
-        ['ฟังก์ชันที่เรียกในลูปก็มีต้นทุน', '`v.erase(v.begin())`, `v.insert(v.begin(),x)`, `std::find` = Θ(n) ต่อครั้ง · `s.find(x)` ของ set = Θ(log n) · `v.size()` = Θ(1)', 'amber'],
-        ['ส่ง vector แบบ by value', '`void f(vector<int> v)` copy ทั้งก้อน Θ(n) ทุกครั้งที่เรียก ถ้าเรียกในลูป n รอบจะกลายเป็น Θ(n²)', 'amber'],
-        ['ตัวอย่าง: i หาร 2 แต่ j วิ่งถึง n', '`for(i=n;i>1;i/=2) for(j=0;j<n;j++) s++;` ลูปนอก log n รอบ ลูปในวิ่ง n เต็มทุกรอบ → Θ(n log n)', 'purple'],
-        ['2ⁿ กับ 4ⁿ คนละคลาส', '`2^(2n) = 4ⁿ` ไม่ใช่ Θ(2ⁿ) · แต่ `log(n²) = 2 log n` ยังเป็น Θ(log n)', 'teal'],
+        ['loop ซ้อนไม่ได้แปลว่า n² เสมอ', 'ถ้า loop ในวิ่ง i รอบ และ i หารครึ่งทุกรอบ ผลรวมเป็นอนุกรมเรขาคณิต ได้ Θ(n) ไม่ใช่ Θ(n log n)', 'red'],
+        ['function ที่เรียกใน loop ก็มีต้นทุน', '`v.erase(v.begin())`, `v.insert(v.begin(),x)`, `std::find` = Θ(n) ต่อครั้ง · `s.find(x)` ของ set = Θ(log n) · `v.size()` = Θ(1)', 'amber'],
+        ['ส่ง vector แบบ by value', '`void f(vector<int> v)` copy ทั้งก้อน Θ(n) ทุกครั้งที่เรียก ถ้าเรียกใน loop n รอบจะกลายเป็น Θ(n²)', 'amber'],
+        ['ตัวอย่าง: i หาร 2 แต่ j วิ่งถึง n', '`for(i=n;i>1;i/=2) for(j=0;j<n;j++) s++;` loop นอก log n รอบ loop ในวิ่ง n เต็มทุกรอบ → Θ(n log n)', 'purple'],
+        ['2ⁿ กับ 4ⁿ คนละ class', '`2^(2n) = 4ⁿ` ไม่ใช่ Θ(2ⁿ) · แต่ `log(n²) = 2 log n` ยังเป็น Θ(log n)', 'teal'],
       ]],
-      ['note', 'ถ้าโจทย์ถาม Θ ต้องตอบขอบที่แน่นทั้งบนและล่าง ตอบ Θ(n²) ให้โค้ดที่จริงเป็น Θ(n) ถือว่าผิด แม้ O(n²) จะเป็นจริงก็ตาม'],
+      ['note', 'ถ้าโจทย์ถาม Θ ต้องตอบขอบที่แน่นทั้งบนและล่าง ตอบ Θ(n²) ให้ code ที่จริงเป็น Θ(n) ถือว่าผิด แม้ O(n²) จะเป็นจริงก็ตาม'],
     ],
     tips: [
       'ลำดับ: 1 < log n < √n < n < n log n < n² < n³ < 2ⁿ < n! < nⁿ',
-      'ตัวแปรลูปคูณหรือหาร 2 = log n รอบ · ลูปในที่ขอบเขตหดครึ่งตามลูปนอก รวมกันได้ Θ(n)',
+      'ตัวแปร loop คูณหรือหาร 2 = log n รอบ · loop ในที่ขอบเขตหดครึ่งตาม loop นอก รวมกันได้ Θ(n)',
       '"n² ∈ O(n³)" จริง แต่ "n² ∈ Θ(n³)" ไม่จริง: O คือขอบบน, Ω คือขอบล่าง, Θ ต้องเป็นทั้งสอง',
-      'นับต้นทุนของ STL ที่เรียกในลูปด้วย (erase/insert ต้น vector และ std::find เป็น Θ(n))',
+      'นับต้นทุนของ STL ที่เรียกใน loop ด้วย (erase/insert ต้น vector และ std::find เป็น Θ(n))',
       'MCQ ได้ +1 ผิด −0.5: ตัดเหลือ 2 ตัวเลือกควรเดา (คาดหวัง +0.25) · ยังเหลือ 4 ตัวเลือกควรเว้น (คาดหวัง −0.125)',
     ],
   },
@@ -130,7 +130,7 @@ iterator insert(iterator it, const T& element) {
         ['ensureCapacity(c)', 'ถ้า c > mCap จะขยายเป็น max(c, 2·mCap) ไม่ได้ขยายแค่ +1', 'teal'],
         ['ตัวอย่าง', '`CP::vector<int> v;` (mCap = 1) แล้ว push_back 5 ครั้ง → mCap เปลี่ยน 1 → 2 → 4 → 8 · จบที่ mSize = 5, mCap = 8 · ส่วน `CP::vector<int> w(5);` ได้ mSize = mCap = 5', 'purple'],
       ]],
-      ['note', 'insert / erase / push_back ที่ทำให้ expand จะทำให้ iterator เดิมใช้ไม่ได้ — ต้องใช้ iterator ที่ฟังก์ชันคืนมา หรือเก็บเป็น index แทน'],
+      ['note', 'insert / erase / push_back ที่ทำให้ expand จะทำให้ iterator เดิมใช้ไม่ได้ — ต้องใช้ iterator ที่ function คืนมา หรือเก็บเป็น index แทน'],
     ],
     tips: [
       'push_back เป็น Θ(1) แบบ amortized ไม่ใช่ทุกครั้ง: ครั้งที่ expand ใช้ Θ(n)',
@@ -326,7 +326,7 @@ void expand(size_t capacity) {
         ['expand ไม่ใช่ copy ตรง ๆ', 'ตอนขยายต้อง copy ตามลำดับเริ่มจาก mFront ไปไว้ที่ index 0 แล้วตั้ง mFront = 0 · copy ช่องต่อช่องจะได้ลำดับผิด', 'amber'],
         ['ไม่หดขนาด', 'pop ไม่ลด mCap · ความจุไม่เกิน 2 เท่าของจำนวนข้อมูลสูงสุดที่เคยมี', 'blue'],
         ['Radix sort ใช้ queue', 'มี queue[0..B−1] · ทำจากหลักขวาสุด (LSD) ไปซ้าย: ใส่ตามหลักนั้นแล้วดึงจาก queue 0 → B−1 กลับ · Θ(d·(n + B)) โดยไม่เปรียบเทียบเลย', 'teal'],
-        ['ใช้ที่ไหน', 'BFS, จำลองคิวงาน, buffer, radix sort', 'green'],
+        ['ใช้ที่ไหน', 'BFS, จำลอง queue งาน, buffer, radix sort', 'green'],
       ]],
       ['note', 'จำ 3 สูตร: front = mData[mFront] · back = mData[(mFront + mSize − 1) % mCap] · push ใส่ที่ (mFront + mSize) % mCap — และอย่าลืม mSize++ / mSize−− ทุกครั้ง'],
     ],
@@ -396,7 +396,7 @@ void pop_back()  { erase(iterator(mHeader->prev)); }`],
         ['iterator หลัง erase', 'node ถูก delete แล้ว iterator เดิมใช้ไม่ได้ · ใช้ค่าที่คืนมา `it = l.erase(it);`', 'red'],
         ['insert ไม่ทำให้ iterator อื่นพัง', 'ต่างจาก vector: ไม่มีการย้าย node อื่น iterator ที่ถืออยู่ยังใช้ได้', 'green'],
         ['ไม่มี random access', '`it + 3` และ `l[3]` ใช้ไม่ได้ ต้อง `++it` ทีละขั้น · `std::sort` ใช้ไม่ได้ ต้องใช้ `l.sort()`', 'amber'],
-        ['แบบต่าง ๆ ของ linked list', 'singly: ลบต้องรู้ตัวก่อนหน้า · doubly: ย้อนกลับได้ · circular: ถึงหัวและท้ายเร็ว · header: โค้ดสั้นไม่ต้องเช็ก NULL', 'teal'],
+        ['แบบต่าง ๆ ของ linked list', 'singly: ลบต้องรู้ตัวก่อนหน้า · doubly: ย้อนกลับได้ · circular: ถึงหัวและท้ายเร็ว · header: code สั้นไม่ต้องเช็ก NULL', 'teal'],
       ]],
       ['note', 'erase ต้องต่อ prev กับ next ของ node นั้นเข้าหากันก่อน แล้วค่อย delete และ mSize−− — delete ก่อนจะอ่าน it.ptr->next ไม่ได้อีก'],
     ],
@@ -543,12 +543,12 @@ void inorder(node *n) {
     blocks: [
       ['cards', [
         ['เงื่อนไข AVL', 'ทุก node: |h(ขวา) − h(ซ้าย)| ≤ 1', 'blue'],
-        ['balance ในโค้ดวิชา', '`balance_value() = h(right) − h(left)` · ต้นว่างสูง −1 · ผิดกฎเมื่อได้ +2 หรือ −2', 'blue'],
+        ['balance ใน code วิชา', '`balance_value() = h(right) − h(left)` · ต้นว่างสูง −1 · ผิดกฎเมื่อได้ +2 หรือ −2', 'blue'],
         ['ความสูง', 'h < 1.44 log₂ n → find / insert / erase เป็น Θ(log n) เสมอ', 'green'],
       ]],
       ['h', 'rebalance 4 กรณี'],
       ['table', {
-        head: ['กรณี', 'balance(r)', 'balance ลูกฝั่งที่สูง', 'แก้ด้วย (ชื่อในโค้ดวิชา)'],
+        head: ['กรณี', 'balance(r)', 'balance ลูกฝั่งที่สูง', 'แก้ด้วย (ชื่อใน code วิชา)'],
         rows: [
           ['LL', '−2', 'ลูกซ้าย −1 หรือ 0', '`rotate_left_child(r)` (หมุนครั้งเดียว)'],
           ['RR', '+2', 'ลูกขวา +1 หรือ 0', '`rotate_right_child(r)` (หมุนครั้งเดียว)'],
@@ -601,7 +601,7 @@ node *rebalance(node *r) {
       ['p', 'สูตร: <b>N(h) = N(h−1) + N(h−2) + 1</b> โดย N(0) = 1, N(1) = 2 · จำนวนรูปทรง <b>A(h) = A(h−1)² + 2·A(h−1)·A(h−2)</b> โดย A(−1) = A(0) = 1 (ลูกสูง h−1 ทั้งคู่ หรือสูง h−1 กับ h−2 สลับได้ 2 แบบ) · AVL ที่มี n node สูงได้มากสุดเท่ากับ h ที่มากที่สุดซึ่ง N(h) ≤ n'],
       ['cards', [
         ['หา r ให้ถูกตัว', 'หลัง insert ไล่จากจุดที่ใส่ขึ้นไปหา root · node แรก (ต่ำสุด) ที่ได้ ±2 คือ r แล้วดูเครื่องหมายของลูกฝั่งที่สูงเพื่อเลือก single หรือ double', 'green'],
-        ['ชื่อฟังก์ชันชวนสับสน', '`rotate_left_child(r)` = ดึงลูกซ้ายขึ้นมาเป็น root (ตำราอื่นเรียก right rotation) · `rotate_right_child(r)` = ดึงลูกขวาขึ้น', 'red'],
+        ['ชื่อ function ชวนสับสน', '`rotate_left_child(r)` = ดึงลูกซ้ายขึ้นมาเป็น root (ตำราอื่นเรียก right rotation) · `rotate_right_child(r)` = ดึงลูกขวาขึ้น', 'red'],
         ['insert กับ erase ต่างกัน', 'insert: rebalance ครั้งเดียว (single หรือ double) ก็สมดุลทั้งต้น · erase: อาจต้องหมุนต่อขึ้นไปหลายระดับจนถึง root (Θ(log n) ครั้ง)', 'amber'],
         ['ตัวอย่าง n = 7', 'N(3) = 7 ≤ 7 แต่ N(4) = 12 > 7 → AVL ที่มี 7 node สูงได้มากสุด 3 · ต่ำสุด ⌊log₂ 7⌋ = 2', 'purple'],
         ['N(h) คล้าย Fibonacci', 'N(h) = F(h+3) − 1 → 1, 2, 4, 7, 12, 20, 33, 54', 'teal'],
@@ -755,7 +755,7 @@ void pop() { mData[0] = mData[mSize - 1]; mSize--; fixDown(0); }`],
     key: 'analysis',
     side: 'algo',
     title: 'Recurrence & Master Method',
-    intro: 'โค้ด recursive วิเคราะห์ด้วย recurrence T(n) แล้วแก้ด้วย recursion tree หรือ Master method · Part I มีวาด recursion tree และ MCQ ชอบให้จับคู่ recurrence กับ Θ',
+    intro: 'code recursive วิเคราะห์ด้วย recurrence T(n) แล้วแก้ด้วย recursion tree หรือ Master method · Part I มีวาด recursion tree และ MCQ ชอบให้จับคู่ recurrence กับ Θ',
     links: [['Complexity', '#/learn/algo/complexity'], ['Merge sort', '#/learn/algo/merge-sort'], ['Binary search', '#/learn/algo/binary-search']],
     blocks: [
       ['steps', {
@@ -763,7 +763,7 @@ void pop() { mData[0] = mData[mSize - 1]; mSize--; fixDown(0); }`],
         i: [
           ['node = การเรียก 1 ครั้ง', 'เขียน parameter ที่สำคัญใน node · root คือการเรียกครั้งแรก'],
           ['ลูก = การเรียกที่ node นั้นทำ', 'เรียงซ้ายไปขวาตามลำดับการเรียก · ใบคือ base case'],
-          ['เขียนงานจริงของแต่ละ node', 'งานที่ไม่ใช่การเรียกซ้ำ เช่น ลูป n รอบ = n'],
+          ['เขียนงานจริงของแต่ละ node', 'งานที่ไม่ใช่การเรียกซ้ำ เช่น loop n รอบ = n'],
           ['รวมทีละชั้น', '(งานต่อชั้น) × (จำนวนชั้น) หรือรวมเป็นอนุกรม'],
         ],
       }],
@@ -807,7 +807,7 @@ void pop() { mData[0] = mData[mSize - 1]; mSize--; fixDown(0); }`],
       '2T(n/2) + n = Θ(n log n) · 2T(n/2) + 1 = Θ(n) · T(n/2) + 1 = Θ(log n)',
       'T(n−1) + n = Θ(n²) · 2T(n−1) + 1 = Θ(2ⁿ) — Master ใช้กับแบบลบไม่ได้',
       'recursion tree: node = การเรียก, เขียนงานจริงในแต่ละ node, รวมทีละชั้น',
-      'นับจำนวนการเรียกซ้ำในโค้ดให้ดี การเรียกซ้ำสองครั้งด้วยค่าเดียวกันเปลี่ยน Θ ได้',
+      'นับจำนวนการเรียกซ้ำใน code ให้ดี การเรียกซ้ำสองครั้งด้วยค่าเดียวกันเปลี่ยน Θ ได้',
     ],
   },
 
@@ -815,10 +815,10 @@ void pop() { mData[0] = mData[mSize - 1]; mSize--; fixDown(0); }`],
     key: 'brute',
     side: 'algo',
     title: 'Brute Force & Backtracking',
-    intro: 'Brute force = ไล่ทุก candidate solution แล้วทดสอบ เวลา = |S| × เวลาทดสอบ · ข้อสอบชอบถามจำนวน candidate, จำนวนครั้งที่ฟังก์ชันถูกเรียก และลำดับผลลัพธ์ที่พิมพ์',
+    intro: 'Brute force = ไล่ทุก candidate solution แล้วทดสอบ เวลา = |S| × เวลาทดสอบ · ข้อสอบชอบถามจำนวน candidate, จำนวนครั้งที่ function ถูกเรียก และลำดับผลลัพธ์ที่พิมพ์',
     links: [['Permutation', '#/learn/algo/permutation'], ['N-Queen', '#/learn/algo/n-queen']],
     blocks: [
-      ['flow', ['นิยาม candidate solution', 'กำหนดเซต S', 'เขียน test T(x)', '(ถ้ามี) objective f(x)', 'ไล่ทุก x ใน S', 'เวลา Θ(|S| · T)']],
+      ['flow', ['นิยาม candidate solution', 'กำหนด set S', 'เขียน test T(x)', '(ถ้ามี) objective f(x)', 'ไล่ทุก x ใน S', 'เวลา Θ(|S| · T)']],
       ['table', {
         head: ['สิ่งที่ไล่', 'จำนวน candidate', 'ตัวอย่างโจทย์'],
         rows: [
@@ -852,19 +852,19 @@ void perm() {                       // permutation ของ 1..n
       }],
       ['cards', [
         ['ลืมคืน state', 'ไม่ `pop_back()` หรือไม่ตั้ง `vis[i] = 0` หลังเรียกซ้ำ ผลลัพธ์จะผิดหรือขาด', 'red'],
-        ['ลำดับผลลัพธ์', 'ลูป i จากน้อยไปมาก ผลลัพธ์ออกมาเรียงตามพจนานุกรม (lexicographic)', 'green'],
+        ['ลำดับผลลัพธ์', 'loop i จากน้อยไปมาก ผลลัพธ์ออกมาเรียงตามพจนานุกรม (lexicographic)', 'green'],
         ['ตัดกิ่งไม่เปลี่ยน worst case เสมอไป', 'pruning เร็วขึ้นมากในทางปฏิบัติ แต่ขอบบนทางทฤษฎียังเป็น Θ(2ⁿ) หรือ Θ(n!) ได้', 'amber'],
         ['n-queen', 'วาง 1 queen ต่อแถว คอลัมน์ไม่ซ้ำ → candidate เหลือ n! แทน C(n², n) · ตรวจแนวทแยงด้วย r − c และ r + c', 'purple'],
         ['ขนาด n ที่ไหว (~10⁸ ops)', 'n! → n ≤ 11 · 2ⁿ → n ≤ 25 · n³ → n ≤ 500 · n² → n ≤ 10⁴', 'teal'],
       ]],
-      ['note', 'จำนวนการเรียกฟังก์ชันไม่เท่ากับจำนวนใบ: ต้องนับ node ทุกชั้นของ recursion tree เช่น subset แบบเลือก/ไม่เลือก มี 2ⁿ ใบ แต่เรียกทั้งหมด 2ⁿ⁺¹ − 1 ครั้ง'],
+      ['note', 'จำนวนการเรียก function ไม่เท่ากับจำนวนใบ: ต้องนับ node ทุกชั้นของ recursion tree เช่น subset แบบเลือก/ไม่เลือก มี 2ⁿ ใบ แต่เรียกทั้งหมด 2ⁿ⁺¹ − 1 ครั้ง'],
     ],
     tips: [
       'เวลา brute force = (จำนวน candidate) × (เวลาทดสอบ 1 ตัว)',
       'คู่ Θ(n²), subset 2ⁿ, permutation n!, ลำดับยาว k ซ้ำได้ nᵏ, combination C(n, k)',
       'backtracking: เช็กเงื่อนไขก่อนลงลึก แล้วคืน state หลังกลับขึ้นมา',
       'subset tree มี 2ⁿ ใบ และ 2ⁿ⁺¹ − 1 node',
-      'ลูปจากค่าน้อยไปมากให้ผลลัพธ์เรียงตามพจนานุกรม',
+      'loop จากค่าน้อยไปมากให้ผลลัพธ์เรียงตามพจนานุกรม',
     ],
   },
 
@@ -877,7 +877,7 @@ void perm() {                       // permutation ของ 1..n
     blocks: [
       ['h', 'ตารางที่ต้องจำ'],
       ['table', {
-        head: ['อัลกอริทึม', 'ดีสุด', 'เฉลี่ย', 'แย่สุด', 'stable', 'in-place'],
+        head: ['algorithm', 'ดีสุด', 'เฉลี่ย', 'แย่สุด', 'stable', 'in-place'],
         rows: [
           ['Selection', 'Θ(n²)', 'Θ(n²)', 'Θ(n²)', 'ไม่', 'ใช่'],
           ['Insertion', 'Θ(n) (เรียงแล้ว)', 'Θ(n²)', 'Θ(n²) (เรียงกลับ)', 'ใช่', 'ใช่'],
@@ -944,7 +944,7 @@ void perm() {                       // permutation ของ 1..n
     blocks: [
       ['flow', ['Divide: แบ่งเป็นปัญหาย่อย', 'Conquer: เรียกซ้ำแก้แต่ละส่วน', 'Combine: รวมคำตอบ']],
       ['table', {
-        head: ['อัลกอริทึม', 'แบ่ง', 'รวม', 'Recurrence', 'Θ'],
+        head: ['algorithm', 'แบ่ง', 'รวม', 'Recurrence', 'Θ'],
         rows: [
           ['binary search', 'ไปต่อครึ่งเดียว', '–', 'T(n/2) + 1', 'log n'],
           ['merge sort', '2 ครึ่ง', 'merge Θ(n)', '2T(n/2) + n', 'n log n'],
@@ -990,7 +990,7 @@ long long pw(long long a, long long b, long long m) {   // a^b mod m
         ['merge ใช้ที่เพิ่ม', 'merge sort ต้องมี array ชั่วคราว Θ(n) · quick sort แบ่งในที่ (in-place)', 'blue'],
         ['นับ inversion', 'ระหว่าง merge เมื่อหยิบตัวจากฝั่งขวาก่อน ให้บวก (mid − bi + 1) → นับได้ใน Θ(n log n)', 'purple'],
       ]],
-      ['note', 'เขียน recurrence จากโค้ดให้ถูกก่อน: เรียกตัวเองกี่ครั้ง (a), ขนาดเล็กลงเท่าไร (b), งานนอกการเรียกซ้ำ (n^d) แล้วค่อยใช้ Master'],
+      ['note', 'เขียน recurrence จาก code ให้ถูกก่อน: เรียกตัวเองกี่ครั้ง (a), ขนาดเล็กลงเท่าไร (b), งานนอกการเรียกซ้ำ (n^d) แล้วค่อยใช้ Master'],
     ],
     tips: [
       'merge sort, max subarray, closest pair: 2T(n/2) + n = Θ(n log n)',
@@ -1015,8 +1015,8 @@ long long pw(long long a, long long b, long long m) {   // a^b mod m
       ['table', {
         head: ['', 'Top-down (memoization)', 'Bottom-up (table)'],
         rows: [
-          ['วิธี', 'recursion + เช็กตารางก่อนคำนวณ', 'วนลูปเติมตารางจากเล็กไปใหญ่'],
-          ['ลำดับการคำนวณ', 'recursion จัดให้เอง', 'ต้องออกแบบลำดับลูปเอง'],
+          ['วิธี', 'recursion + เช็กตารางก่อนคำนวณ', 'วน loop เติมตารางจากเล็กไปใหญ่'],
+          ['ลำดับการคำนวณ', 'recursion จัดให้เอง', 'ต้องออกแบบลำดับ loop เอง'],
           ['คำนวณเฉพาะช่องที่ใช้', 'ใช่', 'เติมทุกช่อง'],
           ['ลดหน่วยความจำ', 'ทำได้ยาก', 'ทำได้ (เก็บแค่แถวก่อนหน้า)'],
         ],
@@ -1074,7 +1074,7 @@ int fibo_bottom_up(int n) {
         ['DP ต่างจาก D&C ตรงไหน', 'D&C ปัญหาย่อยไม่ซ้อนกัน (merge sort) · DP ปัญหาย่อยซ้อนกันจึงต้องจำไว้', 'blue'],
         ['ย้อนหาคำตอบ', 'LCS: จาก DP[n][m] ถ้าตัวอักษรเท่ากันไปทแยง ไม่งั้นไปช่องที่ค่ามากกว่า · Knapsack: DP[i][w] ≠ DP[i−1][w] แปลว่าเลือกชิ้น i', 'green'],
       ]],
-      ['note', 'ก่อนตอบเวลาของ DP ให้นับ (จำนวนสถานะ) × (จำนวนทางเลือกต่อสถานะ) — อย่าตอบแค่ขนาดตาราง ถ้าแต่ละช่องต้องวนลูปหาค่า min/max ด้วย'],
+      ['note', 'ก่อนตอบเวลาของ DP ให้นับ (จำนวนสถานะ) × (จำนวนทางเลือกต่อสถานะ) — อย่าตอบแค่ขนาดตาราง ถ้าแต่ละช่องต้องวน loop หาค่า min/max ด้วย'],
     ],
     tips: [
       'DP ใช้ได้เมื่อมี overlapping subproblems และ optimal substructure',
@@ -1150,7 +1150,7 @@ int fibo_bottom_up(int n) {
     key: 'graph',
     side: 'algo',
     title: 'Graph, BFS & DFS',
-    intro: 'กราฟเก็บได้ด้วย adjacency matrix หรือ adjacency list ซึ่งทำให้เวลาของ BFS/DFS ต่างกัน · ข้อสอบชอบให้หาลำดับการเยี่ยม BFS/DFS, topological order และเวลาของแต่ละแบบ',
+    intro: 'graph เก็บได้ด้วย adjacency matrix หรือ adjacency list ซึ่งทำให้เวลาของ BFS/DFS ต่างกัน · ข้อสอบชอบให้หาลำดับการเยี่ยม BFS/DFS, topological order และเวลาของแต่ละแบบ',
     links: [['BFS', '#/learn/algo/bfs'], ['DFS', '#/learn/algo/dfs'], ['Topological sort', '#/learn/algo/topological-sort'], ['Connected components', '#/learn/algo/connected-components'], ['Tree traversal', '#/learn/algo/tree-traversal']],
     blocks: [
       ['table', {
@@ -1159,8 +1159,8 @@ int fibo_bottom_up(int n) {
           ['หน่วยความจำ', 'Θ(n²)', 'Θ(n + e)'],
           ['มี edge (u, v) ไหม', 'Θ(1)', 'Θ(deg u)'],
           ['วนเพื่อนบ้านของ u', 'Θ(n)', 'Θ(deg u)'],
-          ['BFS / DFS ทั้งกราฟ', 'Θ(n²)', 'Θ(n + e)'],
-          ['เหมาะกับ', 'กราฟหนาแน่น (e ใกล้ n²)', 'กราฟเบาบาง'],
+          ['BFS / DFS ทั้ง graph', 'Θ(n²)', 'Θ(n + e)'],
+          ['เหมาะกับ', 'graph หนาแน่น (e ใกล้ n²)', 'graph เบาบาง'],
         ],
       }],
       ['steps', {
@@ -1169,14 +1169,14 @@ int fibo_bottom_up(int n) {
           ['เริ่ม', 'dist[s] = 0, push s'],
           ['pop u', 'ดูเพื่อนบ้าน v ทุกตัวของ u'],
           ['ถ้า v ยังไม่เคยเจอ', 'dist[v] = dist[u] + 1, par[v] = u แล้ว push v'],
-          ['วนจน queue ว่าง', 'dist = จำนวน edge น้อยสุดจาก s (กราฟไม่มีน้ำหนัก)'],
+          ['วนจน queue ว่าง', 'dist = จำนวน edge น้อยสุดจาก s (graph ไม่มีน้ำหนัก)'],
         ],
       }],
       ['p', 'ตัวอย่าง: edge A–B, A–C, B–D, C–D, D–E (ดูเพื่อนบ้านตามตัวอักษร) · <b>BFS จาก A</b>: A, B, C, D, E (dist A0 B1 C1 D2 E3) · <b>DFS จาก A</b> แบบ recursive: A, B, D, C, E'],
       ['table', {
         head: ['งาน', 'วิธี', 'เวลา (adjacency list)'],
         rows: [
-          ['ทางสั้นสุด กราฟไม่มีน้ำหนัก', 'BFS', 'Θ(n + e)'],
+          ['ทางสั้นสุด graph ไม่มีน้ำหนัก', 'BFS', 'Θ(n + e)'],
           ['นับ connected component', 'DFS/BFS จากทุก node ที่ยังไม่ visit · นับจำนวนครั้งที่เริ่มใหม่', 'Θ(n + e)'],
           ['หา cycle (ไม่มีทิศ)', 'DFS เจอ node ที่ visit แล้วซึ่งไม่ใช่พ่อของตัวเอง', 'Θ(n + e)'],
           ['หา cycle (มีทิศ)', 'DFS 3 สี: เจอ node ที่กำลังอยู่ในเส้นทาง (สีเทา) = back edge', 'Θ(n + e)'],
@@ -1189,24 +1189,24 @@ int fibo_bottom_up(int n) {
           ['นับ in-degree', 'ของทุก node'],
           ['เตรียม queue', 'ใส่ทุก node ที่ in-degree = 0'],
           ['pop u ใส่ผลลัพธ์', 'ลด in-degree ของทุก v ที่มี u → v ตัวไหนเหลือ 0 ก็ push'],
-          ['ตรวจผล', 'ได้ไม่ครบ n node แปลว่ากราฟมี cycle (ไม่ใช่ DAG)'],
+          ['ตรวจผล', 'ได้ไม่ครบ n node แปลว่า graph มี cycle (ไม่ใช่ DAG)'],
         ],
       }],
       ['cards', [
-        ['mark ตอน push ไม่ใช่ตอน pop', 'BFS ต้องตั้ง dist/visited ตอนใส่ queue ไม่งั้น node เดียวกันเข้าคิวซ้ำได้หลายครั้ง', 'red'],
+        ['mark ตอน push ไม่ใช่ตอน pop', 'BFS ต้องตั้ง dist/visited ตอนใส่ queue ไม่งั้น node เดียวกันเข้า queue ซ้ำได้หลายครั้ง', 'red'],
         ['BFS หาทางสั้นสุดได้เฉพาะไม่มีน้ำหนัก', 'ถ้ามีน้ำหนักต่างกันต้องใช้ Dijkstra หรือ Bellman-Ford', 'red'],
-        ['topological order ไม่ unique', 'DAG หนึ่งกราฟมีได้หลายลำดับ · ลำดับใช้ได้เมื่อทุก edge u → v มี u มาก่อน v', 'amber'],
+        ['topological order ไม่ unique', 'DAG หนึ่ง graph มีได้หลายลำดับ · ลำดับใช้ได้เมื่อทุก edge u → v มี u มาก่อน v', 'amber'],
         ['matrix ทำให้ BFS ช้าลง', 'ต้องสแกนทั้งแถว n ช่องเพื่อหาเพื่อนบ้าน → Θ(n²) แม้ e จะน้อย', 'amber'],
         ['ข้อเท็จจริงที่ใช้บ่อย', 'ผลรวม degree = 2e · e ≤ n(n−1)/2 (ไม่มีทิศ) หรือ n(n−1) (มีทิศ) · tree มี n − 1 edge · DAG มี topological order เสมอ', 'teal'],
       ]],
-      ['note', 'เวลาของ BFS/DFS ขึ้นกับวิธีเก็บกราฟ: adjacency list Θ(n + e), adjacency matrix Θ(n²) — ตัวเลือก MCQ มักใส่ทั้งสองแบบมาให้สับสน'],
+      ['note', 'เวลาของ BFS/DFS ขึ้นกับวิธีเก็บ graph: adjacency list Θ(n + e), adjacency matrix Θ(n²) — ตัวเลือก MCQ มักใส่ทั้งสองแบบมาให้สับสน'],
     ],
     tips: [
       'BFS/DFS: list Θ(n + e), matrix Θ(n²)',
       'BFS ใช้ queue ให้ระยะสั้นสุดแบบนับ edge · DFS ใช้ stack/recursion',
       'topological sort มีได้เฉพาะ DAG และมีได้หลายคำตอบ',
       'Kahn: in-degree 0 เข้า queue · ได้ไม่ครบ n แปลว่ามี cycle',
-      'กราฟมีทิศหา cycle ด้วย DFS 3 สี · ไม่มีทิศดู node ที่ visit แล้วซึ่งไม่ใช่พ่อ',
+      'graph มีทิศหา cycle ด้วย DFS 3 สี · ไม่มีทิศดู node ที่ visit แล้วซึ่งไม่ใช่พ่อ',
     ],
   },
 
@@ -1214,12 +1214,12 @@ int fibo_bottom_up(int n) {
     key: 'mst',
     side: 'algo',
     title: 'Minimum Spanning Tree',
-    intro: 'MST คือ spanning tree ที่ผลรวมน้ำหนักน้อยสุดในกราฟไม่มีทิศที่เชื่อมกัน · Prim ขยายต้นไม้ทีละ node ส่วน Kruskal เลือก edge เบาสุดที่ไม่ทำให้เกิด cycle',
+    intro: 'MST คือ spanning tree ที่ผลรวมน้ำหนักน้อยสุดใน graph ไม่มีทิศที่เชื่อมกัน · Prim ขยายต้นไม้ทีละ node ส่วน Kruskal เลือก edge เบาสุดที่ไม่ทำให้เกิด cycle',
     links: [['Prim', '#/learn/algo/prim'], ['Kruskal', '#/learn/algo/kruskal']],
     blocks: [
       ['cards', [
         ['Spanning tree', 'subgraph ที่เชื่อมทุก node และเป็น tree: มี n − 1 edge ไม่มี cycle', 'blue'],
-        ['MST', 'spanning tree ที่ผลรวมน้ำหนัก edge น้อยสุด · ใช้กับกราฟไม่มีทิศที่เชื่อมกัน', 'blue'],
+        ['MST', 'spanning tree ที่ผลรวมน้ำหนัก edge น้อยสุด · ใช้กับ graph ไม่มีทิศที่เชื่อมกัน', 'blue'],
         ['Cut property', 'edge ที่เบาที่สุดซึ่งข้าม cut ใด ๆ อยู่ใน MST เสมอ (ถ้าน้ำหนักไม่ซ้ำ) → เหตุผลที่ Prim และ Kruskal ถูก', 'green'],
       ]],
       ['table', {
@@ -1229,16 +1229,16 @@ int fibo_bottom_up(int n) {
           ['โครงสร้างช่วย', 'priority queue (หรือ array)', 'disjoint set (findSet / unionSet)'],
           ['เวลา', 'Θ(e log n) ด้วย heap · Θ(n²) ด้วย array', 'Θ(e log e) = Θ(e log n) (sort เป็นส่วนหลัก)'],
           ['ระหว่างทำงาน', 'เป็นต้นไม้ต้นเดียวเสมอ', 'เป็นป่าหลายต้นค่อย ๆ รวมกัน'],
-          ['เหมาะกับ', 'กราฟหนาแน่น (แบบ n²)', 'กราฟเบาบาง'],
+          ['เหมาะกับ', 'graph หนาแน่น (แบบ n²)', 'graph เบาบาง'],
         ],
       }],
       ['p', 'ตัวอย่าง: edge AB = 1, BC = 2, AC = 3, CD = 4, BD = 5'],
       ['steps', {
         t: 'Kruskal',
         i: [
-          ['AB = 1', 'A กับ B อยู่คนละเซต → เลือก แล้ว union'],
-          ['BC = 2', 'C อยู่คนละเซต → เลือก'],
-          ['AC = 3', 'A กับ C อยู่เซตเดียวกันแล้ว (จะเกิด cycle) → ข้าม'],
+          ['AB = 1', 'A กับ B อยู่คนละ set → เลือก แล้ว union'],
+          ['BC = 2', 'C อยู่คนละ set → เลือก'],
+          ['AC = 3', 'A กับ C อยู่ set เดียวกันแล้ว (จะเกิด cycle) → ข้าม'],
           ['CD = 4', 'เลือก → ครบ n − 1 = 3 edge หยุด · น้ำหนักรวม 7'],
         ],
       }],
@@ -1266,12 +1266,12 @@ for (auto [w, u, v] : E)
         ['น้ำหนักลบได้', 'Prim/Kruskal ใช้กับ edge ลบได้ (ต่างจาก Dijkstra) · บวกค่าคงที่ให้ทุก edge แล้ว MST ไม่เปลี่ยน', 'green'],
         ['MST มีต้นเดียวเมื่อไร', 'ถ้าน้ำหนักทุก edge ต่างกัน MST มีต้นเดียว · ถ้ามีน้ำหนักซ้ำอาจมีหลายต้นแต่ผลรวมเท่ากัน', 'amber'],
         ['Cycle property', 'edge ที่หนักที่สุดแต่เพียงผู้เดียวใน cycle ใด ๆ ไม่อยู่ใน MST', 'teal'],
-        ['Kruskal หยุดเมื่อไร', 'ได้ n − 1 edge หรือไล่ครบทุก edge (ถ้ากราฟไม่เชื่อมจะได้ minimum spanning forest)', 'blue'],
+        ['Kruskal หยุดเมื่อไร', 'ได้ n − 1 edge หรือไล่ครบทุก edge (ถ้า graph ไม่เชื่อมจะได้ minimum spanning forest)', 'blue'],
       ]],
       ['note', 'Kruskal เช็ก cycle ด้วย findSet(u) == findSet(v) ไม่ใช่ดูว่า u หรือ v เคยถูกเลือกแล้ว — ทั้งสองอาจอยู่ในต้นไม้แล้วแต่คนละต้น ซึ่งยังเลือก edge นั้นได้'],
     ],
     tips: [
-      'MST มี n − 1 edge · ใช้กับกราฟไม่มีทิศ · edge ลบใช้ได้',
+      'MST มี n − 1 edge · ใช้กับ graph ไม่มีทิศ · edge ลบใช้ได้',
       'Prim Θ(e log n) ด้วย heap หรือ Θ(n²) ด้วย array · Kruskal Θ(e log e)',
       'Kruskal ใช้ disjoint set ตรวจ cycle · Prim ใช้ priority queue',
       'น้ำหนักต่างกันทั้งหมด → MST มีต้นเดียว',
@@ -1283,11 +1283,11 @@ for (auto [w, u, v] : E)
     key: 'sp',
     side: 'algo',
     title: 'Shortest Path',
-    intro: 'เลือกอัลกอริทึมตามชนิดกราฟ: ไม่มีน้ำหนักใช้ BFS, น้ำหนักไม่ลบใช้ Dijkstra, มี edge ลบใช้ Bellman-Ford, ทุกคู่ใช้ Floyd-Warshall · Part I มีเติมตาราง Bellman-Ford D(a, v)',
+    intro: 'เลือก algorithm ตามชนิด graph: ไม่มีน้ำหนักใช้ BFS, น้ำหนักไม่ลบใช้ Dijkstra, มี edge ลบใช้ Bellman-Ford, ทุกคู่ใช้ Floyd-Warshall · Part I มีเติมตาราง Bellman-Ford D(a, v)',
     links: [['Dijkstra', '#/learn/algo/dijkstra'], ['Bellman-Ford', '#/learn/algo/bellman-ford'], ['Floyd-Warshall', '#/learn/algo/floyd-warshall'], ['BFS', '#/learn/algo/bfs']],
     blocks: [
       ['table', {
-        head: ['อัลกอริทึม', 'ปัญหา', 'edge ลบ', 'เวลา'],
+        head: ['algorithm', 'ปัญหา', 'edge ลบ', 'เวลา'],
         rows: [
           ['BFS', 'จุดเริ่มเดียว ไม่มีน้ำหนัก', '–', 'Θ(n + e)'],
           ['Dijkstra', 'จุดเริ่มเดียว', 'ไม่ได้', 'Θ((n + e) log n) ด้วย heap · Θ(n²) ด้วย array'],
@@ -1327,8 +1327,8 @@ for (int k = 0; k < n; k++)          // k = node กลางที่อนุ�
         ['ใช้ค่าจากแถวก่อนหน้าเท่านั้น', 'ทุกช่องของแถว a คำนวณจากแถว a − 1 ห้ามใช้ค่าที่เพิ่งอัปเดตในแถวเดียวกัน ไม่งั้นแถวจะไม่ตรงนิยาม "ไม่เกิน a edge"', 'red'],
         ['Dijkstra พังเมื่อมี edge ลบ', 's→A 2, s→B 5, B→A −4, A→C 1: Dijkstra fix A = 2 และ C = 3 ก่อนจะ pop B · ทางจริง s→B→A→C = 2 จึงได้ C ผิด', 'red'],
         ['ตรวจ negative cycle', 'Bellman-Ford: ถ้าทำแถว a = n แล้วยังมีค่าลดลงจากแถว n − 1 แสดงว่ามี negative cycle ที่ไปถึงได้ · Floyd: มี D[i][i] < 0', 'amber'],
-        ['Floyd: ลูป k อยู่นอกสุด', 'D_k(i, j) ต้องใช้ D_(k−1) ครบทุกคู่ก่อน ถ้าเอา k ไว้ในสุดผลลัพธ์ผิด', 'amber'],
-        ['กราฟไม่มีทิศกับ edge ลบ', 'edge ลบเส้นเดียวในกราฟไม่มีทิศ = negative cycle (เดินไปกลับได้) จึงไม่มีทางสั้นสุด', 'blue'],
+        ['Floyd: loop k อยู่นอกสุด', 'D_k(i, j) ต้องใช้ D_(k−1) ครบทุกคู่ก่อน ถ้าเอา k ไว้ในสุดผลลัพธ์ผิด', 'amber'],
+        ['graph ไม่มีทิศกับ edge ลบ', 'edge ลบเส้นเดียวใน graph ไม่มีทิศ = negative cycle (เดินไปกลับได้) จึงไม่มีทางสั้นสุด', 'blue'],
         ['ทุก edge หนักเท่ากัน', 'ใช้ BFS Θ(n + e) ได้เลย เร็วกว่า Dijkstra', 'teal'],
       ]],
       ['note', 'เติมตาราง Bellman-Ford ทีละแถว: ช่อง (a, v) = min( ค่าแถวบนในคอลัมน์เดียวกัน, ค่าแถวบนของ u + w(u, v) สำหรับทุก u ที่มี edge เข้า v )'],
@@ -1338,7 +1338,7 @@ for (int k = 0; k < n; k++)          // k = node กลางที่อนุ�
       'Dijkstra ห้ามมี edge ลบ · Bellman-Ford กับ Floyd รับ edge ลบได้แต่ห้ามมี negative cycle',
       'D(a, v) = ระยะสั้นสุดที่ใช้ไม่เกิน a edge · คำตอบอยู่แถว n − 1',
       'แถว n ยังลดลงได้ → มี negative cycle',
-      'Floyd: ลูป k (node กลาง) อยู่นอกสุดเสมอ',
+      'Floyd: loop k (node กลาง) อยู่นอกสุดเสมอ',
     ],
   },
 ];

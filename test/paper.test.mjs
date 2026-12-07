@@ -93,3 +93,34 @@ test('mock paper has 35 + 35 questions and −0.5 scoring floors at 0', () => {
   const mixed = { [qs[0].id]: qs[0].a, [qs[1].id]: qs[1].a, [qs[2].id]: (qs[2].a + 1) % 4 };
   assert.deepEqual(scoreMcq(mixed, qs), { raw: 1.5, final: 1.5 });
 });
+
+test('English mode covers every question and lesson and shows no Thai', async () => {
+  const { setLang } = await import('../src/lib/i18n.js');
+  const { MCQ_DS_EN } = await import('../src/paper/data/en/mcq-ds.js');
+  const { MCQ_ALGO_EN } = await import('../src/paper/data/en/mcq-algo.js');
+  const { LESSONS_EN } = await import('../src/paper/data/en/lessons.js');
+  const { THETA_EN, RECTREE_EN, AVLQ_EN } = await import('../src/paper/data/en/written.js');
+  const { localMcq, mcqMarkup } = await import('../src/paper/view.js');
+  const thai = /[฀-๿]/;
+  for (const q of MCQ_DS) assert.ok(MCQ_DS_EN[q.id]?.o?.length === 4, `en ${q.id}`);
+  for (const q of MCQ_ALGO) assert.ok(MCQ_ALGO_EN[q.id]?.o?.length === 4, `en ${q.id}`);
+  for (const [bank, map] of [[THETA, THETA_EN], [RECTREE, RECTREE_EN], [AVLQ, AVLQ_EN]]) {
+    for (const item of bank) assert.ok(map[item.id]?.why, `en ${item.id}`);
+  }
+  assert.deepEqual(LESSONS_EN.map((l) => l.key), LESSONS.map((l) => l.key));
+  setLang('en');
+  try {
+    for (const route of [{}, { section: 'drill' }, ...LESSONS.map((l) => ({ section: 'lessons', arg: l.key }))]) {
+      const html = paperMarkup(route);
+      assert.ok(!thai.test(html), `Thai text in English page ${route.section}/${route.arg}: ${html.match(/.{0,30}[฀-๿]+.{0,30}/)?.[0]}`);
+    }
+    for (const q of ALL_MCQ) {
+      const html = mcqMarkup(q, 1, [0, 1, 2, 3]);
+      assert.ok(!thai.test(html), `Thai text in English question ${q.id}`);
+      assert.equal(localMcq(q).a, q.a);
+    }
+    for (const kind of Object.keys(GENERATORS)) assert.ok(!thai.test(generatedMarkup(GENERATORS[kind](5))), kind);
+  } finally {
+    setLang('en');
+  }
+});
