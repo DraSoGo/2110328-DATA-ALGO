@@ -13,6 +13,8 @@ export function pageRoute(hash = '') {
   if (week) return { ...base, page: 'week', week: week[1] ? Number(week[1]) : null };
   const learn = hash.match(/^#\/learn(?:\/(data|algo|code)(?:\/([\w-]+)(?:\/(code))?)?)?\/?$/);
   if (learn) return { ...base, page: 'learn', side: learn[1] || null, module: learn[2] || null, view: learn[3] || null };
+  const paper = hash.match(/^#\/paper(?:\/([\w-]+)(?:\/([\w-]+))?)?\/?(?:\?.*)?$/);
+  if (paper) return { ...base, page: 'paper', section: paper[1] || null, arg: paper[2] || null };
   return base;
 }
 

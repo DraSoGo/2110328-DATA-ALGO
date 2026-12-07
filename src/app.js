@@ -8,6 +8,7 @@ import { getLang, initLang, plural, setLang, t } from './lib/i18n.js';
 import { modulesFor } from './learn/modules.js';
 import { slidePath, SLIDES } from './learn/slides.js';
 import { learnPageMarkup, mountLearn, unmountLearn } from './learn/view.js';
+import { mountPaper, paperMarkup, paperTitle } from './paper/view.js';
 import { findHeader } from './learn/code/index.js';
 import { courseWeeks, currentWeek, SESSION_LABEL, weekRangeLabel } from './lib/schedule.js';
 import { formatBytes, loadTestcasePair } from './lib/testcase-viewer.js';
@@ -71,6 +72,28 @@ function learnNavMarkup(route) {
   </section>`;
 }
 
+function paperNavMarkup(route) {
+  const open = categoryIsOpen({
+    category: 'paper', activeCategory: route.page === 'paper' ? 'paper' : null, query: '',
+    openCategories: state.openNodes, closedCategories: state.closedNodes,
+  });
+  const links = [
+    { section: null, code: 'HOME', title: t('nav.paper.home') },
+    { section: 'mock', code: 'MOCK', title: t('nav.paper.mock') },
+    { section: 'mcq', code: 'MCQ', title: t('nav.paper.mcq') },
+    { section: 'drill', code: 'PT1', title: t('nav.paper.drill') },
+    { section: 'lessons', code: 'SUM', title: t('nav.paper.lessons') },
+  ];
+  return `<section class="tree-group learn-nav paper-nav ${open ? 'open' : ''}" aria-label="${escapeHtml(t('nav.paper'))}">
+    <button class="tree-heading" type="button" data-node="paper" aria-expanded="${open}">
+      ${icon('chevron')}<span class="tree-code">EXM</span><strong>${escapeHtml(t('nav.paper'))}</strong><span class="tree-count">${links.length}</span>
+    </button>
+    <div ${open ? '' : 'hidden'}>${links.map((link) => `<a class="learn-link${route.page === 'paper' && route.section === link.section ? ' active' : ''}" href="#/paper${link.section ? `/${link.section}` : ''}">
+      <span>${link.code}</span><strong>${escapeHtml(link.title)}</strong><small></small>
+    </a>`).join('')}</div>
+  </section>`;
+}
+
 function weekNavMarkup(route) {
   const weeks = courseWeeks(state.problems);
   const now = currentWeek(weeks);
@@ -96,6 +119,7 @@ function sidebarMarkup() {
     <div class="sidebar-head"><span>COURSE_INDEX</span><button class="sidebar-close" type="button" aria-label="${escapeHtml(t('nav.close'))}">×</button></div>
     <nav class="course-tree" id="course-tree">
       ${weekNavMarkup(route)}
+      ${paperNavMarkup(route)}
       ${learnNavMarkup(route)}
       ${buildTopicTree(state.problems).map((topic) => {
         const list = state.query ? topic.problems.filter((problem) => visible.has(problem.id)) : topic.problems;
@@ -147,6 +171,7 @@ function overviewMarkup() {
         <li><span>01</span><div><strong>${escapeHtml(t('quick.week.title'))}</strong><p>${escapeHtml(t('quick.week.text'))}</p></div></li>
         <li><span>02</span><div><strong>${escapeHtml(t('quick.problem.title'))}</strong><p>${escapeHtml(t('quick.problem.text'))}</p></div></li>
         <li><span>03</span><div><strong>${escapeHtml(t('quick.learn.title'))}</strong><p>${escapeHtml(t('quick.learn.text'))}</p></div></li>
+        <li><span>04</span><div><strong><a href="#/paper">${escapeHtml(t('quick.paper.title'))}</a></strong><p>${escapeHtml(t('quick.paper.text'))}</p></div></li>
       </ol></div>
       <div class="topic-terminal"><div class="panel-title"><span>topics.list</span><i></i></div><div class="terminal-body">${tree.map((topic) => `<button type="button" data-jump="${escapeHtml(topic.id)}"><span>${escapeHtml(topic.code)}</span><strong>${escapeHtml(topic.name)}</strong><small>${topic.problems.length}</small></button>`).join('')}<p><span>$</span> ${escapeHtml(t('topics.prompt'))}<span class="cursor">█</span></p></div></div>
     </section>
@@ -417,6 +442,9 @@ function renderRoute() {
   } else if (route.page === 'learn') {
     document.title = `${route.module ? `${route.module} · ` : ''}${t('title.learning')} · Data Algo Atlas`;
     main.innerHTML = learnMarkup(route);
+  } else if (route.page === 'paper') {
+    document.title = `${paperTitle(route)} · Data Algo Atlas`;
+    main.innerHTML = paperMarkup(route);
   } else {
     document.title = 'Data Algo Atlas';
     main.innerHTML = overviewMarkup();
@@ -425,6 +453,7 @@ function renderRoute() {
   if (route.page === 'learn' && route.side) {
     mountLearn(route, main, { problemHref: (name) => { const found = state.problems.find((item) => item.name === name); return found ? problemHref(found) : null; } });
   }
+  if (route.page === 'paper') mountPaper(route, main);
   updateSidebar();
   main.scrollTo(0, 0);
   const list = document.querySelector('.module-list');

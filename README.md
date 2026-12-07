@@ -49,6 +49,27 @@ Testcases are previews: the grader only exposes the first 2 KB of each file to s
 
 Every module shows its Big O time and space and links the matching course slides from `slides/`. To add a module, follow `docs/learn-module-guide.md`. The contract tests in `test/learn-modules.test.mjs` check every registered module automatically.
 
+## Paper exam prep
+
+`#/paper` prepares you for the written (paper) Final. Its format follows the 2023 Final, which `src/paper/` reproduces with its answer key:
+
+- **Part I**: written answers. It covers Θ of code, AVL trees, recursion trees, and the Bellman–Ford D(a, v) table.
+- **Part II**: 70 multiple-choice questions, 35 Data Structure and 35 Algorithm. A right answer scores +1, a wrong answer −0.5, and a blank 0. A negative Part II total counts as 0.
+
+| Page | What it does |
+|---|---|
+| `#/paper/mock` | A full mock paper with Part I and 70 MCQs. It keeps a timer, saves your progress in the browser, and shows scores per topic. |
+| `#/paper/mcq` | The MCQ bank: all 70 questions from Final 2023 plus new ones. It explains each answer as soon as you pick one, and you can filter by topic (`?topic=avl`). |
+| `#/paper/drill` | Part I drills: Θ analysis, recursion trees, AVL, and randomly generated Bellman–Ford, Dijkstra, heap, knapsack and LCS tables, checked cell by cell. |
+| `#/paper/lessons` | Short topic summaries focused on what the paper exam asks. |
+
+Code layout:
+
+- `src/paper/gen.js` holds the problem generators. They are seeded and deterministic.
+- `src/paper/view.js` builds the pages.
+- `src/paper/data/` holds the question banks and lessons.
+- `test/paper.test.mjs` checks the 2023 Bellman–Ford key, the generators, and the integrity of the banks.
+
 ## Course slides and exams
 
 - `slides/data/` and `slides/algo/` hold the course slide decks. The Learning home page lists all of them.
